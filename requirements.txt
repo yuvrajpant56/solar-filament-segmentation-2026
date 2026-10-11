@@ -1,0 +1,7 @@
+# Pinned direct dependencies used for Stage 1
+kaggle==2.2.4
+Pillow==12.3.0
+numpy==2.5.4
+pycocotools==2.0.11
+matplotlib==3.11.2
+pytest==9.1.1

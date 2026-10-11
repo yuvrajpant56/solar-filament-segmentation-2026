@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "filament-mining"
+version = "0.1.0"
+description = "Reproducible MAGFiLO dataset understanding"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2", "Pillow>=12", "pycocotools>=2.0.10", "matplotlib>=3.10"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

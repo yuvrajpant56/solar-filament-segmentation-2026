@@ -1,0 +1,73 @@
+{
+  "scope": {
+    "image_sample_size_per_split": 0,
+    "seed": 2026,
+    "mask_checks_enabled": true,
+    "mask_record_sample_size": 3,
+    "zero_sample_size_means_all": true
+  },
+  "physical_images": {
+    "train": 707,
+    "test": 180,
+    "total": 887
+  },
+  "coco_image_records": 1154,
+  "annotation_instances": 8199,
+  "categories": {
+    "1": "Left",
+    "2": "Right",
+    "3": "Unidentifiable",
+    "4": "Ambiguous"
+  },
+  "category_counts": {
+    "1": 2535,
+    "2": 2590,
+    "3": 3074,
+    "4": 0
+  },
+  "segmentation_encodings": {
+    "list": 8199
+  },
+  "unique_referenced_filenames": 707,
+  "repeated_filenames": 296,
+  "records_per_filename_distribution": {
+    "1": 411,
+    "3": 151,
+    "2": 145
+  },
+  "missing_filenames": [],
+  "unreferenced_training_files": [],
+  "duplicate_record_ids": 0,
+  "duplicate_annotation_ids": 0,
+  "images_checked": 887,
+  "invalid_images": 0,
+  "observed_dimensions_dtype": {
+    "2048x2048 uint8": 887
+  },
+  "observed_intensity_range": [
+    0,
+    255
+  ],
+  "masks_decoded": 17,
+  "nonzero_area_differences": 0,
+  "annotation_area": {
+    "count": 8199,
+    "min": 9.0,
+    "max": 37739.0,
+    "mean": 2119.8349798755944,
+    "percentiles_0_25_50_75_100": [
+      9.0,
+      670.0,
+      1228.0,
+      2438.0,
+      37739.0
+    ]
+  },
+  "issues": [],
+  "notes": [
+    "Physical-image annotation counts sum separate records for auditing, not merged masks.",
+    "Duplicate IDs are rejected before inspection; repeated filenames are preserved.",
+    "Annotation area statistics use stored pixel areas; decoded area differences are reported separately.",
+    "No test annotations are used."
+  ]
+}

@@ -1,0 +1,48 @@
+"""Figures for one COCO image record at a time, with provenance in titles."""
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+from .annotations import AnnotationIndex
+
+
+def plot_record(image: np.ndarray, index: AnnotationIndex, image_id):
+    """Show original, decoded outlines, colored instances and intensity histogram."""
+    record = index.images[image_id]
+    if image.shape != (record["height"], record["width"]):
+        raise ValueError("Image shape does not match annotation record")
+    annotations = index.by_image[image_id]
+    fig, axes = plt.subplots(2, 2, figsize=(12, 11), constrained_layout=True)
+    axes[0,0].imshow(image, cmap="gray", vmin=0, vmax=255)
+    axes[0,0].set_title("Original grayscale JPEG")
+    axes[0,1].imshow(image, cmap="gray", vmin=0, vmax=255)
+    axes[0,1].set_title("Ground-truth outlines (one COCO record)")
+    rgba = np.zeros((*image.shape, 4), dtype=np.float32)
+    for i, annotation in enumerate(annotations):
+        mask = index.decode(annotation)
+        color = plt.get_cmap("turbo")((i+0.5)/max(1,len(annotations)))
+        if mask.any():
+            axes[0,1].contour(mask, levels=[0.5], colors=[color], linewidths=0.65)
+            rgba[mask.astype(bool)] = color
+            x, y, _, _ = annotation["bbox"]
+            axes[1,0].text(x,y,str(i+1),color="white",fontsize=6)
+    axes[1,0].set_facecolor("black")
+    axes[1,0].imshow(rgba, interpolation="nearest")
+    axes[1,0].set_title("Instance masks (numbers map to provenance JSON)")
+    for ax in (axes[0,0],axes[0,1],axes[1,0]):
+        ax.set_xlim(0,image.shape[1]); ax.set_ylim(image.shape[0],0)
+        ax.set_xlabel("x (pixel column)"); ax.set_ylabel("y (pixel row)")
+    axes[1,1].hist(image.ravel(), bins=256, range=(0,256), color="dimgray")
+    axes[1,1].set(title="Original pixel intensities", xlabel="Intensity (uint8)", ylabel="Pixel count")
+    fig.suptitle(f"{record['file_name']}\nCOCO image_id: {image_id} | {len(annotations)} instances", fontsize=11)
+    return fig
+
+
+def plot_areas(areas):
+    """Histogram of stored annotation areas; each annotation is one observation."""
+    fig, axes = plt.subplots(1,2,figsize=(11,4),constrained_layout=True)
+    axes[0].hist(areas,bins=40)
+    axes[0].set(xlabel="Stored area (pixels²)",ylabel="Annotation instances",title="All training annotation areas")
+    axes[1].hist(np.log10(np.asarray(areas)+1),bins=40)
+    axes[1].set(xlabel="log10(area + 1)",ylabel="Annotation instances",title="Area distribution on log scale")
+    return fig

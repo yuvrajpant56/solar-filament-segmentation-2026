@@ -1,0 +1,29 @@
+# Original competition data (archives and extracted files)
+/data/raw/
+
+# Local Python environment and caches
+/.venv/
+__pycache__/
+.DS_Store
+
+# Credentials must never be committed
+.env
+kaggle.json
+access_token
+
+# Build/test artifacts and generated intermediate datasets
+*.zip
+*.egg-info/
+.pytest_cache/
+*.py[cod]
+build/
+dist/
+/data/interim/
+/data/processed/
+/checkpoints/
+*.npy
+*.npz
+*.pt
+*.pth
+.env.*
+.kaggle/

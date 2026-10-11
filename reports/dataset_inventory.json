@@ -1,0 +1,53 @@
+{
+  "source": "https://www.kaggle.com/competitions/filament-segmentation-2026/data",
+  "file_count_including_archives": 889,
+  "total_bytes_including_archives": 1454548505,
+  "extracted_bytes": 750973628,
+  "image_count": 887,
+  "image_dimensions_and_modes": {
+    "2048 x 2048, L": 887
+  },
+  "annotations": [
+    {
+      "path": "MAGFiLO_1.0_Kaggle_2026/train/MAGFiLO_1.0_Annotations_kaggle2026_train.json",
+      "bytes": 48616700,
+      "top_level_type": "dict",
+      "keys": [
+        "annotations",
+        "categories",
+        "images",
+        "info",
+        "licenses"
+      ],
+      "images_count": 1154,
+      "annotations_count": 8199,
+      "categories_count": 4,
+      "unique_image_filenames": 707,
+      "declared_dimensions": {
+        "2048 x 2048": 1154
+      }
+    }
+  ],
+  "directories": {
+    ".": {
+      "files": 1,
+      "images": 0,
+      "bytes": 703574877
+    },
+    "MAGFiLO_1.0_Kaggle_2026/test/test_images": {
+      "files": 180,
+      "images": 180,
+      "bytes": 142985911
+    },
+    "MAGFiLO_1.0_Kaggle_2026/train": {
+      "files": 1,
+      "images": 0,
+      "bytes": 48616700
+    },
+    "MAGFiLO_1.0_Kaggle_2026/train/train_images": {
+      "files": 707,
+      "images": 707,
+      "bytes": 559371017
+    }
+  }
+}
