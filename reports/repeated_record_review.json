@@ -1,0 +1,2526 @@
+{
+  "repeated_filenames": 296,
+  "filenames_with_differing_annotation_counts": 256,
+  "note": "Count differences do not establish instance correspondence or quantify mask agreement.",
+  "records": [
+    {
+      "file_name": "20110114105034Ch.jpeg",
+      "record_annotation_counts": {
+        "010101-20110114105034Ch": 5,
+        "010103-20110114105034Ch": 10
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20110128174814Mh.jpeg",
+      "record_annotation_counts": {
+        "010402-20110128174814Mh": 3,
+        "010401-20110128174814Mh": 3,
+        "010403-20110128174814Mh": 1
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20110203082634Lh.jpeg",
+      "record_annotation_counts": {
+        "010102-20110203082634Lh": 1,
+        "010101-20110203082634Lh": 5,
+        "010103-20110203082634Lh": 2
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20110205082634Lh.jpeg",
+      "record_annotation_counts": {
+        "020401-20110205082634Lh": 4,
+        "020403-20110205082634Lh": 2
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20110213093414Th.jpeg",
+      "record_annotation_counts": {
+        "010301-20110213093414Th": 5,
+        "010302-20110213093414Th": 5
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20110215083814Th.jpeg",
+      "record_annotation_counts": {
+        "010401-20110215083814Th": 5,
+        "010402-20110215083814Th": 4,
+        "010403-20110215083814Th": 4
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20110220082634Lh.jpeg",
+      "record_annotation_counts": {
+        "010102-20110220082634Lh": 5,
+        "010101-20110220082634Lh": 2
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20110301082654Uh.jpeg",
+      "record_annotation_counts": {
+        "010403-20110301082654Uh": 2,
+        "010401-20110301082654Uh": 1,
+        "010402-20110301082654Uh": 4
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20110306082634Lh.jpeg",
+      "record_annotation_counts": {
+        "010403-20110306082634Lh": 6,
+        "010401-20110306082634Lh": 6,
+        "010402-20110306082634Lh": 7
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20110322005814Mh.jpeg",
+      "record_annotation_counts": {
+        "050101-20110322005814Mh": 1,
+        "050102-20110322005814Mh": 1,
+        "050103-20110322005814Mh": 1
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20110324082614Th.jpeg",
+      "record_annotation_counts": {
+        "020401-20110324082614Th": 4,
+        "020403-20110324082614Th": 2
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20110327143554Bh.jpeg",
+      "record_annotation_counts": {
+        "010101-20110327143554Bh": 7,
+        "010102-20110327143554Bh": 7
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20110410141654Bh.jpeg",
+      "record_annotation_counts": {
+        "010403-20110410141654Bh": 2,
+        "010401-20110410141654Bh": 4,
+        "010402-20110410141654Bh": 4
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20110429135554Bh.jpeg",
+      "record_annotation_counts": {
+        "050102-20110429135554Bh": 6,
+        "050103-20110429135554Bh": 8,
+        "050101-20110429135554Bh": 5
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20110502063154Uh.jpeg",
+      "record_annotation_counts": {
+        "050101-20110502063154Uh": 12,
+        "050102-20110502063154Uh": 9,
+        "050103-20110502063154Uh": 10
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20110510063134Lh.jpeg",
+      "record_annotation_counts": {
+        "020403-20110510063134Lh": 8,
+        "020401-20110510063134Lh": 7
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20110517164514Mh.jpeg",
+      "record_annotation_counts": {
+        "050103-20110517164514Mh": 2,
+        "050102-20110517164514Mh": 1,
+        "050101-20110517164514Mh": 3
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20110616133454Bh.jpeg",
+      "record_annotation_counts": {
+        "020401-20110616133454Bh": 5,
+        "020403-20110616133454Bh": 5
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20110707074514Th.jpeg",
+      "record_annotation_counts": {
+        "020401-20110707074514Th": 7,
+        "020403-20110707074514Th": 5
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20110711071214Th.jpeg",
+      "record_annotation_counts": {
+        "040301-20110711071214Th": 5,
+        "040302-20110711071214Th": 8
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20110727063234Lh.jpeg",
+      "record_annotation_counts": {
+        "050103-20110727063234Lh": 4,
+        "050101-20110727063234Lh": 5,
+        "050102-20110727063234Lh": 5
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20110803164914Mh.jpeg",
+      "record_annotation_counts": {
+        "010402-20110803164914Mh": 14,
+        "010401-20110803164914Mh": 8,
+        "010403-20110803164914Mh": 11
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20110815140454Bh.jpeg",
+      "record_annotation_counts": {
+        "020401-20110815140454Bh": 8,
+        "020403-20110815140454Bh": 7
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20110823120334Ch.jpeg",
+      "record_annotation_counts": {
+        "010202-20110823120334Ch": 4,
+        "010203-20110823120334Ch": 1,
+        "010201-20110823120334Ch": 4
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20110826074214Th.jpeg",
+      "record_annotation_counts": {
+        "050102-20110826074214Th": 9,
+        "050103-20110826074214Th": 8,
+        "050101-20110826074214Th": 8
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20110914063134Lh.jpeg",
+      "record_annotation_counts": {
+        "010103-20110914063134Lh": 18,
+        "010101-20110914063134Lh": 18,
+        "010102-20110914063134Lh": 22
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20110918112834Ch.jpeg",
+      "record_annotation_counts": {
+        "010101-20110918112834Ch": 15,
+        "010102-20110918112834Ch": 15
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20110923165814Mh.jpeg",
+      "record_annotation_counts": {
+        "010403-20110923165814Mh": 5,
+        "010401-20110923165814Mh": 7,
+        "010402-20110923165814Mh": 6
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20111009110234Ch.jpeg",
+      "record_annotation_counts": {
+        "010401-20111009110234Ch": 10,
+        "010402-20111009110234Ch": 16,
+        "010403-20111009110234Ch": 7
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20111018063134Lh.jpeg",
+      "record_annotation_counts": {
+        "020401-20111018063134Lh": 15,
+        "020403-20111018063134Lh": 4
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20111027145954Bh.jpeg",
+      "record_annotation_counts": {
+        "010102-20111027145954Bh": 5,
+        "010103-20111027145954Bh": 7,
+        "010101-20111027145954Bh": 4
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20111029063154Uh.jpeg",
+      "record_annotation_counts": {
+        "010102-20111029063154Uh": 10,
+        "010101-20111029063154Uh": 8
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20111112193254Bh.jpeg",
+      "record_annotation_counts": {
+        "020403-20111112193254Bh": 10,
+        "020401-20111112193254Bh": 11
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20111114082314Th.jpeg",
+      "record_annotation_counts": {
+        "050101-20111114082314Th": 12,
+        "050103-20111114082314Th": 10,
+        "050102-20111114082314Th": 9
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20111116063134Lh.jpeg",
+      "record_annotation_counts": {
+        "050103-20111116063134Lh": 11,
+        "050102-20111116063134Lh": 11,
+        "050101-20111116063134Lh": 11
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20111214132434Ch.jpeg",
+      "record_annotation_counts": {
+        "030401-20111214132434Ch": 2,
+        "030403-20111214132434Ch": 2
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20111215063134Lh.jpeg",
+      "record_annotation_counts": {
+        "010403-20111215063134Lh": 5,
+        "010401-20111215063134Lh": 5,
+        "010402-20111215063134Lh": 9
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20111218085014Th.jpeg",
+      "record_annotation_counts": {
+        "050101-20111218085014Th": 10,
+        "050103-20111218085014Th": 14,
+        "050102-20111218085014Th": 12
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20111222063154Uh.jpeg",
+      "record_annotation_counts": {
+        "010402-20111222063154Uh": 11,
+        "010403-20111222063154Uh": 8,
+        "010401-20111222063154Uh": 10
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20111229063154Uh.jpeg",
+      "record_annotation_counts": {
+        "010401-20111229063154Uh": 3,
+        "010402-20111229063154Uh": 9,
+        "010403-20111229063154Uh": 7
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20120104063134Lh.jpeg",
+      "record_annotation_counts": {
+        "010401-20120104063134Lh": 11,
+        "010403-20120104063134Lh": 9
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20120110155754Bh.jpeg",
+      "record_annotation_counts": {
+        "050102-20120110155754Bh": 6,
+        "050101-20120110155754Bh": 4,
+        "050103-20120110155754Bh": 5
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20120113104834Ch.jpeg",
+      "record_annotation_counts": {
+        "050302-20120113104834Ch": 10,
+        "050303-20120113104834Ch": 13
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20120131063154Uh.jpeg",
+      "record_annotation_counts": {
+        "010401-20120131063154Uh": 2,
+        "010402-20120131063154Uh": 2,
+        "010403-20120131063154Uh": 3
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20120205172414Mh.jpeg",
+      "record_annotation_counts": {
+        "010402-20120205172414Mh": 3,
+        "010403-20120205172414Mh": 5,
+        "010401-20120205172414Mh": 5
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20120206063134Lh.jpeg",
+      "record_annotation_counts": {
+        "010101-20120206063134Lh": 10,
+        "010102-20120206063134Lh": 7
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20120215153654Bh.jpeg",
+      "record_annotation_counts": {
+        "010101-20120215153654Bh": 18,
+        "010102-20120215153654Bh": 10
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20120217181154Bh.jpeg",
+      "record_annotation_counts": {
+        "020401-20120217181154Bh": 10,
+        "020403-20120217181154Bh": 7
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20120223063154Uh.jpeg",
+      "record_annotation_counts": {
+        "020401-20120223063154Uh": 8,
+        "020403-20120223063154Uh": 7
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20120225172914Mh.jpeg",
+      "record_annotation_counts": {
+        "020401-20120225172914Mh": 2,
+        "020403-20120225172914Mh": 2
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20120318063154Uh.jpeg",
+      "record_annotation_counts": {
+        "020401-20120318063154Uh": 7,
+        "020403-20120318063154Uh": 7
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20120330063134Lh.jpeg",
+      "record_annotation_counts": {
+        "010102-20120330063134Lh": 13,
+        "010101-20120330063134Lh": 10
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20120331142954Bh.jpeg",
+      "record_annotation_counts": {
+        "020403-20120331142954Bh": 6,
+        "020401-20120331142954Bh": 5
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20120403164114Mh.jpeg",
+      "record_annotation_counts": {
+        "020403-20120403164114Mh": 3,
+        "020401-20120403164114Mh": 5
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20120404063154Uh.jpeg",
+      "record_annotation_counts": {
+        "010403-20120404063154Uh": 3,
+        "010402-20120404063154Uh": 7,
+        "010401-20120404063154Uh": 5
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20120424072414Th.jpeg",
+      "record_annotation_counts": {
+        "010402-20120424072414Th": 10,
+        "010401-20120424072414Th": 4,
+        "010403-20120424072414Th": 6
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20120427063154Uh.jpeg",
+      "record_annotation_counts": {
+        "010102-20120427063154Uh": 6,
+        "010101-20120427063154Uh": 10
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20120519070814Th.jpeg",
+      "record_annotation_counts": {
+        "010401-20120519070814Th": 16,
+        "010403-20120519070814Th": 14,
+        "010402-20120519070814Th": 20
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20120603123034Ch.jpeg",
+      "record_annotation_counts": {
+        "010101-20120603123034Ch": 5,
+        "010102-20120603123034Ch": 6,
+        "010103-20120603123034Ch": 5
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20120610175114Mh.jpeg",
+      "record_annotation_counts": {
+        "010402-20120610175114Mh": 18,
+        "010401-20120610175114Mh": 10,
+        "010403-20120610175114Mh": 11
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20120703070814Th.jpeg",
+      "record_annotation_counts": {
+        "010402-20120703070814Th": 21,
+        "010403-20120703070814Th": 8,
+        "010401-20120703070814Th": 14
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20120715123434Ch.jpeg",
+      "record_annotation_counts": {
+        "050103-20120715123434Ch": 9,
+        "050101-20120715123434Ch": 8,
+        "050102-20120715123434Ch": 8
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20120720085114Th.jpeg",
+      "record_annotation_counts": {
+        "050101-20120720085114Th": 3,
+        "050102-20120720085114Th": 6,
+        "050103-20120720085114Th": 6
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20120723095014Th.jpeg",
+      "record_annotation_counts": {
+        "010401-20120723095014Th": 3,
+        "010402-20120723095014Th": 6,
+        "010403-20120723095014Th": 3
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20120729122634Ch.jpeg",
+      "record_annotation_counts": {
+        "010201-20120729122634Ch": 10,
+        "010202-20120729122634Ch": 8,
+        "010203-20120729122634Ch": 8
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20120802090314Th.jpeg",
+      "record_annotation_counts": {
+        "010402-20120802090314Th": 17,
+        "010403-20120802090314Th": 9,
+        "010401-20120802090314Th": 17
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20120803102114Th.jpeg",
+      "record_annotation_counts": {
+        "010301-20120803102114Th": 12,
+        "010302-20120803102114Th": 13
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20120810121634Ch.jpeg",
+      "record_annotation_counts": {
+        "050103-20120810121634Ch": 7,
+        "050101-20120810121634Ch": 9
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20120811121434Ch.jpeg",
+      "record_annotation_counts": {
+        "050102-20120811121434Ch": 7,
+        "050103-20120811121434Ch": 6,
+        "050101-20120811121434Ch": 6
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20120814163114Mh.jpeg",
+      "record_annotation_counts": {
+        "020401-20120814163114Mh": 3,
+        "020403-20120814163114Mh": 4
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20120816072814Th.jpeg",
+      "record_annotation_counts": {
+        "050102-20120816072814Th": 5,
+        "050101-20120816072814Th": 6,
+        "050103-20120816072814Th": 5
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20120910074014Th.jpeg",
+      "record_annotation_counts": {
+        "010203-20120910074014Th": 7,
+        "010202-20120910074014Th": 5,
+        "010201-20120910074014Th": 9
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20120913165314Mh.jpeg",
+      "record_annotation_counts": {
+        "010403-20120913165314Mh": 3,
+        "010401-20120913165314Mh": 4,
+        "010402-20120913165314Mh": 3
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20120914063134Lh.jpeg",
+      "record_annotation_counts": {
+        "040302-20120914063134Lh": 4,
+        "040301-20120914063134Lh": 3
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20120917142654Bh.jpeg",
+      "record_annotation_counts": {
+        "010201-20120917142654Bh": 3,
+        "010203-20120917142654Bh": 3,
+        "010202-20120917142654Bh": 2
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20121006063534Lh.jpeg",
+      "record_annotation_counts": {
+        "010202-20121006063534Lh": 5,
+        "010201-20121006063534Lh": 2
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20121007131134Ch.jpeg",
+      "record_annotation_counts": {
+        "050103-20121007131134Ch": 3,
+        "050101-20121007131134Ch": 5
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20121009165914Mh.jpeg",
+      "record_annotation_counts": {
+        "010403-20121009165914Mh": 1,
+        "010402-20121009165914Mh": 4
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20121027063134Lh.jpeg",
+      "record_annotation_counts": {
+        "010301-20121027063134Lh": 5,
+        "010302-20121027063134Lh": 8
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20121027165114Mh.jpeg",
+      "record_annotation_counts": {
+        "050101-20121027165114Mh": 4,
+        "050103-20121027165114Mh": 5,
+        "050102-20121027165114Mh": 6
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20121109103634Ch.jpeg",
+      "record_annotation_counts": {
+        "010103-20121109103634Ch": 5,
+        "010101-20121109103634Ch": 10,
+        "010102-20121109103634Ch": 9
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20121113103634Ch.jpeg",
+      "record_annotation_counts": {
+        "010402-20121113103634Ch": 8,
+        "010403-20121113103634Ch": 6,
+        "010401-20121113103634Ch": 10
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20121114172254Bh.jpeg",
+      "record_annotation_counts": {
+        "020403-20121114172254Bh": 10,
+        "020401-20121114172254Bh": 10
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20121129063154Uh.jpeg",
+      "record_annotation_counts": {
+        "010403-20121129063154Uh": 3,
+        "010402-20121129063154Uh": 7,
+        "010401-20121129063154Uh": 3
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20121218063534Lh.jpeg",
+      "record_annotation_counts": {
+        "010402-20121218063534Lh": 11,
+        "010403-20121218063534Lh": 6,
+        "010401-20121218063534Lh": 7
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20130107174854Bh.jpeg",
+      "record_annotation_counts": {
+        "050102-20130107174854Bh": 11,
+        "050103-20130107174854Bh": 7,
+        "050101-20130107174854Bh": 4
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20130110104734Ch.jpeg",
+      "record_annotation_counts": {
+        "020403-20130110104734Ch": 10,
+        "020401-20130110104734Ch": 9
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20130218220314Mh.jpeg",
+      "record_annotation_counts": {
+        "050102-20130218220314Mh": 2,
+        "050103-20130218220314Mh": 3,
+        "050101-20130218220314Mh": 4
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20130219063134Lh.jpeg",
+      "record_annotation_counts": {
+        "020401-20130219063134Lh": 1,
+        "020403-20130219063134Lh": 1
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20130221063134Lh.jpeg",
+      "record_annotation_counts": {
+        "010403-20130221063134Lh": 4,
+        "010401-20130221063134Lh": 2,
+        "010402-20130221063134Lh": 4
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20130303063154Uh.jpeg",
+      "record_annotation_counts": {
+        "010403-20130303063154Uh": 1,
+        "010401-20130303063154Uh": 1,
+        "010402-20130303063154Uh": 2
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20130305112734Ch.jpeg",
+      "record_annotation_counts": {
+        "050103-20130305112734Ch": 8,
+        "050101-20130305112734Ch": 7,
+        "050102-20130305112734Ch": 9
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20130314165714Mh.jpeg",
+      "record_annotation_counts": {
+        "020401-20130314165714Mh": 7,
+        "020403-20130314165714Mh": 7
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20130319144654Bh.jpeg",
+      "record_annotation_counts": {
+        "010403-20130319144654Bh": 4,
+        "010402-20130319144654Bh": 8,
+        "010401-20130319144654Bh": 6
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20130407063154Uh.jpeg",
+      "record_annotation_counts": {
+        "030401-20130407063154Uh": 7,
+        "030403-20130407063154Uh": 9
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20130425135954Bh.jpeg",
+      "record_annotation_counts": {
+        "010101-20130425135954Bh": 11,
+        "010102-20130425135954Bh": 7
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20130429063154Uh.jpeg",
+      "record_annotation_counts": {
+        "010403-20130429063154Uh": 4,
+        "010402-20130429063154Uh": 8
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20130517063134Lh.jpeg",
+      "record_annotation_counts": {
+        "010403-20130517063134Lh": 8,
+        "010402-20130517063134Lh": 10,
+        "010401-20130517063134Lh": 7
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20130630070714Th.jpeg",
+      "record_annotation_counts": {
+        "050102-20130630070714Th": 5,
+        "050103-20130630070714Th": 6,
+        "050101-20130630070714Th": 5
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20130719140154Bh.jpeg",
+      "record_annotation_counts": {
+        "050103-20130719140154Bh": 7,
+        "050102-20130719140154Bh": 13,
+        "050101-20130719140154Bh": 10
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20130807073114Th.jpeg",
+      "record_annotation_counts": {
+        "010203-20130807073114Th": 6,
+        "010202-20130807073114Th": 6
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20130811140254Bh.jpeg",
+      "record_annotation_counts": {
+        "010101-20130811140254Bh": 12,
+        "010102-20130811140254Bh": 7
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20130813060834Lh.jpeg",
+      "record_annotation_counts": {
+        "010402-20130813060834Lh": 10,
+        "010401-20130813060834Lh": 8,
+        "010403-20130813060834Lh": 6
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20130828141354Bh.jpeg",
+      "record_annotation_counts": {
+        "040301-20130828141354Bh": 8,
+        "040303-20130828141354Bh": 7
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20130903060834Lh.jpeg",
+      "record_annotation_counts": {
+        "010102-20130903060834Lh": 6,
+        "010101-20130903060834Lh": 7
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20130903141654Bh.jpeg",
+      "record_annotation_counts": {
+        "010202-20130903141654Bh": 8,
+        "010203-20130903141654Bh": 12
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20130923060834Lh.jpeg",
+      "record_annotation_counts": {
+        "020403-20130923060834Lh": 5,
+        "020401-20130923060834Lh": 9
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20130925143254Bh.jpeg",
+      "record_annotation_counts": {
+        "010402-20130925143254Bh": 16,
+        "010403-20130925143254Bh": 7,
+        "010401-20130925143254Bh": 11
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20131006075314Th.jpeg",
+      "record_annotation_counts": {
+        "010101-20131006075314Th": 11,
+        "010102-20131006075314Th": 10
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20131007075314Th.jpeg",
+      "record_annotation_counts": {
+        "010403-20131007075314Th": 7,
+        "010402-20131007075314Th": 10,
+        "010401-20131007075314Th": 7
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20131011195414Mh.jpeg",
+      "record_annotation_counts": {
+        "010401-20131011195414Mh": 5,
+        "010403-20131011195414Mh": 4,
+        "010402-20131011195414Mh": 15
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20131016185334Ch.jpeg",
+      "record_annotation_counts": {
+        "010102-20131016185334Ch": 8,
+        "010101-20131016185334Ch": 10,
+        "010103-20131016185334Ch": 8
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20131017185334Ch.jpeg",
+      "record_annotation_counts": {
+        "010102-20131017185334Ch": 11,
+        "010101-20131017185334Ch": 13
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20131025185414Mh.jpeg",
+      "record_annotation_counts": {
+        "010101-20131025185414Mh": 23,
+        "010102-20131025185414Mh": 19
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20131027025654Uh.jpeg",
+      "record_annotation_counts": {
+        "010402-20131027025654Uh": 5,
+        "010401-20131027025654Uh": 6,
+        "010403-20131027025654Uh": 5
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20131101222734Lh.jpeg",
+      "record_annotation_counts": {
+        "020403-20131101222734Lh": 9,
+        "020401-20131101222734Lh": 7
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20131107043054Uh.jpeg",
+      "record_annotation_counts": {
+        "010402-20131107043054Uh": 10,
+        "010401-20131107043054Uh": 10,
+        "010403-20131107043054Uh": 7
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20131109222434Lh.jpeg",
+      "record_annotation_counts": {
+        "010102-20131109222434Lh": 11,
+        "010101-20131109222434Lh": 15
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20131128192214Mh.jpeg",
+      "record_annotation_counts": {
+        "010102-20131128192214Mh": 9,
+        "010101-20131128192214Mh": 10
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20131206084114Th.jpeg",
+      "record_annotation_counts": {
+        "020403-20131206084114Th": 7,
+        "020401-20131206084114Th": 7
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20131225065154Uh.jpeg",
+      "record_annotation_counts": {
+        "050101-20131225065154Uh": 8,
+        "050103-20131225065154Uh": 6,
+        "050102-20131225065154Uh": 6
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20131229112414Th.jpeg",
+      "record_annotation_counts": {
+        "050102-20131229112414Th": 8,
+        "050101-20131229112414Th": 9,
+        "050103-20131229112414Th": 10
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20140112180134Ch.jpeg",
+      "record_annotation_counts": {
+        "010103-20140112180134Ch": 16,
+        "010102-20140112180134Ch": 18
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20140127180134Ch.jpeg",
+      "record_annotation_counts": {
+        "010102-20140127180134Ch": 15,
+        "010101-20140127180134Ch": 16
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20140205180154Bh.jpeg",
+      "record_annotation_counts": {
+        "010403-20140205180154Bh": 11,
+        "010401-20140205180154Bh": 13,
+        "010402-20140205180154Bh": 17
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20140210180154Bh.jpeg",
+      "record_annotation_counts": {
+        "050101-20140210180154Bh": 12,
+        "050103-20140210180154Bh": 15,
+        "050102-20140210180154Bh": 12
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20140212024554Uh.jpeg",
+      "record_annotation_counts": {
+        "020403-20140212024554Uh": 8,
+        "020401-20140212024554Uh": 7
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20140216230134Lh.jpeg",
+      "record_annotation_counts": {
+        "010403-20140216230134Lh": 9,
+        "010402-20140216230134Lh": 14,
+        "010401-20140216230134Lh": 16
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20140218230234Lh.jpeg",
+      "record_annotation_counts": {
+        "040303-20140218230234Lh": 9,
+        "040301-20140218230234Lh": 6
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20140225163314Th.jpeg",
+      "record_annotation_counts": {
+        "010202-20140225163314Th": 10,
+        "010201-20140225163314Th": 12
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20140312081114Th.jpeg",
+      "record_annotation_counts": {
+        "010102-20140312081114Th": 7,
+        "010101-20140312081114Th": 17
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20140321195814Mh.jpeg",
+      "record_annotation_counts": {
+        "010101-20140321195814Mh": 18,
+        "010102-20140321195814Mh": 13
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20140401014754Uh.jpeg",
+      "record_annotation_counts": {
+        "030401-20140401014754Uh": 11,
+        "030403-20140401014754Uh": 9
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20140406195854Bh.jpeg",
+      "record_annotation_counts": {
+        "010402-20140406195854Bh": 12,
+        "010403-20140406195854Bh": 12,
+        "010401-20140406195854Bh": 16
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20140413195914Mh.jpeg",
+      "record_annotation_counts": {
+        "010401-20140413195914Mh": 11,
+        "010403-20140413195914Mh": 10
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20140414020354Uh.jpeg",
+      "record_annotation_counts": {
+        "010202-20140414020354Uh": 4,
+        "010201-20140414020354Uh": 13
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20140414195834Ch.jpeg",
+      "record_annotation_counts": {
+        "050103-20140414195834Ch": 14,
+        "050101-20140414195834Ch": 8,
+        "050102-20140414195834Ch": 10
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20140508195834Ch.jpeg",
+      "record_annotation_counts": {
+        "040301-20140508195834Ch": 3,
+        "040302-20140508195834Ch": 6
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20140509071314Th.jpeg",
+      "record_annotation_counts": {
+        "010402-20140509071314Th": 5,
+        "010403-20140509071314Th": 6,
+        "010401-20140509071314Th": 4
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20140509195814Mh.jpeg",
+      "record_annotation_counts": {
+        "010103-20140509195814Mh": 6,
+        "010102-20140509195814Mh": 8,
+        "010101-20140509195814Mh": 7
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20140513012554Uh.jpeg",
+      "record_annotation_counts": {
+        "010101-20140513012554Uh": 16,
+        "010102-20140513012554Uh": 12
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20140531195834Ch.jpeg",
+      "record_annotation_counts": {
+        "010203-20140531195834Ch": 1,
+        "010202-20140531195834Ch": 6
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20140604195854Bh.jpeg",
+      "record_annotation_counts": {
+        "010101-20140604195854Bh": 8,
+        "010103-20140604195854Bh": 5,
+        "010102-20140604195854Bh": 2
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20140605195854Bh.jpeg",
+      "record_annotation_counts": {
+        "010301-20140605195854Bh": 5,
+        "010302-20140605195854Bh": 2
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20140710083214Th.jpeg",
+      "record_annotation_counts": {
+        "050103-20140710083214Th": 16,
+        "050101-20140710083214Th": 12,
+        "050102-20140710083214Th": 10
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20140806195834Ch.jpeg",
+      "record_annotation_counts": {
+        "020401-20140806195834Ch": 11,
+        "020403-20140806195834Ch": 10
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20140807195854Bh.jpeg",
+      "record_annotation_counts": {
+        "040302-20140807195854Bh": 20,
+        "040301-20140807195854Bh": 11
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20140813064254Uh.jpeg",
+      "record_annotation_counts": {
+        "010101-20140813064254Uh": 9,
+        "010102-20140813064254Uh": 8
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20141004075414Th.jpeg",
+      "record_annotation_counts": {
+        "010202-20141004075414Th": 9,
+        "010203-20141004075414Th": 14
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20141006224634Lh.jpeg",
+      "record_annotation_counts": {
+        "010403-20141006224634Lh": 8,
+        "010402-20141006224634Lh": 9,
+        "010401-20141006224634Lh": 9
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20141012015654Uh.jpeg",
+      "record_annotation_counts": {
+        "010202-20141012015654Uh": 6,
+        "010201-20141012015654Uh": 13,
+        "010203-20141012015654Uh": 7
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20141013195834Ch.jpeg",
+      "record_annotation_counts": {
+        "020403-20141013195834Ch": 11,
+        "020401-20141013195834Ch": 7
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20141016022554Uh.jpeg",
+      "record_annotation_counts": {
+        "010201-20141016022554Uh": 9,
+        "010202-20141016022554Uh": 5,
+        "010203-20141016022554Uh": 7
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20141016195834Ch.jpeg",
+      "record_annotation_counts": {
+        "010402-20141016195834Ch": 13,
+        "010401-20141016195834Ch": 9,
+        "010403-20141016195834Ch": 11
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20141027025054Uh.jpeg",
+      "record_annotation_counts": {
+        "010102-20141027025054Uh": 7,
+        "010101-20141027025054Uh": 7
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20141027224834Lh.jpeg",
+      "record_annotation_counts": {
+        "010102-20141027224834Lh": 11,
+        "010101-20141027224834Lh": 10
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20141105195814Mh.jpeg",
+      "record_annotation_counts": {
+        "020403-20141105195814Mh": 9,
+        "020401-20141105195814Mh": 7
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20141106195854Bh.jpeg",
+      "record_annotation_counts": {
+        "010401-20141106195854Bh": 7,
+        "010402-20141106195854Bh": 13,
+        "010403-20141106195854Bh": 7
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20141112195854Bh.jpeg",
+      "record_annotation_counts": {
+        "010403-20141112195854Bh": 12,
+        "010401-20141112195854Bh": 12,
+        "010402-20141112195854Bh": 15
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20141129222134Lh.jpeg",
+      "record_annotation_counts": {
+        "010101-20141129222134Lh": 13,
+        "010102-20141129222134Lh": 10
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20141210201814Mh.jpeg",
+      "record_annotation_counts": {
+        "010102-20141210201814Mh": 10,
+        "010101-20141210201814Mh": 9
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20141214201834Ch.jpeg",
+      "record_annotation_counts": {
+        "050102-20141214201834Ch": 11,
+        "050101-20141214201834Ch": 10,
+        "050103-20141214201834Ch": 12
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20141216222634Lh.jpeg",
+      "record_annotation_counts": {
+        "050102-20141216222634Lh": 13,
+        "050103-20141216222634Lh": 10,
+        "050101-20141216222634Lh": 10
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20141225024354Uh.jpeg",
+      "record_annotation_counts": {
+        "020401-20141225024354Uh": 12,
+        "020403-20141225024354Uh": 8
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20150112081954Uh.jpeg",
+      "record_annotation_counts": {
+        "010101-20150112081954Uh": 16,
+        "010103-20150112081954Uh": 8,
+        "010102-20150112081954Uh": 7
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20150113105034Ch.jpeg",
+      "record_annotation_counts": {
+        "050101-20150113105034Ch": 14,
+        "050103-20150113105034Ch": 14,
+        "050102-20150113105034Ch": 15
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20150116082034Lh.jpeg",
+      "record_annotation_counts": {
+        "050102-20150116082034Lh": 8,
+        "050103-20150116082034Lh": 7,
+        "050101-20150116082034Lh": 8
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20150125172714Mh.jpeg",
+      "record_annotation_counts": {
+        "010401-20150125172714Mh": 3,
+        "010403-20150125172714Mh": 3,
+        "010402-20150125172714Mh": 5
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20150216171714Mh.jpeg",
+      "record_annotation_counts": {
+        "050101-20150216171714Mh": 8,
+        "050103-20150216171714Mh": 8,
+        "050102-20150216171714Mh": 7
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20150221155154Bh.jpeg",
+      "record_annotation_counts": {
+        "010403-20150221155154Bh": 7,
+        "010401-20150221155154Bh": 5,
+        "010402-20150221155154Bh": 12
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20150228082414Th.jpeg",
+      "record_annotation_counts": {
+        "010402-20150228082414Th": 7,
+        "010403-20150228082414Th": 11,
+        "010401-20150228082414Th": 10
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20150308081954Uh.jpeg",
+      "record_annotation_counts": {
+        "010401-20150308081954Uh": 8,
+        "010402-20150308081954Uh": 5,
+        "010403-20150308081954Uh": 8
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20150325015554Uh.jpeg",
+      "record_annotation_counts": {
+        "010401-20150325015554Uh": 11,
+        "010402-20150325015554Uh": 11,
+        "010403-20150325015554Uh": 5
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20150330081954Uh.jpeg",
+      "record_annotation_counts": {
+        "020103-20150330081954Uh": 7,
+        "020101-20150330081954Uh": 10
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20150421140454Bh.jpeg",
+      "record_annotation_counts": {
+        "050101-20150421140454Bh": 15,
+        "050103-20150421140454Bh": 16,
+        "050102-20150421140454Bh": 16
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20150423120034Ch.jpeg",
+      "record_annotation_counts": {
+        "010402-20150423120034Ch": 16,
+        "010401-20150423120034Ch": 15,
+        "010403-20150423120034Ch": 9
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20150427162314Mh.jpeg",
+      "record_annotation_counts": {
+        "010403-20150427162314Mh": 8,
+        "010402-20150427162314Mh": 10,
+        "010401-20150427162314Mh": 9
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20150518145654Bh.jpeg",
+      "record_annotation_counts": {
+        "010102-20150518145654Bh": 17,
+        "010101-20150518145654Bh": 24
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20150527161214Mh.jpeg",
+      "record_annotation_counts": {
+        "010101-20150527161214Mh": 5,
+        "010102-20150527161214Mh": 4
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20150531082034Lh.jpeg",
+      "record_annotation_counts": {
+        "010102-20150531082034Lh": 9,
+        "010101-20150531082034Lh": 10
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20150610082014Th.jpeg",
+      "record_annotation_counts": {
+        "020403-20150610082014Th": 12,
+        "020401-20150610082014Th": 12
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20150614162514Mh.jpeg",
+      "record_annotation_counts": {
+        "010403-20150614162514Mh": 10,
+        "010402-20150614162514Mh": 10,
+        "010401-20150614162514Mh": 9
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20150617161314Mh.jpeg",
+      "record_annotation_counts": {
+        "020403-20150617161314Mh": 7,
+        "020401-20150617161314Mh": 7
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20150625082034Lh.jpeg",
+      "record_annotation_counts": {
+        "010402-20150625082034Lh": 3,
+        "010401-20150625082034Lh": 4,
+        "010403-20150625082034Lh": 4
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20150626161514Mh.jpeg",
+      "record_annotation_counts": {
+        "010102-20150626161514Mh": 3,
+        "010101-20150626161514Mh": 6
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20150706083014Th.jpeg",
+      "record_annotation_counts": {
+        "020401-20150706083014Th": 19,
+        "020403-20150706083014Th": 16
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20150716162114Mh.jpeg",
+      "record_annotation_counts": {
+        "010203-20150716162114Mh": 8,
+        "010202-20150716162114Mh": 5
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20150720082014Th.jpeg",
+      "record_annotation_counts": {
+        "020401-20150720082014Th": 4,
+        "020403-20150720082014Th": 4
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20150727082014Th.jpeg",
+      "record_annotation_counts": {
+        "030401-20150727082014Th": 1,
+        "030403-20150727082014Th": 2
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20150731082034Lh.jpeg",
+      "record_annotation_counts": {
+        "050102-20150731082034Lh": 10,
+        "050101-20150731082034Lh": 10,
+        "050103-20150731082034Lh": 8
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20150806082034Lh.jpeg",
+      "record_annotation_counts": {
+        "010101-20150806082034Lh": 10,
+        "010102-20150806082034Lh": 11
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20150819082014Th.jpeg",
+      "record_annotation_counts": {
+        "010201-20150819082014Th": 6,
+        "010203-20150819082014Th": 1,
+        "010202-20150819082014Th": 1
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20150825082034Lh.jpeg",
+      "record_annotation_counts": {
+        "010401-20150825082034Lh": 9,
+        "010403-20150825082034Lh": 8,
+        "010402-20150825082034Lh": 9
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20150927111834Ch.jpeg",
+      "record_annotation_counts": {
+        "010103-20150927111834Ch": 14,
+        "010101-20150927111834Ch": 14,
+        "010102-20150927111834Ch": 13
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20151117172314Mh.jpeg",
+      "record_annotation_counts": {
+        "010102-20151117172314Mh": 7,
+        "010103-20151117172314Mh": 10,
+        "010101-20151117172314Mh": 6
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20151119133734Ch.jpeg",
+      "record_annotation_counts": {
+        "010301-20151119133734Ch": 9,
+        "010302-20151119133734Ch": 8
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20151122172614Mh.jpeg",
+      "record_annotation_counts": {
+        "010102-20151122172614Mh": 9,
+        "010103-20151122172614Mh": 8,
+        "010101-20151122172614Mh": 14
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20151128133734Ch.jpeg",
+      "record_annotation_counts": {
+        "040301-20151128133734Ch": 5,
+        "040302-20151128133734Ch": 10
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20160101133714Th.jpeg",
+      "record_annotation_counts": {
+        "050102-20160101133714Th": 2,
+        "050101-20160101133714Th": 2,
+        "050103-20160101133714Th": 2
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20160204133734Ch.jpeg",
+      "record_annotation_counts": {
+        "010303-20160204133734Ch": 16,
+        "010302-20160204133734Ch": 12
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20160213153054Bh.jpeg",
+      "record_annotation_counts": {
+        "010401-20160213153054Bh": 6,
+        "010403-20160213153054Bh": 4,
+        "010402-20160213153054Bh": 8
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20160215133734Ch.jpeg",
+      "record_annotation_counts": {
+        "010403-20160215133734Ch": 6,
+        "010401-20160215133734Ch": 7,
+        "010402-20160215133734Ch": 10
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20160223173514Mh.jpeg",
+      "record_annotation_counts": {
+        "010203-20160223173514Mh": 6,
+        "010202-20160223173514Mh": 5
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20160225173314Mh.jpeg",
+      "record_annotation_counts": {
+        "010403-20160225173314Mh": 3,
+        "010401-20160225173314Mh": 5,
+        "010402-20160225173314Mh": 8
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20160226173214Mh.jpeg",
+      "record_annotation_counts": {
+        "010101-20160226173214Mh": 6,
+        "010102-20160226173214Mh": 7
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20160229151254Bh.jpeg",
+      "record_annotation_counts": {
+        "010402-20160229151254Bh": 8,
+        "010403-20160229151254Bh": 6,
+        "010401-20160229151254Bh": 6
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20160310133734Ch.jpeg",
+      "record_annotation_counts": {
+        "050102-20160310133734Ch": 7,
+        "050103-20160310133734Ch": 9,
+        "050101-20160310133734Ch": 8
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20160315133714Th.jpeg",
+      "record_annotation_counts": {
+        "010301-20160315133714Th": 4,
+        "010302-20160315133714Th": 4
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20160320133714Th.jpeg",
+      "record_annotation_counts": {
+        "010103-20160320133714Th": 5,
+        "010102-20160320133714Th": 6,
+        "010101-20160320133714Th": 7
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20160401170314Mh.jpeg",
+      "record_annotation_counts": {
+        "010101-20160401170314Mh": 6,
+        "010103-20160401170314Mh": 8,
+        "010102-20160401170314Mh": 4
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20160402025254Uh.jpeg",
+      "record_annotation_counts": {
+        "020401-20160402025254Uh": 8,
+        "020403-20160402025254Uh": 7
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20160403170114Mh.jpeg",
+      "record_annotation_counts": {
+        "010403-20160403170114Mh": 3,
+        "010402-20160403170114Mh": 6,
+        "010401-20160403170114Mh": 4
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20160430133714Th.jpeg",
+      "record_annotation_counts": {
+        "010402-20160430133714Th": 6,
+        "010403-20160430133714Th": 3
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20160501143154Bh.jpeg",
+      "record_annotation_counts": {
+        "020401-20160501143154Bh": 5,
+        "020403-20160501143154Bh": 7
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20160526011254Uh.jpeg",
+      "record_annotation_counts": {
+        "010103-20160526011254Uh": 10,
+        "010101-20160526011254Uh": 8,
+        "010102-20160526011254Uh": 8
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20160606163514Mh.jpeg",
+      "record_annotation_counts": {
+        "010101-20160606163514Mh": 10,
+        "010102-20160606163514Mh": 5
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20160617133654Bh.jpeg",
+      "record_annotation_counts": {
+        "050102-20160617133654Bh": 7,
+        "050103-20160617133654Bh": 5,
+        "050101-20160617133654Bh": 5
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20160628152654Bh.jpeg",
+      "record_annotation_counts": {
+        "020403-20160628152654Bh": 6,
+        "020401-20160628152654Bh": 4
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20160703133714Th.jpeg",
+      "record_annotation_counts": {
+        "010102-20160703133714Th": 7,
+        "010101-20160703133714Th": 8,
+        "010103-20160703133714Th": 7
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20160714235434Lh.jpeg",
+      "record_annotation_counts": {
+        "010101-20160714235434Lh": 9,
+        "010102-20160714235434Lh": 10
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20160810234034Lh.jpeg",
+      "record_annotation_counts": {
+        "010401-20160810234034Lh": 5,
+        "010402-20160810234034Lh": 7,
+        "010403-20160810234034Lh": 8
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20160920230134Lh.jpeg",
+      "record_annotation_counts": {
+        "010402-20160920230134Lh": 8,
+        "010403-20160920230134Lh": 2,
+        "010401-20160920230134Lh": 4
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20160928143554Bh.jpeg",
+      "record_annotation_counts": {
+        "050202-20160928143554Bh": 4,
+        "050201-20160928143554Bh": 4
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20161110151454Bh.jpeg",
+      "record_annotation_counts": {
+        "010203-20161110151454Bh": 3,
+        "010202-20161110151454Bh": 1
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20161129022454Uh.jpeg",
+      "record_annotation_counts": {
+        "010102-20161129022454Uh": 10,
+        "010101-20161129022454Uh": 10
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20161205133714Th.jpeg",
+      "record_annotation_counts": {
+        "010401-20161205133714Th": 4,
+        "010403-20161205133714Th": 2,
+        "010402-20161205133714Th": 3
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20161222133714Th.jpeg",
+      "record_annotation_counts": {
+        "010101-20161222133714Th": 6,
+        "010102-20161222133714Th": 3
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20161224024154Uh.jpeg",
+      "record_annotation_counts": {
+        "010101-20161224024154Uh": 6,
+        "010102-20161224024154Uh": 4,
+        "010103-20161224024154Uh": 5
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20161231133734Ch.jpeg",
+      "record_annotation_counts": {
+        "010203-20161231133734Ch": 4,
+        "010202-20161231133734Ch": 6
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20170103030554Uh.jpeg",
+      "record_annotation_counts": {
+        "010102-20170103030554Uh": 3,
+        "010101-20170103030554Uh": 4,
+        "010103-20170103030554Uh": 3
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20170117175014Mh.jpeg",
+      "record_annotation_counts": {
+        "050101-20170117175014Mh": 3,
+        "050102-20170117175014Mh": 4,
+        "050103-20170117175014Mh": 4
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20170119031254Uh.jpeg",
+      "record_annotation_counts": {
+        "010401-20170119031254Uh": 2,
+        "010403-20170119031254Uh": 1,
+        "010402-20170119031254Uh": 4
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20170218173710Mh.jpeg",
+      "record_annotation_counts": {
+        "010102-20170218173710Mh": 2,
+        "010101-20170218173710Mh": 9
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20170222133710Th.jpeg",
+      "record_annotation_counts": {
+        "010203-20170222133710Th": 1,
+        "010202-20170222133710Th": 2
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20170327143550Bh.jpeg",
+      "record_annotation_counts": {
+        "010203-20170327143550Bh": 5,
+        "010202-20170327143550Bh": 3
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20170329133730Ch.jpeg",
+      "record_annotation_counts": {
+        "010202-20170329133730Ch": 2,
+        "010203-20170329133730Ch": 2
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20170417014150Uh.jpeg",
+      "record_annotation_counts": {
+        "020401-20170417014150Uh": 2,
+        "020403-20170417014150Uh": 1
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20170418013450Uh.jpeg",
+      "record_annotation_counts": {
+        "010102-20170418013450Uh": 2,
+        "010101-20170418013450Uh": 2,
+        "010103-20170418013450Uh": 1
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20170425133730Ch.jpeg",
+      "record_annotation_counts": {
+        "020401-20170425133730Ch": 3,
+        "020403-20170425133730Ch": 2
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20170502233130Lh.jpeg",
+      "record_annotation_counts": {
+        "010201-20170502233130Lh": 1,
+        "010203-20170502233130Lh": 1,
+        "010202-20170502233130Lh": 2
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20170609133710Th.jpeg",
+      "record_annotation_counts": {
+        "050102-20170609133710Th": 1,
+        "050103-20170609133710Th": 2,
+        "050101-20170609133710Th": 1
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20170726235030Lh.jpeg",
+      "record_annotation_counts": {
+        "010201-20170726235030Lh": 7,
+        "010202-20170726235030Lh": 2,
+        "010203-20170726235030Lh": 5
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20170728150230Ch.jpeg",
+      "record_annotation_counts": {
+        "050102-20170728150230Ch": 5,
+        "050103-20170728150230Ch": 4,
+        "050101-20170728150230Ch": 5
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20170804140650Bh.jpeg",
+      "record_annotation_counts": {
+        "010401-20170804140650Bh": 1,
+        "010403-20170804140650Bh": 2,
+        "010402-20170804140650Bh": 3
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20170827165310Mh.jpeg",
+      "record_annotation_counts": {
+        "050103-20170827165310Mh": 2,
+        "050101-20170827165310Mh": 2,
+        "050102-20170827165310Mh": 3
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20170831170750Bh.jpeg",
+      "record_annotation_counts": {
+        "010302-20170831170750Bh": 3,
+        "010303-20170831170750Bh": 3
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20170927143450Bh.jpeg",
+      "record_annotation_counts": {
+        "010403-20170927143450Bh": 1,
+        "010402-20170927143450Bh": 3,
+        "010401-20170927143450Bh": 1
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20171004143950Bh.jpeg",
+      "record_annotation_counts": {
+        "010202-20171004143950Bh": 2,
+        "010203-20171004143950Bh": 5
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20171007133730Ch.jpeg",
+      "record_annotation_counts": {
+        "010403-20171007133730Ch": 1,
+        "010402-20171007133730Ch": 4
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20171008144250Bh.jpeg",
+      "record_annotation_counts": {
+        "010101-20171008144250Bh": 3,
+        "010102-20171008144250Bh": 1
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20171011170310Mh.jpeg",
+      "record_annotation_counts": {
+        "010102-20171011170310Mh": 1,
+        "010101-20171011170310Mh": 2,
+        "010103-20171011170310Mh": 1
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20171022170710Mh.jpeg",
+      "record_annotation_counts": {
+        "020403-20171022170710Mh": 4,
+        "020401-20171022170710Mh": 6
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20171025223130Lh.jpeg",
+      "record_annotation_counts": {
+        "020403-20171025223130Lh": 4,
+        "020401-20171025223130Lh": 6
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20171027223030Lh.jpeg",
+      "record_annotation_counts": {
+        "010102-20171027223030Lh": 9,
+        "010101-20171027223030Lh": 9
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20171029150150Bh.jpeg",
+      "record_annotation_counts": {
+        "010401-20171029150150Bh": 5,
+        "010403-20171029150150Bh": 4,
+        "010402-20171029150150Bh": 6
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20171101133730Ch.jpeg",
+      "record_annotation_counts": {
+        "010102-20171101133730Ch": 1,
+        "010101-20171101133730Ch": 5,
+        "010103-20171101133730Ch": 2
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20171103222630Lh.jpeg",
+      "record_annotation_counts": {
+        "010202-20171103222630Lh": 3,
+        "010201-20171103222630Lh": 1
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20171106171510Mh.jpeg",
+      "record_annotation_counts": {
+        "020401-20171106171510Mh": 4,
+        "020403-20171106171510Mh": 4
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20171115170950Bh.jpeg",
+      "record_annotation_counts": {
+        "050103-20171115170950Bh": 2,
+        "050101-20171115170950Bh": 3
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20171115222230Lh.jpeg",
+      "record_annotation_counts": {
+        "040401-20171115222230Lh": 5,
+        "040402-20171115222230Lh": 8
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20171123222130Lh.jpeg",
+      "record_annotation_counts": {
+        "050102-20171123222130Lh": 4,
+        "050103-20171123222130Lh": 7,
+        "050101-20171123222130Lh": 7
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20180112130330Ch.jpeg",
+      "record_annotation_counts": {
+        "010202-20180112130330Ch": 2,
+        "010203-20180112130330Ch": 2
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20180202130330Ch.jpeg",
+      "record_annotation_counts": {
+        "050103-20180202130330Ch": 3,
+        "050102-20180202130330Ch": 1,
+        "050101-20180202130330Ch": 2
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20180306081810Th.jpeg",
+      "record_annotation_counts": {
+        "010402-20180306081810Th": 2,
+        "010401-20180306081810Th": 4,
+        "010403-20180306081810Th": 3
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20180309000910Mh.jpeg",
+      "record_annotation_counts": {
+        "010101-20180309000910Mh": 1,
+        "010103-20180309000910Mh": 1
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20180318020350Uh.jpeg",
+      "record_annotation_counts": {
+        "010101-20180318020350Uh": 2,
+        "010102-20180318020350Uh": 1,
+        "010103-20180318020350Uh": 1
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20180318232230Lh.jpeg",
+      "record_annotation_counts": {
+        "020403-20180318232230Lh": 1,
+        "020401-20180318232230Lh": 2
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20180804234530Lh.jpeg",
+      "record_annotation_counts": {
+        "010203-20180804234530Lh": 1,
+        "010201-20180804234530Lh": 1,
+        "010202-20180804234530Lh": 1
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20180805232510Mh.jpeg",
+      "record_annotation_counts": {
+        "010301-20180805232510Mh": 1,
+        "010302-20180805232510Mh": 1
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20180825205030Ch.jpeg",
+      "record_annotation_counts": {
+        "010103-20180825205030Ch": 2,
+        "010101-20180825205030Ch": 3,
+        "010102-20180825205030Ch": 2
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20180926014350Uh.jpeg",
+      "record_annotation_counts": {
+        "010303-20180926014350Uh": 1,
+        "010302-20180926014350Uh": 1
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20181101230010Mh.jpeg",
+      "record_annotation_counts": {
+        "050103-20181101230010Mh": 2,
+        "050101-20181101230010Mh": 2
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20190412025430Lh.jpeg",
+      "record_annotation_counts": {
+        "010403-20190412025430Lh": 1,
+        "010401-20190412025430Lh": 1,
+        "010402-20190412025430Lh": 1
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20190602025430Lh.jpeg",
+      "record_annotation_counts": {
+        "010101-20190602025430Lh": 1,
+        "010102-20190602025430Lh": 3
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20190609123330Ch.jpeg",
+      "record_annotation_counts": {
+        "010301-20190609123330Ch": 4,
+        "010302-20190609123330Ch": 3
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20190611032810Mh.jpeg",
+      "record_annotation_counts": {
+        "010202-20190611032810Mh": 3,
+        "010201-20190611032810Mh": 1,
+        "010203-20190611032810Mh": 1
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20190626025430Lh.jpeg",
+      "record_annotation_counts": {
+        "010102-20190626025430Lh": 2,
+        "010103-20190626025430Lh": 1,
+        "010101-20190626025430Lh": 2
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20190701123830Ch.jpeg",
+      "record_annotation_counts": {
+        "040301-20190701123830Ch": 1,
+        "040302-20190701123830Ch": 4
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20190926165810Mh.jpeg",
+      "record_annotation_counts": {
+        "050303-20190926165810Mh": 1,
+        "050302-20190926165810Mh": 1
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20200110073230Lh.jpeg",
+      "record_annotation_counts": {
+        "010102-20200110073230Lh": 1,
+        "010103-20200110073230Lh": 1,
+        "010101-20200110073230Lh": 1
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20200114073230Lh.jpeg",
+      "record_annotation_counts": {
+        "020401-20200114073230Lh": 2,
+        "020403-20200114073230Lh": 1
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20201227202710Mh.jpeg",
+      "record_annotation_counts": {
+        "010402-20201227202710Mh": 4,
+        "010403-20201227202710Mh": 4,
+        "010401-20201227202710Mh": 4
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20210201020330Lh.jpeg",
+      "record_annotation_counts": {
+        "010202-20210201020330Lh": 2,
+        "010201-20210201020330Lh": 3,
+        "010203-20210201020330Lh": 1
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20210222222850Bh.jpeg",
+      "record_annotation_counts": {
+        "010103-20210222222850Bh": 3,
+        "010101-20210222222850Bh": 2
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20210223222830Ch.jpeg",
+      "record_annotation_counts": {
+        "010401-20210223222830Ch": 2,
+        "010402-20210223222830Ch": 5,
+        "010403-20210223222830Ch": 3
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20210331231510Mh.jpeg",
+      "record_annotation_counts": {
+        "040302-20210331231510Mh": 1,
+        "040301-20210331231510Mh": 1
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20210616142650Bh.jpeg",
+      "record_annotation_counts": {
+        "040401-20210616142650Bh": 1,
+        "040402-20210616142650Bh": 4
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20210624133950Bh.jpeg",
+      "record_annotation_counts": {
+        "010303-20210624133950Bh": 1,
+        "010302-20210624133950Bh": 2
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20210626133950Bh.jpeg",
+      "record_annotation_counts": {
+        "040301-20210626133950Bh": 3,
+        "040303-20210626133950Bh": 1
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20210817165030Mh.jpeg",
+      "record_annotation_counts": {
+        "010403-20210817165030Mh": 2,
+        "010402-20210817165030Mh": 4,
+        "010401-20210817165030Mh": 2
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20211225025850Uh.jpeg",
+      "record_annotation_counts": {
+        "010203-20211225025850Uh": 1,
+        "010201-20211225025850Uh": 1,
+        "010202-20211225025850Uh": 1
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20211231223430Lh.jpeg",
+      "record_annotation_counts": {
+        "030401-20211231223430Lh": 3,
+        "030403-20211231223430Lh": 3
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20220122085210Th.jpeg",
+      "record_annotation_counts": {
+        "020403-20220122085210Th": 2,
+        "020401-20220122085210Th": 3
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20220328143550Bh.jpeg",
+      "record_annotation_counts": {
+        "050103-20220328143550Bh": 1,
+        "050101-20220328143550Bh": 1,
+        "050102-20220328143550Bh": 1
+      },
+      "different_counts": false
+    },
+    {
+      "file_name": "20220622205632Bh.jpeg",
+      "record_annotation_counts": {
+        "050103-20220622205632Bh": 8,
+        "050102-20220622205632Bh": 8,
+        "050101-20220622205632Bh": 7
+      },
+      "different_counts": true
+    },
+    {
+      "file_name": "20220721185332Bh.jpeg",
+      "record_annotation_counts": {
+        "010403-20220721185332Bh": 7,
+        "010401-20220721185332Bh": 17,
+        "010402-20220721185332Bh": 12
+      },
+      "different_counts": true
+    }
+  ]
+}

@@ -23,7 +23,7 @@ python scripts/inspect_dataset.py --dataset-root data/raw/MAGFiLO_1.0_Kaggle_202
 python scripts/visualize_samples.py --dataset-root data/raw/MAGFiLO_1.0_Kaggle_2026 --output reports/figures --sample-size 3 --seed 2026
 ```
 
-Use `--annotations path/to/training.json` to override the annotation path. Both scripts accept `--help`. Output must be outside raw data. A nonzero inspection exit status means reported issues; malformed schemas or duplicate IDs raise an explicit error. Sample limits affect image/mask decoding, not JSON counts. Zero inspection sample limits mean all images/records. To check every mask explicitly, use `--check-masks --mask-records 0` (not performed in the Stage 1 run).
+Use `--annotations path/to/training.json` to override the annotation path. Both scripts accept `--help`. Output must be outside raw data. A nonzero inspection exit status means reported issues; malformed schemas or duplicate IDs raise an explicit error. Sample limits affect image/mask decoding, not JSON counts. Zero inspection sample limits mean all images/records. To check every mask explicitly, use `--check-masks --mask-records 0` (completed in the Stage 1 review follow-up).
 
 On a restricted headless machine, give Matplotlib a writable cache if needed: `MPLCONFIGDIR=/tmp/filament-matplotlib python scripts/visualize_samples.py ...`. This affects plotting cache only, not the data.
 
@@ -67,9 +67,9 @@ Each inspection output directory contains:
 - `area_histogram.csv`: area bins and counts; the final bin includes its upper edge.
 - `run.log`: captured console summary for the checked-in runs.
 
-The JSON defines Left, Right, Unidentifiable, and Ambiguous categories; Ambiguous has zero annotation instances. Stored areas range from 9 to 37,739 pixels², with median 1,228. Full image checks found no corrupt files, missing filenames, dimension/type mismatches, or broken annotation references. Seventeen masks from three sampled records passed decoding and matched stored areas; this is not an exhaustive mask validation.
+The JSON defines Left, Right, Unidentifiable, and Ambiguous categories; Ambiguous has zero annotation instances. Stored areas range from 9 to 37,739 pixels², with median 1,228. Full image checks found no corrupt files, missing filenames, dimension/type mismatches, or broken annotation references. The initial run checked seventeen masks. The review follow-up decoded all 8,199 masks successfully, with exact stored-area agreement and no reported issues. See [review follow-up](reports/stage1_review_followup.md) and `reports/stage1_masks_full/summary.json`.
 
-The raw ZIP and dataset are ignored by Git, as are environments, credentials, caches, and common large intermediate outputs. Nothing has been committed or pushed.
+The raw ZIP and dataset are ignored by Git, as are environments, credentials, caches, and common large intermediate outputs. The Stage 1 implementation is present in commit `4f74ec9`. The review follow-up remains uncommitted; no commit or push was performed during that follow-up.
 
 ## Original download
 
