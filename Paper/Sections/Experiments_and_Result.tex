@@ -1,0 +1,35 @@
+
+
+\subsection{Experimental Results}
+\label{subsec:experimental_results}
+
+To evaluate the effect of image preprocessing on solar
+filament segmentation, five preprocessing configurations
+are considered: the original image, Gaussian smoothing,
+CLAHE, black-hat filtering, and the proposed sequential
+pipeline combining all three techniques. Each configuration
+is evaluated using K-means, agglomerative hierarchical
+clustering, and DBSCAN.
+
+\begin{table}[ht]
+\centering
+\caption{Comparison of preprocessing techniques and clustering
+algorithms for solar filament segmentation. Each cell reports IoU / Dice.}
+\label{tab:clustering_comparison}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{3cm}ccc}
+\hline
+\textbf{Preprocessing} & \textbf{K-means} & \textbf{Agglo.} & \textbf{DBSCAN} \\
+\hline
+Original (Baseline)   & -- / -- & -- / -- & -- / -- \\
+Gaussian Smoothing    & -- / -- & -- / -- & -- / -- \\
+CLAHE                 & -- / -- & -- / -- & -- / -- \\
+Black-hat Filtering   & -- / -- & -- / -- & -- / -- \\ 
+Gauss.\,$\rightarrow$\,
+CLAHE\,
+$\rightarrow$\,Black-hat
+                            & -- / -- & -- / -- & -- / -- \\
+\hline
+\end{tabular}
+\end{table}

@@ -1,0 +1,22 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Solar filaments are cool, dense plasma structures suspended above the solar surface by magnetic fields along polarity inversion lines. When observed against the solar disk in the hydrogen-alpha (H$\alpha$) wavelength, they appear as dark, elongated structures with complex geometrical features like central spines and branching barbs due to radiative absorption \cite{gibson2018solar,ahmadzadeh2024dataset}. Identifying these filaments is critical for space weather forecasting; their eruptions trigger solar flares and coronal mass ejections (CMEs) that disrupt terrestrial power grids, satellite operations, and communication systems \cite{ahmadzadeh2024dataset,diercke2024universal}. 
+
+However, automatic filament segmentation remains challenging. In H$\alpha$ observations, filaments vary widely in size, thickness, and intensity, and their boundaries often blur into the dynamic solar background or get confounded by other dark features like sunspots \cite{qu2005automatic,ahmadzadeh2024dataset}. While existing research relies heavily on mathematical morphology, thresholding, or supervised deep learning \cite{qu2005automatic,diercke2024universal}, these methods heavily depend on high-quality feature representations and extensive training data, leaving a gap in understanding how traditional unsupervised clustering operates under varying image states.
+
+To evaluate these methods systematically, this study utilizes the Manually Annotated GONG Filaments in H-alpha Observations (MAGFiLO v1.0) dataset \cite{ahmadzadeh2024dataset}. We use its high-quality, manually reviewed segmentation polygons to construct binary ground-truth masks mapping filament and non-filament pixels. Auxiliary annotations, such as magnetic chirality labels, are excluded as they fall outside the scope of pixel-level semantic segmentation.
+
+The primary motivation of this work is to investigate how image preprocessing influences unsupervised clustering performance. Preprocessing alters the intensity distributions, local contrast, and spatial characteristics that form the foundation of clustering distance metrics. While Shannon entropy \cite{shannon1948mathematical} provides a quantitative measure of this intensity uncertainty, reducing entropy via preprocessing does not guarantee better segmentation; excessive smoothing can inadvertently strip away fine filament structures. This trade-off motivates an experimental analysis of the relationship between preprocessing techniques, image entropy, and unsupervised segmentation accuracy.
+
+Consequently, this paper evaluates full-image solar filament semantic segmentation across three distinct algorithmic families: partitional (K-means), hierarchical (Agglomerative), and density-based (DBSCAN) clustering. We benchmark their performance under isolated and sequential preprocessing conditions, converting the resulting clusters into binary masks evaluated against MAGFiLO ground truth using Intersection over Union (IoU), Dice similarity coefficient, precision, and recall.
+
+The main objectives and contributions of this study are as follows:
+\begin{itemize}
+    \item To analyze the effects of diverse image preprocessing techniques on the intensity characteristics and Shannon entropy of full-disk H$\alpha$ solar images.
+    \item To establish a comparative unsupervised filament segmentation framework spanning partitional, hierarchical, and density-based clustering.
+    \item To systematically benchmark preprocessing--clustering pipelines against expert-annotated masks to identify configurations that optimize segmentation accuracy.
+\end{itemize}
+
+% \noindent\textbf{Principal findings:}
+% \emph{[To be completed after experimentation. Report the best-performing preprocessing--clustering combination, its IoU and Dice scores, and whether changes in image entropy were associated with improved segmentation performance.]}

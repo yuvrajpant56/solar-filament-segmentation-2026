@@ -46,3 +46,24 @@ def plot_areas(areas):
     axes[1].hist(np.log10(np.asarray(areas)+1),bins=40)
     axes[1].set(xlabel="log10(area + 1)",ylabel="Annotation instances",title="Area distribution on log scale")
     return fig
+
+
+def plot_annotation_overlay(image: np.ndarray, index: AnnotationIndex, image_id):
+    """Overlay cyan instance outlines directly on one unprocessed training image."""
+    record = index.images[image_id]
+    if image.shape != (record['height'], record['width']):
+        raise ValueError('Image shape does not match annotation record')
+    annotations = index.by_image[image_id]
+    fig, ax = plt.subplots(figsize=(10,10), constrained_layout=True)
+    ax.imshow(image, cmap='gray', vmin=0, vmax=255)
+    for number, annotation in enumerate(annotations, 1):
+        mask = index.decode(annotation)
+        if mask.any():
+            ax.contour(mask, levels=[0.5], colors=['cyan'], linewidths=1.1)
+            x, y, _, _ = annotation['bbox']
+            ax.text(x, y-8, str(number), color='yellow', fontsize=9,
+                    bbox=dict(facecolor='black', alpha=0.5, edgecolor='none', pad=1))
+    ax.set_title(f"{record['file_name']}\nCOCO record: {image_id}\n"
+                 f"{len(annotations)} annotated filaments — cyan outlines, yellow instance numbers")
+    ax.set_axis_off()
+    return fig

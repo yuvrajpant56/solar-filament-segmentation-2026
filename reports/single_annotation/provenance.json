@@ -1,0 +1,60 @@
+{
+  "file_name": "20120427063154Uh.jpeg",
+  "image_id": "010101-20120427063154Uh",
+  "available_record_ids": [
+    "010101-20120427063154Uh",
+    "010102-20120427063154Uh"
+  ],
+  "instances": [
+    {
+      "number": 1,
+      "annotation_id": "bf2c2791-cb7b-4981-96fe-a07dbc945935",
+      "category_id": 1
+    },
+    {
+      "number": 2,
+      "annotation_id": "479b771d-6379-4fb5-9c66-525f4b829f71",
+      "category_id": 2
+    },
+    {
+      "number": 3,
+      "annotation_id": "36648b88-fff1-4dce-a458-64b49b523648",
+      "category_id": 1
+    },
+    {
+      "number": 4,
+      "annotation_id": "f82761ae-1e87-4522-aa21-03952d611134",
+      "category_id": 3
+    },
+    {
+      "number": 5,
+      "annotation_id": "3a653c20-48af-460b-965e-9f2cc0920618",
+      "category_id": 2
+    },
+    {
+      "number": 6,
+      "annotation_id": "5fcceb47-5405-459d-a629-0b9f8f12a0a9",
+      "category_id": 3
+    },
+    {
+      "number": 7,
+      "annotation_id": "8d61ef08-0d0f-4970-b371-d974373ed5a1",
+      "category_id": 3
+    },
+    {
+      "number": 8,
+      "annotation_id": "2adbd407-cd7d-4aff-94a3-b2e85d1ba1c1",
+      "category_id": 3
+    },
+    {
+      "number": 9,
+      "annotation_id": "48c458f6-c6c1-400a-ae76-c15b43a9c7fd",
+      "category_id": 2
+    },
+    {
+      "number": 10,
+      "annotation_id": "cf87add2-9fa1-40f4-b9b4-f5f30bd69187",
+      "category_id": 1
+    }
+  ]
+}
