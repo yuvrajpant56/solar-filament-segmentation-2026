@@ -4,7 +4,7 @@ Graduate Data Mining project: understand the official [MAGFiLO competition datas
 
 ## Install and run
 
-Run from the project root. Python 3.11+ is required; this run used Python 3.14.5.
+Run from the project root
 
 ```sh
 python3 -m venv .venv
@@ -23,12 +23,6 @@ python scripts/inspect_dataset.py --dataset-root data/raw/MAGFiLO_1.0_Kaggle_202
 python scripts/visualize_samples.py --dataset-root data/raw/MAGFiLO_1.0_Kaggle_2026 --output reports/figures --sample-size 3 --seed 2026
 ```
 
-Use `--annotations path/to/training.json` to override the annotation path. Both scripts accept `--help`. Output must be outside raw data. A nonzero inspection exit status means reported issues; malformed schemas or duplicate IDs raise an explicit error. Sample limits affect image/mask decoding, not JSON counts. Zero inspection sample limits mean all images/records. To check every mask explicitly, use `--check-masks --mask-records 0` (completed in the Stage 1 review follow-up).
-
-On a restricted headless machine, give Matplotlib a writable cache if needed: `MPLCONFIGDIR=/tmp/filament-matplotlib python scripts/visualize_samples.py ...`. This affects plotting cache only, not the data.
-
-Direct dependencies are pinned in `requirements.txt`; the installed transitive versions are recorded in `reports/environment.txt`. `pyproject.toml` declares the installable package and compatible minimum dependencies. NumPy and Pillow image arrays are loaded one file at a time. The small annotation JSON and metadata indexes are kept in memory; the image dataset is not.
-
 ## Modules
 
 | Module | Responsibility |
@@ -38,7 +32,6 @@ Direct dependencies are pinned in `requirements.txt`; the installed transitive v
 | `exploration.py` | Shared CLI setup, deterministic sampling, streaming checks, CSV/JSON reports, and output-directory protection. |
 | `visualization.py` | Original image, decoded mask outlines, numbered instance colors, intensity histogram, and area distributions. |
 
-`preprocessing.py` and `clustering.py` are deliberately deferred, rather than created as empty placeholders. The original inventory script is preserved as `scripts/inventory_raw_archive.py`; its original reports remain unchanged.
 
 ## Data identity and mask conventions
 
@@ -69,8 +62,6 @@ Each inspection output directory contains:
 
 The JSON defines Left, Right, Unidentifiable, and Ambiguous categories; Ambiguous has zero annotation instances. Stored areas range from 9 to 37,739 pixels², with median 1,228. Full image checks found no corrupt files, missing filenames, dimension/type mismatches, or broken annotation references. The initial run checked seventeen masks. The review follow-up decoded all 8,199 masks successfully, with exact stored-area agreement and no reported issues. See [review follow-up](reports/stage1_review_followup.md) and `reports/stage1_masks_full/summary.json`.
 
-The raw ZIP and dataset are ignored by Git, as are environments, credentials, caches, and common large intermediate outputs. The Stage 1 implementation is present in commit `4f74ec9`. The review follow-up remains uncommitted; no commit or push was performed during that follow-up.
-
 ## Original download
 
 The dataset is already present. The initial download used official Kaggle CLI 2.2.4:
@@ -79,5 +70,3 @@ The dataset is already present. The initial download used official Kaggle CLI 2.
 kaggle auth login
 kaggle competitions download -c filament-segmentation-2026 -p data/raw
 ```
-
-Authenticate in the browser; never paste credentials into code or chat. The archive was integrity-checked and extracted under `data/raw/`. Current SHA-256 values for all 889 raw files match the original manifest. See `reports/raw_integrity.json` and the preserved `reports/dataset_manifest.json`.
