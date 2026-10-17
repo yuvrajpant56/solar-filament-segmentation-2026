@@ -1,72 +1,59 @@
-# Solar Filament Segmentation 2026 — Stage 1
+# Solar Filament Dataset — Stage 1
 
-Graduate Data Mining project: understand the official [MAGFiLO competition dataset](https://www.kaggle.com/competitions/filament-segmentation-2026/data) before choosing methods. No preprocessing, clustering, learning, or submissions are implemented.
+This project explores the MAGFiLO images and their filament annotations. Stage 1 checks the files, summarizes the dataset, and creates figures. It does not run preprocessing or clustering.
 
-## Install and run
+There are 707 training images and 180 test images, each 2048 × 2048 pixels. The training JSON contains 1,154 image records and 8,199 annotations. Some records refer to the same image; we keep their annotations separate.
 
-Run from the project root
+## Setup
+
+Use Python 3.11 or newer. Run these commands from the project folder:
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
 python -m pip install -e '.[dev]'
-python -m pytest -q
-
-# All JSON metadata; decode five images per split and masks for three records.
-python scripts/inspect_dataset.py --dataset-root data/raw/MAGFiLO_1.0_Kaggle_2026 --output reports/stage1_sample --sample-size 5 --check-masks --mask-records 3 --seed 2026
-
-# Check every physical image, keeping mask checks sampled.
-python scripts/inspect_dataset.py --dataset-root data/raw/MAGFiLO_1.0_Kaggle_2026 --output reports/stage1_full --sample-size 0 --check-masks --mask-records 3 --seed 2026
-
-# Three reproducible physical training images, one COCO record each.
-python scripts/visualize_samples.py --dataset-root data/raw/MAGFiLO_1.0_Kaggle_2026 --output reports/figures --sample-size 3 --seed 2026
 ```
 
-## Modules
+The extracted dataset should be in `data/raw/MAGFiLO_1.0_Kaggle_2026/`, with `train/` and `test/` inside. To use another location, add `--dataset-root /path/to/dataset` to the commands below. Raw data is ignored by Git and is never modified.
 
-| Module | Responsibility |
-|---|---|
-| `dataset.py` | Build deterministic filename-to-path indexes; reject ambiguous physical names; load and validate one grayscale JPEG as a NumPy uint8 array. |
-| `annotations.py` | Validate/index original COCO records and categories, report broken references, retain repeated filename groups, decode polygon and standard RLE masks. |
-| `exploration.py` | Shared CLI setup, deterministic sampling, streaming checks, CSV/JSON reports, and output-directory protection. |
-| `visualization.py` | Original image, decoded mask outlines, numbered instance colors, intensity histogram, and area distributions. |
-
-
-## Data identity and mask conventions
-
-Physical JPEGs, COCO image records, and annotation instances are different units:
-
-- 707 training JPEGs, 180 test JPEGs; all 2048 × 2048 grayscale uint8.
-- 1,154 COCO image records refer to the 707 training JPEGs. IDs are strings such as `040301-20140609195854Bh`; annotations refer to the complete string ID.
-- 8,199 annotations retain their original UUID, image ID, category ID and metadata.
-- 296 filenames have multiple COCO records: 145 have two and 151 have three. The remaining 411 have one.
-
-All actual training segmentations are lists of COCO polygons, not RLE objects. Polygon coordinates are `(x, y)`; array masks use `[y, x]`. `pycocotools` rasterizes at the native record dimensions. Synthetic nonsquare-image tests check orientation and placement. Standard compressed/uncompressed RLE support is also tested, but no downloaded annotation uses it.
-
-Annotations from separate image records are never merged into a training target or plot. The per-physical-image CSV sums counts across records for auditing only. Figure sampling selects physical filenames with seed 2026 and then the lexicographically first record ID per filename; `provenance.json` lists all alternate records and maps each plotted instance number to its original annotation ID. In the colored display only, later instances cover earlier instances where masks overlap; original masks and annotation records are unchanged. No test annotations are read.
-
-## Reports and findings
-
-See [Stage 1 findings](reports/stage1_findings.md) and [full inspection JSON](reports/stage1_full/summary.json).
-
-Each inspection output directory contains:
-
-- `summary.json`: scope, seed, totals, categories, repeats, area statistics, and issues.
-- `image_records.csv`: count per COCO image record.
-- `physical_images.csv`: training filenames, constituent record IDs, and counts across those records.
-- `image_checks.csv`: split, filename, dimensions, dtype, intensity extrema, and any read errors for checked files.
-- `annotations.csv`: original IDs, category, stored area, sampled decoded area/difference/errors. Blank decoded fields mean not checked.
-- `area_histogram.csv`: area bins and counts; the final bin includes its upper edge.
-- `run.log`: captured console summary for the checked-in runs.
-
-The JSON defines Left, Right, Unidentifiable, and Ambiguous categories; Ambiguous has zero annotation instances. Stored areas range from 9 to 37,739 pixels², with median 1,228. Full image checks found no corrupt files, missing filenames, dimension/type mismatches, or broken annotation references. The initial run checked seventeen masks. The review follow-up decoded all 8,199 masks successfully, with exact stored-area agreement and no reported issues. See [review follow-up](reports/stage1_review_followup.md) and `reports/stage1_masks_full/summary.json`.
-
-## Original download
-
-The dataset is already present. The initial download used official Kaggle CLI 2.2.4:
+## Run Stage 1
 
 ```sh
-kaggle auth login
-kaggle competitions download -c filament-segmentation-2026 -p data/raw
+# Run the unit tests.
+python -m pytest -q
+
+# Inspect metadata and a small sample of images and masks.
+python scripts/inspect_dataset.py --output reports/stage1_sample --sample-size 5 --check-masks --mask-records 3 --seed 2026
+
+# Generate three training-image examples with annotations.
+python scripts/visualize_samples.py --output reports/figures --sample-size 3 --seed 2026
+
+# Plot brightness histograms using all 707 training images.
+python scripts/plot_dataset_histograms.py
 ```
+
+For a full image and mask check:
+
+```sh
+python scripts/inspect_dataset.py --output reports/stage1_masks_full --sample-size 0 --check-masks --mask-records 0 --seed 2026
+```
+
+Inspection saves JSON summaries and CSV tables. Sample figures go to `reports/figures/`; their `provenance.json` identifies the annotation records used. Dataset histograms go to `Paper/Fig/`, with supporting numbers in `reports/dataset_histograms/`. Use `--help` on any script for more options.
+
+## File structure
+
+```text
+├── data/raw/             Original images and annotation JSON
+├── src/filament_mining/  Reusable Stage 1 Python functions
+├── scripts/             Commands for inspection and plotting
+├── tests/               Small tests for image and annotation loading
+├── reports/             Dataset summaries, checks, figures, and provenance
+├── Paper/               LaTeX paper, sections, and paper figures
+├── pyproject.toml       Package setup and dependencies
+├── requirements.txt     Dependency list
+└── README.md
+```
+
+In `src/filament_mining/`, `dataset.py` loads images, `annotations.py` reads records and decodes masks, `exploration.py` handles inspection helpers, and `visualization.py` makes plots.
+
+The report folders keep the small inspection (`stage1_sample`), full image check (`stage1_full`), full mask check (`stage1_masks_full`), sample figures (`figures`), one-image overlay (`single_annotation`), and training histograms (`dataset_histograms`). The findings are summarized in `reports/stage1_findings.md` and `reports/stage1_review_followup.md`.

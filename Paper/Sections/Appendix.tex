@@ -1,0 +1,28 @@
+\clearpage
+\onecolumn
+\appendices
+\section{Dataset Examples}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesubsectiondis}{\thesubsection}
+\subsection{A sample training image}
+\label{app:sample-image}
+
+Figure~\ref{fig:appendix-sample} shows one training image and the
+10 filament annotations from a single COCO image record. The top
+row compares the original image with the annotated boundaries.
+The bottom-left panel shows the individual masks; the colors and
+numbers distinguish filament instances, not chirality classes.
+The histogram shows the brightness of all pixels in this image.
+Its peak near zero includes the dark background outside the Sun.
+This example helps us see where the labeled filaments are and how
+they differ in size and shape. No preprocessing has been applied,
+and annotations from other records of this image are kept separate.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{../reports/figures/sample_01.png}
+    \caption{Training image \texttt{20120427063154Uh.jpeg}, with
+    outlines and instance masks from COCO record
+    \texttt{010101-20120427063154Uh}, and its pixel-intensity histogram.}
+    \label{fig:appendix-sample}
+\end{figure}

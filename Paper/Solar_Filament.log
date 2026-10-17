@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.22)  14 OCT 2026 23:53
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.22)  16 OCT 2026 23:59
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -578,7 +578,7 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) (/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )) (./Sections/Related_Work.tex) (./Sections/Method.tex
-<Fig/Group 16.png, id=75, 8631.24625pt x 3390.6675pt>
+<Fig/Group 16.png, id=83, 8631.24625pt x 3390.6675pt>
 File: Fig/Group 16.png Graphic file (type png)
 <use Fig/Group 16.png>
 Package pdftex.def Info: Fig/Group 16.png  used on input line 17.
@@ -587,7 +587,7 @@ Package pdftex.def Info: Fig/Group 16.png  used on input line 17.
 
 
 ]
-<Fig/dataset_histograms.pdf, id=97, 513.11702pt x 202.356pt>
+<Fig/dataset_histograms.pdf, id=105, 513.11702pt x 202.356pt>
 File: Fig/dataset_histograms.pdf Graphic file (type pdf)
 <use Fig/dataset_histograms.pdf>
 Package pdftex.def Info: Fig/dataset_histograms.pdf  used on input line 70.
@@ -612,7 +612,21 @@ Underfull \hbox (badness 10000) in paragraph at lines 29--32
 []|\OT1/ptm/m/n/9 (+20) Gauss.$\OMS/cmsy/m/n/9 !$ \OT1/ptm/m/n/9 (+20) CLAHE
  []
 
-) (./Sections/Discussion_and_Conclusion.tex) (./Solar_Filament.bbl)
+) (./Sections/Discussion_and_Conclusion.tex) (./Solar_Filament.bbl) (./Sections/Appendix.tex [4
+pdfTeX warning (ext4): destination with the same identifier (name{table.1}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.1 \clearpage
+              ]
+<../reports/figures/sample_01.png, id=209, 867.24pt x 794.97pt>
+File: ../reports/figures/sample_01.png Graphic file (type png)
+<use ../reports/figures/sample_01.png>
+Package pdftex.def Info: ../reports/figures/sample_01.png  used on input line 23.
+(pdftex.def)             Requested size: 258.0pt x 236.50348pt.
+LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 26.
+ (/usr/local/texlive/2026/texmf-dist/tex/latex/psnfss/ot1pcr.fd
+File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
+))
 
 ** Conference Paper **
 Before submitting the final camera ready copy, remember to:
@@ -624,32 +638,35 @@ Before submitting the final camera ready copy, remember to:
  uses only Type 1 fonts and that every step in the generation
  process uses the appropriate paper size.
 
-[4
-pdfTeX warning (ext4): destination with the same identifier (name{table.1}) has been already used, duplicate ignored
+[5
+
+
+
+pdfTeX warning (ext4): destination with the same identifier (name{figure.3}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.118 \end{document}
-                    ] (./Solar_Filament.aux)
+l.121 \end{document}
+                     <../reports/figures/sample_01.png>] (./Solar_Filament.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `Solar_Filament.out' has not changed.
-(rerunfilecheck)             Checksum: 46F30A0CA41905D2195FC9735EFD8894;2483.
+(rerunfilecheck)             Checksum: 512D38F11AC4FA225BF8BD86AEB2D65E;2869.
  ) 
 Here is how much of TeX's memory you used:
- 16343 strings out of 467525
- 259704 string characters out of 5418982
- 737567 words of memory out of 5000000
- 44729 multiletter control sequences out of 15000+600000
- 677036 words of font info for 257 fonts, out of 8000000 for 9000
+ 16417 strings out of 467525
+ 261197 string characters out of 5418982
+ 737807 words of memory out of 5000000
+ 44788 multiletter control sequences out of 15000+600000
+ 677617 words of font info for 260 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  75i,11n,79p,1068b,455s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on Solar_Filament.pdf (4 pages, 4110953 bytes).
+</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on Solar_Filament.pdf (5 pages, 4810732 bytes).
 PDF statistics:
- 276 PDF objects out of 1000 (max. 8388607)
- 194 compressed objects within 2 object streams
- 44 named destinations out of 1000 (max. 500000)
- 50307 words of extra memory for PDF output out of 51595 (max. 10000000)
+ 301 PDF objects out of 1000 (max. 8388607)
+ 213 compressed objects within 3 object streams
+ 50 named destinations out of 1000 (max. 500000)
+ 50840 words of extra memory for PDF output out of 51595 (max. 10000000)
 
