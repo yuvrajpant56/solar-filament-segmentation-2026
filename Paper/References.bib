@@ -1,7 +1,5 @@
-
 @article{ahmadzadeh2024dataset,
-  title   = {A dataset of manually annotated filaments
-             from H-alpha observations},
+  title   = {{A dataset of manually annotated filaments from H-alpha observations}},
   author  = {Ahmadzadeh, Azim and
              Adhyapak, Rohan and
              Chaurasiya, Kartik and
@@ -22,103 +20,99 @@
              Seelamneni, Sri Harsha},
   journal = {Scientific Data},
   volume  = {11},
+  number  = {1},
   pages   = {1031},
   year    = {2024},
   doi     = {10.1038/s41597-024-03876-y}
 }
 
 @article{gibson2018solar,
-  title   = {Solar prominences: theory and models:
-             Fleshing out the magnetic skeleton},
+  title   = {{Solar prominences: theory and models}},
   author  = {Gibson, Sarah E.},
   journal = {Living Reviews in Solar Physics},
   volume  = {15},
+  number  = {1},
   pages   = {7},
   year    = {2018},
   doi     = {10.1007/s41116-018-0016-2}
 }
 
 @article{qu2005automatic,
-  title   = {Automatic solar filament detection
-             using image processing techniques},
+  title   = {{Automatic Solar Filament Detection Using Image Processing Techniques}},
   author  = {Qu, Ming and
              Shih, Frank Y. and
              Jing, Ju and
              Wang, Haimin},
   journal = {Solar Physics},
   volume  = {228},
-  number  = {1-2},
+  number  = {1},
   pages   = {119--135},
   year    = {2005},
   doi     = {10.1007/s11207-005-5780-1}
 }
 
 @article{diercke2024universal,
-  title   = {A universal method for solar filament
-             detection from H-alpha observations
-             using semi-supervised deep learning},
-  author  = {Diercke, Andrea and
-             Jarolim, Robert and
-             Kuckein, Christoph and
-             Gonz{\'a}lez Manrique, Sergio J. and
-             Ziener, Marco and
-             Veronig, Astrid M. and
-             Denker, Carsten and
-             P{\"o}tzi, Werner and
-             Podladchikova, Tatiana and
-             Pevtsov, Alexei A.},
-  journal = {Astronomy \& Astrophysics},
-  volume  = {686},
-  pages   = {A213},
-  year    = {2024},
-  doi     = {10.1051/0004-6361/202348314}
-}
+   title={{A universal method for solar filament detection from H$\alpha$ observations using semi-supervised deep learning}},
+   volume={686},
+   ISSN={1432-0746},
+   url={http://dx.doi.org/10.1051/0004-6361/202348314},
+   DOI={10.1051/0004-6361/202348314},
+   journal={Astronomy \& Astrophysics},
+   publisher={EDP Sciences},
+   author={Diercke, Andrea and Jarolim, Robert and Kuckein, Christoph and Gonz{\'a}lez Manrique, Sergio J. and Ziener, Marco and Veronig, Astrid M. and Denker, Carsten and P{\"o}tzi, Werner and Podladchikova, Tatiana and Pevtsov, Alexei A.},
+   year={2024},
+   month=jun, pages={A213}}
 
 @article{shannon1948mathematical,
-  title   = {A Mathematical Theory of Communication},
-  author  = {Shannon, Claude E.},
-  journal = {The Bell System Technical Journal},
-  volume  = {27},
-  number  = {3},
-  pages   = {379--423},
-  year    = {1948},
-  doi     = {10.1002/j.1538-7305.1948.tb01338.x}
-}
+  author={Shannon, C. E.},
+  journal={The Bell System Technical Journal}, 
+  title={{A mathematical theory of communication}}, 
+  year={1948},
+  volume={27},
+  number={3},
+  pages={379-423},
+  keywords={},
+  doi={10.1002/j.1538-7305.1948.tb01338.x}}
 
 
 
-@book{lindeberg1994scale,
+@article{lindeberg1994scale,
+  title     = {{Scale-space theory: A basic tool for analysing structures at different scales}},
   author    = {Lindeberg, Tony},
-  title     = {Scale-Space Theory in Computer Vision},
-  publisher = {Springer},
+  journal   = {Journal of Applied Statistics},
+  volume    = {21},
+  number    = {1-2},
+  pages     = {225--270},
   year      = {1994},
-  series    = {The Springer International Series
-               in Engineering and Computer Science},
-  volume    = {256},
-  doi       = {10.1007/978-1-4757-6465-9}
+  publisher = {Taylor \& Francis},
+  doi       = {10.1080/757582976}
 }
 
-@incollection{zuiderveld1994clahe,
-  author    = {Zuiderveld, Karel},
-  title     = {Contrast Limited Adaptive
-               Histogram Equalization},
-  booktitle = {Graphics Gems IV},
-  editor    = {Heckbert, Paul S.},
-  pages     = {474--485},
-  publisher = {Morgan Kaufmann},
-  year      = {1994},
-  doi       = {10.1016/B978-0-12-336156-1.50061-6}
+@Article{math13203282,
+AUTHOR = {Jin, Seong-Hyun and Son, Dong-Min and Lee, Seung-Hwan and Go, Young-Ho and Lee, Sung-Hak},
+TITLE = {Enhancing Local Contrast in Low-Light Images: A Multiscale Model with Adaptive Redistribution of Histogram Excess},
+JOURNAL = {Mathematics},
+VOLUME = {13},
+YEAR = {2025},
+NUMBER = {20},
+ARTICLE-NUMBER = {3282},
+URL = {https://www.mdpi.com/2227-7390/13/20/3282},
+ISSN = {2227-7390},
+ABSTRACT = {This paper presents a multiscale histogram excess-distribution strategy addressing the structural limitations (i.e., insufficient dark-region restoration, block artifacts, ringing effects, color distortion, and saturation loss) of contrast-limited adaptive histogram equalization (CLAHE) and retinex-based image-contrast enhancement techniques. This method adjusts the ratio between the uniform and weighted distribution of the histogram excess based on the average tile brightness. At the coarsest scale, excess pixels are redistributed to histogram bins initially occupied by pixels, maximizing detail restoration in dark areas. For medium and fine scales, the contrast enhancement strength is adjusted according to tile brightness to preserve local luminance transitions. Scale-specific lookup tables are bilinearly interpolated and merged at the pixel level. Background restoration corrects unnatural tone compression by referencing the original image, ensuring visual consistency. A ratio-based chroma adjustment and color-restoration function compensate for saturation degradation in retinex-based approaches. An asymmetric Gaussian offset correction preserves structural information and expands the global dynamic range. The experimental results demonstrate that this method enhances local and global contrast while preserving fine details in low light and high brightness. Compared with various existing methods, this method reproduces more natural color with superior image enhancement.},
+DOI = {10.3390/math13203282}
 }
 
-@book{soille2004morphology,
-  author    = {Soille, Pierre},
-  title     = {Morphological Image Analysis:
-               Principles and Applications},
-  publisher = {Springer},
-  edition   = {2},
-  year      = {2004},
-  doi       = {10.1007/978-3-662-05088-0}
+@article{Kimori2013,
+  author    = {Kimori, Yoshitaka},
+  title     = {Morphological image processing for quantitative shape analysis of biomedical structures: effective contrast enhancement},
+  journal   = {Journal of Synchrotron Radiation},
+  year      = {2013},
+  volume    = {20},
+  number    = {6},
+  pages     = {848--853},
+  doi       = {10.1107/S0909049513020761}
 }
+
 
 @inproceedings{macqueen1967methods,
   author    = {MacQueen, J.},
@@ -136,8 +130,8 @@
 
 @article{ward1963hierarchical,
   author  = {Ward, Joe H., Jr.},
-  title   = {Hierarchical Grouping to
-             Optimize an Objective Function},
+  title   = {{Hierarchical Grouping to
+             Optimize an Objective Function}},
   journal = {Journal of the American
              Statistical Association},
   volume  = {58},
@@ -152,9 +146,9 @@
                Kriegel, Hans-Peter and
                Sander, J{\"o}rg and
                Xu, Xiaowei},
-  title     = {A Density-Based Algorithm for
+  title     = {{A Density-Based Algorithm for
                Discovering Clusters in Large
-               Spatial Databases with Noise},
+               Spatial Databases with Noise}},
   booktitle = {Proceedings of the Second
                International Conference on
                Knowledge Discovery and Data Mining},
@@ -166,8 +160,8 @@
 
 @article{dice1945measures,
   author  = {Dice, Lee R.},
-  title   = {Measures of the Amount of Ecologic
-             Association Between Species},
+  title   = {{Measures of the Amount of Ecologic
+             Association Between Species}},
   journal = {Ecology},
   volume  = {26},
   number  = {3},

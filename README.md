@@ -1,8 +1,8 @@
-# Solar Filament Dataset — Stage 1
+# Comparative Analysis of Image Preprocessing and Unsupervised Learning Techniques for Solar Filament Semantic Segmentation
 
 This project explores the MAGFiLO images and their filament annotations. Stage 1 checks the files, summarizes the dataset, and creates figures. It does not run preprocessing or clustering.
 
-There are 707 training images and 180 test images, each 2048 × 2048 pixels. The training JSON contains 1,154 image records and 8,199 annotations. Some records refer to the same image; we keep their annotations separate.
+There are 707 training images and 180 test images, each 2048 × 2048 pixels. The training JSON contains 1,154 image records and 8,199 annotations. For these project we will be using 707 training images. 
 
 ## Setup
 
@@ -14,8 +14,7 @@ source .venv/bin/activate
 python -m pip install -e '.[dev]'
 ```
 
-The extracted dataset should be in `data/raw/MAGFiLO_1.0_Kaggle_2026/`, with `train/` and `test/` inside. To use another location, add `--dataset-root /path/to/dataset` to the commands below. Raw data is ignored by Git and is never modified.
-
+The extracted dataset should be in `data/raw/MAGFiLO_1.0_Kaggle_2026/`, with `train/` and `test/` inside. To use another location, add `--dataset-root /path/to/dataset` to the commands below.
 ## Run Stage 1
 
 ```sh

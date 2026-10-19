@@ -54,7 +54,7 @@ labels describe filament chirality rather than image brightness.
 To summarize image brightness, we computed histograms from all
 707 training images, counting each physical image once.
 Fig.~\ref{fig:dataset_histograms}(a) shows the distribution of
-pixel intensities for the training and test sets. The large peak
+pixel intensities for the training datasets. The large peak
 at zero includes the black background outside the solar disk;
 about 20.9\% of pixels have a value of zero in each set.
 Consequently, dark pixels cannot all be interpreted as filaments.
@@ -64,6 +64,8 @@ mean intensity of each image. The overall mean intensity is
 0--255 scale. These are
 full-image statistics, including the background, rather than
 measurements of filament pixels alone.
+A sample training image with its annotations and intensity histogram
+is shown in Appendix~\ref{app:sample-image}.
 
 \begin{figure*}[t]
     \centering
@@ -107,7 +109,7 @@ Gaussian kernel.
 
 CLAHE is a local contrast enhancement technique that improves
 the visibility of structures in different image regions while
-limiting noise amplification \cite{zuiderveld1994clahe}. In
+limiting noise amplification \cite{math13203282}. In
 this work, it is used to enhance filament contrast against the
 solar background.
 
@@ -115,14 +117,8 @@ solar background.
 
 Black-hat filtering is a morphological operation used to
 highlight dark structures on a brighter background
-\cite{soille2004morphology}. It is defined as
+\cite{Kimori2013}. 
 
-\begin{equation}
-    I_{\text{bh}} = (I_{\text{clahe}} \bullet S) - I_{\text{clahe}},
-\end{equation}
-
-where $\bullet$ denotes the morphological closing operation
-and $S$ is the structuring element.
 
 \subsection{Feature Extraction and Normalization}
 \label{subsec:features}

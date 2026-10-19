@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex Solar_Filament"] 0 "Solar_Filament.aux" "Solar_Filament.bbl" "Solar_Filament" 1792213180.52562 -1
-  "./References.bib" 1792034911.79977 5153 80a292ad3e7e22739600fc4e0e67b010 ""
+["bibtex Solar_Filament"] 1792450583.94564 "Solar_Filament.aux" "Solar_Filament.bbl" "Solar_Filament" 1792450735.10512 0
+  "./References.bib" 1792449925.43504 6814 7d0a61ac37690cae2a5d9a6e9d26db75 ""
   "/usr/local/texlive/2026/texmf-dist/bibtex/bst/ieeetran/IEEEtran.bst" 1440712899 57748 7c8250ecf02814ce6ddc0cdbb63df1dd ""
-  "Solar_Filament.aux" 1792213179.96935 6584 58731dfbab44aa636011f6be6ad3b9b9 "pdflatex"
+  "Solar_Filament.aux" 1792450734.60668 6890 042b07d34abe91deca826288ff2a2a6c "pdflatex"
   (generated)
   "Solar_Filament.bbl"
   "Solar_Filament.blg"
   (rewritten before read)
-["pdflatex"] 1792213176.19244 "/Users/yuvrajpant/solar-filament-segmentation-2026/Paper/Solar_Filament.tex" "Solar_Filament.pdf" "Solar_Filament" 1792213180.52586 0
+["pdflatex"] 1792450730.73337 "/Users/yuvrajpant/solar-filament-segmentation-2026/Paper/Solar_Filament.tex" "Solar_Filament.pdf" "Solar_Filament" 1792450735.10572 0
   "../reports/figures/sample_01.png" 1791677523.845 665056 eecb6870ab7ca3327d216a49361cfb6e ""
   "/Users/yuvrajpant/solar-filament-segmentation-2026/Paper/Solar_Filament.tex" 1792213058.73301 3640 6c2410f5cb498749262aefaec1ef19a9 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
@@ -151,15 +151,15 @@
   "Fig/Group 16.png" 1792029275.10624 3266494 62aeba27f7f9cae4715323381d1cf338 ""
   "Fig/dataset_histograms.pdf" 1792039490.90246 19216 4e64321e6efee4e3773f23590e6c0858 ""
   "IEEEtran.cls" 1792017770.95662 281957 5b2e4fa15b0f7eabb840ebf67df4c0f7 ""
-  "Sections/Appendix.tex" 1792213175.90554 1233 c6042414d956e95420dc4e88d04cdb38 ""
-  "Sections/Discussion_and_Conclusion.tex" 1792018599.63923 0 d41d8cd98f00b204e9800998ecf8427e ""
+  "Sections/Appendix.tex" 1792449535.74507 1033 c297defba528374b60e4d5400bd2731a ""
+  "Sections/Discussion_and_Conclusion.tex" 1792450579.19568 732 95dbf1193d00de74ddb4f971b79804cb ""
   "Sections/Experiments_and_Result.tex" 1792036602.34937 1167 c04d1c8d4ae1279b9b7b4c0589a30ac5 ""
-  "Sections/Introduction.tex" 1792037068.8425 3920 6ddcd23a1a72bd9b7dbc5fad6ff0ba3a ""
-  "Sections/Method.tex" 1792040026.86911 8950 8b28d7c86715fc3fc6268cc20536eec2 ""
+  "Sections/Introduction.tex" 1792449843.54082 3920 6ddcd23a1a72bd9b7dbc5fad6ff0ba3a ""
+  "Sections/Method.tex" 1792450730.47229 8829 a73c7b91a55a9fb32a1582ef77acf7a6 ""
   "Sections/Related_Work.tex" 1792018406.54477 0 d41d8cd98f00b204e9800998ecf8427e ""
-  "Solar_Filament.aux" 1792213179.96935 6584 58731dfbab44aa636011f6be6ad3b9b9 "pdflatex"
-  "Solar_Filament.bbl" 1792212972.10414 4024 b7fd2ad91bd7e1e2652439a8aac627a7 "bibtex Solar_Filament"
-  "Solar_Filament.out" 1792213179.97094 2869 512d38f11ac4fa225bf8bd86aeb2d65e "pdflatex"
+  "Solar_Filament.aux" 1792450734.60668 6890 042b07d34abe91deca826288ff2a2a6c "pdflatex"
+  "Solar_Filament.bbl" 1792450584.24946 4280 636d383b77e37a7216d9aaeeda1bf090 "bibtex Solar_Filament"
+  "Solar_Filament.out" 1792450734.60831 3160 34d28b308ec1791d4405980982e3f242 "pdflatex"
   "Solar_Filament.tex" 1792213058.73301 3640 6c2410f5cb498749262aefaec1ef19a9 ""
   (generated)
   "Solar_Filament.aux"
