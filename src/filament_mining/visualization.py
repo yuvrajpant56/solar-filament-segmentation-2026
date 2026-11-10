@@ -67,3 +67,27 @@ def plot_annotation_overlay(image: np.ndarray, index: AnnotationIndex, image_id)
                  f"{len(annotations)} annotated filaments — cyan outlines, yellow instance numbers")
     ax.set_axis_off()
     return fig
+
+
+def plot_preprocessing(variants, disk, foreground, title):
+    """Compare aligned variants with outlines from exactly one COCO record."""
+    fig, axes = plt.subplots(3, 3, figsize=(15, 14), constrained_layout=True)
+    for ax, (name, image) in zip(axes.flat, variants.items()):
+        ax.imshow(image, cmap='gray', vmin=0, vmax=255)
+        if foreground.any() and not foreground.all():
+            ax.contour(foreground, levels=[0.5], colors=['cyan'], linewidths=0.5)
+        ax.set_title(name.replace('_', ' '))
+        ax.axis('off')
+    axes.flat[7].imshow(disk, cmap='gray', vmin=0, vmax=1)
+    if foreground.any() and not foreground.all():
+        axes.flat[7].contour(foreground, levels=[0.5], colors=['cyan'], linewidths=0.5)
+    axes.flat[7].set_title('Estimated disk + annotation outlines')
+    axes.flat[7].axis('off')
+    ax = axes.flat[8]
+    for name, image in variants.items():
+        counts = np.bincount(image[disk], minlength=256)
+        ax.plot(np.arange(256), counts / counts.sum(), label=name, linewidth=0.9)
+    ax.set(xlabel='Intensity / feature response', ylabel='Fraction of disk pixels', yscale='log')
+    ax.legend(fontsize=6)
+    fig.suptitle(title, fontsize=10)
+    return fig

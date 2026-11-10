@@ -11,6 +11,7 @@ dependencies = ["numpy>=2", "Pillow>=12", "pycocotools>=2.0.10", "matplotlib>=3.
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+stage2 = ["opencv-python-headless>=4.10,<6"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
