@@ -118,3 +118,41 @@ Full-frame IoU, Dice, precision, and recall include false negatives outside the 
 Each annotation record is scored separately; summaries first average records within
 each physical image, then average images. Five figures, metrics, settings, and split
 membership are saved per run. See `reports/stage3/findings.md` for the comparison.
+
+## Feature experiments: development search and fresh holdout
+
+```sh
+python scripts/tune_features.py --mode tune --output reports/my_features_dev --sample-size 5
+python scripts/tune_features.py --mode evaluate --frozen reports/my_features_dev/frozen.json --output reports/my_features_eval --sample-size 5
+```
+
+This compares 14 predeclared settings: two intensity/response baselines and
+spatial/texture feature configurations for K-means, Ward clustering, and DBSCAN.
+The analysis grid is 512 × 512; local 9 × 9 neighborhoods provide black-hat,
+local darkness, and standard deviation. Features are scaled without annotation
+information. Native-resolution annotations are used only to score masks, never to
+fit clusters or choose their foreground labels. Predictions are upsampled with
+nearest-neighbor interpolation. Thin filaments can be lost at this resolution.
+
+The highest mean development IoU selects a configuration and writes `frozen.json`.
+Evaluation loads its settings unchanged, includes matched baselines, and excludes
+holdout images already evaluated in Stage 3 or earlier feature runs found under
+`--history-root` (default `reports`). Keep these report manifests when moving to
+HPC so previously inspected images cannot silently become fresh holdout images.
+Evaluation reserves its images in `evaluation_manifest.json` before processing;
+an interrupted run still counts as exposed. Do not tune on these evaluation scores.
+
+Error figures use one annotation record at a time: green is correct filament,
+red is false positive, blue is missed filament. CSV tables include all records,
+disk exclusions, and degenerate-clustering flags. Summary scores weight each
+physical image equally. Raw images and old Stage 3 reports are unchanged.
+
+For the larger **frozen-setting** run on HPC:
+
+```sh
+bash scripts/run_feature_evaluation.sh /path/to/MAGFiLO_1.0_Kaggle_2026 reports/features_development/frozen.json /path/to/new/results
+```
+
+Run from the project root in the installed Stage 3 environment, inside a CPU job
+allocated by your scheduler. This evaluates all still-unused holdout images.
+It does not launch or submit an HPC job from your local computer. No GPU is needed.
