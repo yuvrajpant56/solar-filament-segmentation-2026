@@ -83,3 +83,38 @@ No GPU or display is needed; OpenCV uses one CPU thread. Submit through your HPC
 scheduler according to your site's instructions. `--help` lists the Gaussian,
 CLAHE, black-hat, and disk-threshold parameters. Black-hat outputs are feature
 responses, and these plots alone do not demonstrate segmentation improvement.
+
+## Stage 3: clustering comparison
+
+```sh
+python -m pip install -e '.[dev,stage3]'
+python -m pytest -q
+python scripts/cluster_images.py --output reports/my_stage3/kmeans --method kmeans --sample-size 5
+python scripts/cluster_images.py --output reports/my_stage3/hierarchical --method hierarchical --sample-size 5
+python scripts/cluster_images.py --output reports/my_stage3/dbscan --method dbscan --sample-size 5
+```
+
+Add `--dataset-root /path/to/dataset` on HPC. Use `--sample-size 0` for all
+images in the selected split. The seeded split reserves 20% of physical training
+filenames, keeping repeated annotation records together. `--split holdout` evaluates
+that reserved set; do not tune parameters on its scores. The competition test set
+is never used. The demonstration uses five development and five holdout images,
+not the entire dataset.
+
+All methods use intensity divided by 255 and fit 2,000 sampled disk pixels per
+image. K-means predicts nearest centers; Ward hierarchical clustering extends
+sample labels using nearest cluster means; DBSCAN assigns unsampled pixels to the
+nearest sampled core point within `--eps` (otherwise noise). These are sampled
+baselines, not full-pixel hierarchical clustering or DBSCAN. `--fit-pixels`,
+`--clusters`, `--eps`, and `--min-samples` control the settings. Large fitting
+samples can require quadratic memory for hierarchical clustering and DBSCAN.
+
+The darkest cluster represents filaments for intensity images; the brightest
+cluster is used for black-hat responses. DBSCAN noise is background. No ground
+truth is used for cluster selection. Spatial features are not included.
+Otsu thresholding estimates the disk without annotations. Review its contour and
+excluded-foreground counts; zero excluded annotations does not prove limb accuracy.
+Full-frame IoU, Dice, precision, and recall include false negatives outside the disk.
+Each annotation record is scored separately; summaries first average records within
+each physical image, then average images. Five figures, metrics, settings, and split
+membership are saved per run. See `reports/stage3/findings.md` for the comparison.
