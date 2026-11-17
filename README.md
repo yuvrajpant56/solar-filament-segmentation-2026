@@ -1,158 +1,167 @@
-# Comparative Analysis of Image Preprocessing and Unsupervised Learning Techniques for Solar Filament Semantic Segmentation
+# Solar filament clustering — native-resolution rebuild
 
-This project explores the MAGFiLO images and their filament annotations. Stage 1 checks the files, summarizes the dataset, and creates figures. Stage 2 preprocessing is available separately below; clustering is not implemented.
+This replaces the earlier exploratory experiments. Original data and the paper
+are preserved; old experiment scripts and result directories have been removed.
+Their removal does not erase Git history or make previously inspected data an
+independent test set. No new scientific result is claimed yet.
 
-There are 707 training images and 180 test images, each 2048 × 2048 pixels. The training JSON contains 1,154 image records and 8,199 annotations. For these project we will be using 707 training images. 
+## The pipeline
 
-## Setup
+Every image stays **2048 × 2048** throughout:
 
-Use Python 3.11 or newer. Run these commands from the project folder:
+1. Estimate the solar disk with Otsu thresholding and a filled outer contour.
+2. Extend nearest in-disk intensities into the exterior to avoid a black-background
+   discontinuity in local filters. This does not correct natural limb darkening.
+3. Gaussian smoothing → CLAHE → black-hat filtering, in that order. Re-extend
+   outside intensities after CLAHE before applying black-hat.
+4. Extract exactly three features at every eligible native pixel:
+   `[black_hat / 255, spatial_weight * x / (width-1), spatial_weight * y / (height-1)]`.
+5. Cluster with K-means, Ward hierarchical clustering, or DBSCAN. The cluster with
+   the highest mean processed intensity is the filament candidate. No annotations
+   are used for clustering, disk estimation, or cluster-label selection.
+6. Score native masks separately against every COCO record. Scores include excluded
+   filament pixels as false negatives. Average records within each physical image,
+   then images, then random seeds. Report IoU, Dice, precision, recall and seed SD.
 
-```sh
+A boundary margin of 0 or 8 native pixels is tested, not assumed beneficial.
+Annotations removed by that margin are counted and penalized. A disk mask is still
+an estimate: inspect the saved figures for failures and residual edge artifacts.
+
+## Install
+
+Use Python 3.11+ on your local computer or HPC:
+
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[dev]'
-```
-
-The extracted dataset should be in `data/raw/MAGFiLO_1.0_Kaggle_2026/`, with `train/` and `test/` inside. To use another location, add `--dataset-root /path/to/dataset` to the commands below.
-## Run Stage 1
-
-```sh
-# Run the unit tests.
 python -m pytest -q
-
-# Inspect metadata and a small sample of images and masks.
-python scripts/inspect_dataset.py --output reports/stage1_sample --sample-size 5 --check-masks --mask-records 3 --seed 2026
-
-# Generate three training-image examples with annotations.
-python scripts/visualize_samples.py --output reports/figures --sample-size 3 --seed 2026
-
-# Plot brightness histograms using all 707 training images.
-python scripts/plot_dataset_histograms.py
 ```
 
-For a full image and mask check:
+## Resource choices — explicit, not hidden
 
-```sh
-python scripts/inspect_dataset.py --output reports/stage1_masks_full --sample-size 0 --check-masks --mask-records 0 --seed 2026
+Preprocessing, feature extraction, prediction and evaluation are always native
+resolution. **Fitting** defaults in `configs/research.json` are different:
+
+| Algorithm | Fit | Assignment of remaining pixels |
+|---|---|---|
+| K-means | Every eligible pixel, standard Lloyd K-means | Nearest center |
+| Ward hierarchical | 3,000 sampled native pixels | Nearest sampled-cluster mean |
+| DBSCAN | 10,000 sampled native pixels | Nearest core point within epsilon; otherwise noise |
+
+The latter two are explicitly sampled extensions, not exact all-pixel algorithms.
+A pairwise distance array alone for three million pixels takes about 36 TB in
+condensed float64 form. Standard Ward fitting at that scale is not a practical
+HPC default. DBSCAN also has potentially quadratic memory use.
+
+`fit_pixels: 0` requests a full fit; resource caps reject excessive Ward/DBSCAN
+fits instead of silently subsampling. Change caps only after assessing available
+memory. For a matched-fitting comparison, set all three fitting budgets to 3,000
+in a separate config and prepare a separate plan. Fitting-budget differences limit
+claims about which algorithm itself is better. No MiniBatch K-means or downsampling
+is used. Runtime and peak memory for full dataset jobs must be measured in a pilot.
+
+## Parameter-selection experiment
+
+The preregistered grid is in `configs/research.json`:
+
+- K-means / Ward: clusters **2, 3, 5**.
+- K-means: k-means++ initialization, **10 starts**, **300 iterations**, tolerance **1e-4**.
+- Ward: Euclidean distance and Ward linkage.
+- DBSCAN: epsilon **0.02, 0.05, 0.1**, minimum samples **10, 25**, Euclidean distance.
+- Spatial weight: **0, 0.15**; inner boundary margin: **0, 8** pixels.
+- Seeds: **2026, 2027, 2028**. Each filename has a stable derived seed.
+- Fixed preprocessing: Gaussian sigma **1**, CLAHE clip **2**, tile grid **8×8**,
+  elliptical black-hat kernel **31×31 native pixels**.
+
+This is 48 configurations and 144 development tasks. Each task processes its
+images sequentially, one at a time. Each fits a separate clustering per image.
+Epsilon is a distance in the weighted three-dimensional feature space, not pixels.
+
+Images from the same observation month stay in the same partition. Approximately
+20% of months are held out. The highest development mean IoU selects **one
+configuration per algorithm**. Seed SD is a stability measure, not a confidence
+interval. Do not change parameters after looking at evaluation results. Since this
+project has already inspected this dataset, the new split is exploratory;
+independent new observations would be needed for a genuinely untouched final test.
+
+## Run on HPC
+
+Run from the project root in an allocated CPU job. Replace `DATASET` below with
+its extracted root, which contains `train/train_images/` and the training JSON.
+Use a new run directory outside raw data. Scheduler account/partition settings
+must come from your HPC site.
+
+```bash
+export DATASET=/YOUR/PATH/MAGFiLO_1.0_Kaggle_2026
+python scripts/experiment.py prepare --dataset-root "$DATASET" --output runs/plan
 ```
 
-Inspection saves JSON summaries and CSV tables. Sample figures go to `reports/figures/`; their `provenance.json` identifies the annotation records used. Dataset histograms go to `Paper/Fig/`, with supporting numbers in `reports/dataset_histograms/`. Use `--help` on any script for more options.
+The plan records exact filenames, annotation hash, parameter grid and seeds. Keep
+it unchanged. By default, all development images are used. For a timing pilot,
+prepare a separate plan using `--dev-count 2` and a different output directory;
+do not mistake its results for the full study.
 
-## File structure
+Run development task IDs **0 through 143**, each exactly once:
+
+```bash
+bash scripts/hpc_task.sh "$DATASET" runs/plan/plan.json runs/development 0
+```
+
+For Slurm, a template submission is below. Add your site's account/partition and
+set memory/time after a timing pilot; the values below are starting requests, not
+measured requirements. `%4` limits simultaneous jobs. Activate your environment
+before submission and keep the working directory at the project root.
+
+```bash
+sbatch --array=0-143%4 --cpus-per-task=1 --mem=16G --time=12:00:00 \
+  --wrap='bash scripts/hpc_task.sh "$DATASET" runs/plan/plan.json runs/development "$SLURM_ARRAY_TASK_ID"'
+```
+
+Only after **all tasks succeed**, aggregate and freeze:
+
+```bash
+python scripts/experiment.py collect --plan runs/plan/plan.json \
+  --runs runs/development --output runs/selection
+```
+
+Then run evaluation task IDs **0 through 8** (three frozen algorithms × three seeds):
+
+```bash
+bash scripts/hpc_task.sh "$DATASET" runs/plan/plan.json runs/evaluation 0 runs/selection/frozen.json
+```
+
+Use an analogous Slurm array `0-8` with the frozen-file argument, then summarize:
+
+```bash
+python scripts/experiment.py collect --plan runs/plan/plan.json \
+  --runs runs/evaluation --output runs/final --phase evaluation \
+  --frozen runs/selection/frozen.json
+```
+
+Failed tasks leave an explicit failed manifest. Keep the failed log, move that
+failed task directory aside, and rerun the same task ID with the same plan. Do not
+include the archived failure in the collection directory. Collection rejects
+missing tasks, duplicate records, incomplete image coverage and changed settings.
+
+## Files
 
 ```text
-├── data/raw/             Original images and annotation JSON
-├── src/filament_mining/  Reusable Stage 1 Python functions
-├── scripts/             Commands for inspection and plotting
-├── tests/               Small tests for image and annotation loading
-├── reports/             Dataset summaries, checks, figures, and provenance
-├── Paper/               LaTeX paper, sections, and paper figures
-├── pyproject.toml       Package setup and dependencies
-├── requirements.txt     Dependency list
-└── README.md
+configs/research.json       Preprocessing settings and parameter grid
+src/filament_mining/
+    data.py                Read-only images and separate annotation records
+    preprocessing.py       Boundary handling, sequential filters, three features
+    clustering.py          Explicit fitting policies and segmentation metrics
+    experiment.py          Plans, task execution, aggregation and frozen selection
+scripts/experiment.py      Command-line entry point
+scripts/hpc_task.sh         CPU task wrapper
+tests/                    Synthetic correctness and workflow tests
+data/raw/                 Original dataset (ignored by Git)
+Paper/                    Existing paper and preserved illustrative figures
+runs/                     New HPC outputs (ignored by Git)
 ```
 
-In `src/filament_mining/`, `dataset.py` loads images, `annotations.py` reads records and decodes masks, `exploration.py` handles inspection helpers, and `visualization.py` makes plots.
-
-The report folders keep the small inspection (`stage1_sample`), full image check (`stage1_full`), full mask check (`stage1_masks_full`), sample figures (`figures`), one-image overlay (`single_annotation`), and training histograms (`dataset_histograms`). The findings are summarized in `reports/stage1_findings.md` and `reports/stage1_review_followup.md`.
-
-## Stage 2: preprocessing preview
-
-Install the CPU-only OpenCV dependency in your environment:
-
-```sh
-python -m pip install -e '.[dev,stage2]'
-python -m pytest -q
-python scripts/preprocess_images.py --output reports/stage2 --sample-size 5 --seed 2026
-```
-
-The script processes one training image at a time. It saves comparison figures,
-intensity statistics, disk coverage checks, and the exact settings and annotation
-IDs used. Original files are unchanged. Choose a new output folder for each run.
-
-On HPC, run the same command from the project folder with your dataset path:
-
-```sh
-python scripts/preprocess_images.py --dataset-root /path/to/MAGFiLO_1.0_Kaggle_2026 --output /path/to/results/stage2 --sample-size 5 --seed 2026
-```
-
-Use `--sample-size 0` to process all training images after reviewing the preview.
-Only five figures are generated by default (`--figure-limit` controls this).
-No GPU or display is needed; OpenCV uses one CPU thread. Submit through your HPC
-scheduler according to your site's instructions. `--help` lists the Gaussian,
-CLAHE, black-hat, and disk-threshold parameters. Black-hat outputs are feature
-responses, and these plots alone do not demonstrate segmentation improvement.
-
-## Stage 3: clustering comparison
-
-```sh
-python -m pip install -e '.[dev,stage3]'
-python -m pytest -q
-python scripts/cluster_images.py --output reports/my_stage3/kmeans --method kmeans --sample-size 5
-python scripts/cluster_images.py --output reports/my_stage3/hierarchical --method hierarchical --sample-size 5
-python scripts/cluster_images.py --output reports/my_stage3/dbscan --method dbscan --sample-size 5
-```
-
-Add `--dataset-root /path/to/dataset` on HPC. Use `--sample-size 0` for all
-images in the selected split. The seeded split reserves 20% of physical training
-filenames, keeping repeated annotation records together. `--split holdout` evaluates
-that reserved set; do not tune parameters on its scores. The competition test set
-is never used. The demonstration uses five development and five holdout images,
-not the entire dataset.
-
-All methods use intensity divided by 255 and fit 2,000 sampled disk pixels per
-image. K-means predicts nearest centers; Ward hierarchical clustering extends
-sample labels using nearest cluster means; DBSCAN assigns unsampled pixels to the
-nearest sampled core point within `--eps` (otherwise noise). These are sampled
-baselines, not full-pixel hierarchical clustering or DBSCAN. `--fit-pixels`,
-`--clusters`, `--eps`, and `--min-samples` control the settings. Large fitting
-samples can require quadratic memory for hierarchical clustering and DBSCAN.
-
-The darkest cluster represents filaments for intensity images; the brightest
-cluster is used for black-hat responses. DBSCAN noise is background. No ground
-truth is used for cluster selection. Spatial features are not included.
-Otsu thresholding estimates the disk without annotations. Review its contour and
-excluded-foreground counts; zero excluded annotations does not prove limb accuracy.
-Full-frame IoU, Dice, precision, and recall include false negatives outside the disk.
-Each annotation record is scored separately; summaries first average records within
-each physical image, then average images. Five figures, metrics, settings, and split
-membership are saved per run. See `reports/stage3/findings.md` for the comparison.
-
-## Feature experiments: development search and fresh holdout
-
-```sh
-python scripts/tune_features.py --mode tune --output reports/my_features_dev --sample-size 5
-python scripts/tune_features.py --mode evaluate --frozen reports/my_features_dev/frozen.json --output reports/my_features_eval --sample-size 5
-```
-
-This compares 14 predeclared settings: two intensity/response baselines and
-spatial/texture feature configurations for K-means, Ward clustering, and DBSCAN.
-The analysis grid is 512 × 512; local 9 × 9 neighborhoods provide black-hat,
-local darkness, and standard deviation. Features are scaled without annotation
-information. Native-resolution annotations are used only to score masks, never to
-fit clusters or choose their foreground labels. Predictions are upsampled with
-nearest-neighbor interpolation. Thin filaments can be lost at this resolution.
-
-The highest mean development IoU selects a configuration and writes `frozen.json`.
-Evaluation loads its settings unchanged, includes matched baselines, and excludes
-holdout images already evaluated in Stage 3 or earlier feature runs found under
-`--history-root` (default `reports`). Keep these report manifests when moving to
-HPC so previously inspected images cannot silently become fresh holdout images.
-Evaluation reserves its images in `evaluation_manifest.json` before processing;
-an interrupted run still counts as exposed. Do not tune on these evaluation scores.
-
-Error figures use one annotation record at a time: green is correct filament,
-red is false positive, blue is missed filament. CSV tables include all records,
-disk exclusions, and degenerate-clustering flags. Summary scores weight each
-physical image equally. Raw images and old Stage 3 reports are unchanged.
-
-For the larger **frozen-setting** run on HPC:
-
-```sh
-bash scripts/run_feature_evaluation.sh /path/to/MAGFiLO_1.0_Kaggle_2026 reports/features_development/frozen.json /path/to/new/results
-```
-
-Run from the project root in the installed Stage 3 environment, inside a CPU job
-allocated by your scheduler. This evaluates all still-unused holdout images.
-It does not launch or submit an HPC job from your local computer. No GPU is needed.
+Each task saves configuration, software versions, image hashes, fitting counts,
+per-record metrics, runtime and one example figure. Raw data is never modified.
+The paper is preserved as a historical draft; it has not been rewritten to claim
+results from this new pipeline.

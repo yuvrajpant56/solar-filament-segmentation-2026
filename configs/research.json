@@ -1,0 +1,14 @@
+{
+  "split_seed": 2026,
+  "evaluation_fraction": 0.2,
+  "seeds": [2026, 2027, 2028],
+  "preprocessing": {"sigma": 1.0, "clahe_clip": 2.0, "clahe_tiles": 8, "blackhat_kernel": 31},
+  "boundary_margins": [0, 8],
+  "spatial_weights": [0.0, 0.15],
+  "clusters": [2, 3, 5],
+  "eps": [0.02, 0.05, 0.1],
+  "min_samples": [10, 25],
+  "fit_pixels": {"kmeans": 0, "hierarchical": 3000, "dbscan": 10000},
+  "max_fit_pixels": {"kmeans": 5000000, "hierarchical": 10000, "dbscan": 20000},
+  "figures_per_task": 1
+}

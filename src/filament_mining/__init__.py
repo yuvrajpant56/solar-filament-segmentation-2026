@@ -1,1 +1,1 @@
-"""Stage 1: dataset understanding without changing original data."""
+"""Native-resolution solar filament experiments."""

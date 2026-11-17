@@ -27,3 +27,6 @@ dist/
 *.pth
 .env.*
 .kaggle/
+
+# Rebuilt HPC experiment outputs
+/runs/

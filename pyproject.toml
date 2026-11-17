@@ -4,15 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "filament-mining"
-version = "0.1.0"
-description = "Reproducible MAGFiLO dataset understanding"
+version = "0.2.0"
+description = "Native-resolution boundary-aware solar filament clustering"
 requires-python = ">=3.11"
-dependencies = ["numpy>=2", "Pillow>=12", "pycocotools>=2.0.10", "matplotlib>=3.10"]
+dependencies = ["numpy>=2,<3", "Pillow>=11", "scipy>=1.14", "opencv-python-headless>=4.10,<6", "scikit-learn>=1.6,<2", "pycocotools>=2.0.10", "matplotlib>=3.9"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
-stage2 = ["opencv-python-headless>=4.10,<6"]
-stage3 = ["opencv-python-headless>=4.10,<6", "scikit-learn>=1.6,<2"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -1,82 +1,63 @@
-"""CPU preprocessing without resizing. Images are 2-D uint8; masks are bool."""
+"""Boundary extension -> Gaussian -> CLAHE -> black-hat, at native size."""
 import cv2
 import numpy as np
+from scipy.ndimage import distance_transform_edt
 
 
-def validate_image(image: np.ndarray) -> None:
-    """Reject empty, color, or non-uint8 inputs rather than converting silently."""
-    if not isinstance(image, np.ndarray) or image.ndim != 2 or not image.size or image.dtype != np.uint8:
-        raise ValueError('Expected a nonempty 2-D uint8 image')
+def validate(image):
+    if not isinstance(image,np.ndarray) or image.ndim!=2 or not image.size or image.dtype!=np.uint8:
+        raise ValueError('Expected nonempty 2D uint8 image')
 
 
-def normalize(image: np.ndarray) -> np.ndarray:
-    """Map full-frame minimum/maximum to 0/255; constant images become zero."""
-    validate_image(image)
-    low, high = int(image.min()), int(image.max())
-    if low == high:
-        return np.zeros_like(image)
-    return np.rint((image.astype(np.float32) - low) * (255 / (high - low))).astype(np.uint8)
+def disk_mask(image):
+    """Otsu threshold, largest external contour filled; no annotation input."""
+    validate(image)
+    if image.min()==image.max():raise ValueError('Cannot find solar disk in constant image')
+    threshold,binary=cv2.threshold(image,0,255,cv2.THRESH_BINARY+cv2.THRESH_OTSU)
+    contours,_=cv2.findContours(binary,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
+    mask=np.zeros_like(image)
+    cv2.drawContours(mask,[max(contours,key=cv2.contourArea)],-1,1,cv2.FILLED)
+    disk=mask.astype(bool)
+    if not .2<float(disk.mean())<.95:raise ValueError('Implausible disk area; inspect image')
+    return disk, float(threshold)
 
 
-def estimate_disk(image: np.ndarray, threshold: int = 20) -> np.ndarray:
-    """Fill the largest external contour above a fixed brightness threshold.
+def extend_boundary(image, disk):
+    """Replace outside values with nearest in-disk intensity; do not shrink disk.
 
-    This is a heuristic, not a fitted solar limb. Filling the contour keeps dark
-    filaments inside the disk. Constant images/no foreground fail explicitly.
+    Removes the artificial black-background discontinuity seen by local filters.
+    It does not correct natural solar limb darkening or guarantee no edge artifact.
     """
-    validate_image(image)
-    if not isinstance(threshold, int) or not 0 <= threshold < 255:
-        raise ValueError('Disk threshold must be an integer in [0, 254]')
-    if image.min() == image.max():
-        raise ValueError('Cannot estimate disk from a constant image')
-    binary = (image > threshold).astype(np.uint8)
-    contours, _ = cv2.findContours(binary, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-    if not contours:
-        raise ValueError('No disk foreground above threshold')
-    mask = np.zeros_like(image)
-    cv2.drawContours(mask, [max(contours, key=cv2.contourArea)], -1, 1, cv2.FILLED)
-    return mask.astype(bool)
+    validate(image)
+    if disk.shape!=image.shape or disk.dtype!=bool or not disk.any():raise ValueError('Invalid disk mask')
+    indices=distance_transform_edt(~disk,return_distances=False,return_indices=True)
+    return image[tuple(indices)].copy()
 
 
-def clahe(image: np.ndarray, clip_limit: float = 2.0, grid_size: int = 8) -> np.ndarray:
-    """Local contrast enhancement; grid_size is the tile count along each axis."""
-    validate_image(image)
-    if not np.isfinite(clip_limit) or clip_limit <= 0:
-        raise ValueError('CLAHE clip limit must be positive and finite')
-    if not isinstance(grid_size, int) or not 1 <= grid_size <= min(image.shape):
-        raise ValueError('CLAHE grid size must fit the image')
-    return cv2.createCLAHE(clipLimit=float(clip_limit), tileGridSize=(grid_size, grid_size)).apply(image)
+def pipeline(image, config):
+    validate(image)
+    sigma=config['sigma'];clip=config['clahe_clip'];tiles=config['clahe_tiles'];kernel=config['blackhat_kernel'];margin=config['margin']
+    if not np.isfinite(sigma) or sigma<=0 or not np.isfinite(clip) or clip<=0:raise ValueError('Invalid sigma/clip')
+    if not isinstance(tiles,int) or not 1<=tiles<=min(image.shape):raise ValueError('Invalid CLAHE tiles')
+    if not isinstance(kernel,int) or kernel<3 or kernel%2==0 or kernel>min(image.shape):raise ValueError('Invalid black-hat kernel')
+    if not isinstance(margin,int) or margin<0:raise ValueError('Invalid boundary margin')
+    disk,threshold=disk_mask(image)
+    extended=extend_boundary(image,disk)
+    gaussian=cv2.GaussianBlur(extended,(0,0),sigmaX=sigma)
+    clahe=cv2.createCLAHE(clipLimit=clip,tileGridSize=(tiles,tiles)).apply(gaussian)
+    # Re-extend after CLAHE so morphology does not use an artificial exterior.
+    clahe=extend_boundary(clahe,disk)
+    element=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(kernel,kernel))
+    response=cv2.morphologyEx(clahe,cv2.MORPH_BLACKHAT,element)
+    domain=disk & (distance_transform_edt(disk)>margin) if margin else disk.copy()
+    if not domain.any():raise ValueError('Boundary margin removes entire disk')
+    return dict(extended=extended,gaussian=gaussian,clahe=clahe,response=response,disk=disk,domain=domain,threshold=threshold)
 
 
-def preprocess(image: np.ndarray, *, sigma: float = 1.0, kernel_size: int = 31,
-               clip_limit: float = 2.0, grid_size: int = 8) -> dict[str, np.ndarray]:
-    """Return independent variants and Gaussian -> CLAHE -> black-hat.
-
-    Black-hat is a feature response: dark structures become bright. It is not
-    directly comparable to original brightness. No variant applies a disk mask.
-    """
-    validate_image(image)
-    if not np.isfinite(sigma) or sigma <= 0:
-        raise ValueError('Gaussian sigma must be positive and finite')
-    if not isinstance(kernel_size, int) or kernel_size < 3 or kernel_size % 2 == 0 or kernel_size > min(image.shape):
-        raise ValueError('Black-hat kernel must be odd, >=3, and fit the image')
-    normalized = normalize(image)
-    enhanced = clahe(image, clip_limit, grid_size)
-    smooth = cv2.GaussianBlur(image, (0, 0), sigmaX=sigma)
-    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (kernel_size, kernel_size))
-    return {'original': image.copy(), 'normalized': normalized,
-            'gaussian': smooth, 'clahe': enhanced,
-            'normalized_clahe': clahe(normalized, clip_limit, grid_size),
-            'black_hat': cv2.morphologyEx(image, cv2.MORPH_BLACKHAT, kernel),
-            'gaussian_clahe_black_hat': cv2.morphologyEx(clahe(smooth, clip_limit, grid_size), cv2.MORPH_BLACKHAT, kernel)}
-
-
-def intensity_statistics(image: np.ndarray, mask: np.ndarray) -> dict:
-    """Statistics within a nonempty boolean region on the common 0--255 scale."""
-    validate_image(image)
-    if mask.shape != image.shape or mask.dtype != bool or not mask.any():
-        raise ValueError('Expected a nonempty aligned boolean mask')
-    values = image[mask]
-    result = {'mean': float(values.mean()), 'std': float(values.std())}
-    result.update({f'p{p}': float(np.percentile(values, p)) for p in (1, 5, 50, 95, 99)})
-    return result
+def features(response, domain, spatial_weight):
+    """Exactly [processed intensity/255, weight*x/(W-1), weight*y/(H-1)]."""
+    validate(response)
+    if domain.shape!=response.shape or domain.dtype!=bool or not domain.any():raise ValueError('Invalid domain')
+    if not np.isfinite(spatial_weight) or spatial_weight<0:raise ValueError('Invalid spatial weight')
+    y,x=np.nonzero(domain);h,w=response.shape
+    return np.column_stack((response[domain]/255.,spatial_weight*x/max(w-1,1),spatial_weight*y/max(h-1,1))).astype(np.float32)
