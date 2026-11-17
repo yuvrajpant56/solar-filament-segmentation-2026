@@ -30,3 +30,7 @@ dist/
 
 # Rebuilt HPC experiment outputs
 /runs/
+
+# Experiment tracking caches and local login files
+wandb/
+.netrc

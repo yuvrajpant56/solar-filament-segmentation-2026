@@ -11,6 +11,8 @@ import numpy as np
 from .data import Dataset, digest, load_image
 from .preprocessing import pipeline, features
 from .clustering import cluster, scores
+from .sampling import fixed_subsets
+from .tracking import Tracker
 
 
 def write_json(path,value):
@@ -26,22 +28,15 @@ def safe_directory(path, dataset_root):
     return path
 
 
-def prepare(root, output, settings, dev_count=0):
-    if not 0 < settings["evaluation_fraction"] < 1 or not settings["seeds"]:raise ValueError("Invalid split/seeds")
-    if any(not isinstance(s,int) or s<0 for s in settings["seeds"]):raise ValueError("Invalid seed")
-    ds=Dataset(root);out=safe_directory(output,root)
-    # Keep observations from the same month together to reduce temporal leakage.
-    groups={}
-    for name in sorted(ds.by_filename):
-        if not name[:8].isdigit():raise ValueError('Expected YYYYMMDD filename for temporal grouping')
-        groups.setdefault(name[:6],[]).append(name)
-    keys=sorted(groups);random.Random(settings['split_seed']).shuffle(keys)
-    if len(keys)<2:raise ValueError('Need at least two observation months')
-    held=set(keys[:max(1,round(len(keys)*settings['evaluation_fraction']))])
-    dev=sorted(n for k,ns in groups.items() if k not in held for n in ns)
-    evaluation=sorted(n for k,ns in groups.items() if k in held for n in ns)
-    if dev_count<0:raise ValueError('Negative development count')
-    if dev_count:dev=sorted(random.Random(settings['split_seed']).sample(dev,min(len(dev),dev_count)))
+def prepare(root, output, settings):
+    if not settings['seeds'] or len(set(settings['seeds'])) != len(settings['seeds']):
+        raise ValueError('Need distinct seeds')
+    if any(not isinstance(seed, int) or seed < 0 for seed in settings['seeds']):
+        raise ValueError('Invalid seed')
+    ds = Dataset(root)
+    dev, evaluation = fixed_subsets(ds.by_filename, settings['development_count'],
+                                    settings['evaluation_count'], settings['split_seed'])
+    out = safe_directory(output, root)
     candidates=[]
     for margin,weight in itertools.product(settings['boundary_margins'],settings['spatial_weights']):
         for method in ('kmeans','hierarchical','dbscan'):
@@ -50,9 +45,11 @@ def prepare(root, output, settings, dev_count=0):
             for param in params:
                 config=dict(method=method,spatial_weight=weight,fit_pixels=settings['fit_pixels'][method],max_fit_pixels=settings['max_fit_pixels'][method],preprocessing={**settings['preprocessing'],'margin':margin},**param)
                 config['id']=digest(config)[:12];candidates.append(config)
-    plan=dict(version=1,settings=settings,annotation_hash=ds.annotation_hash,development=dev,evaluation=evaluation,candidates=candidates,records={n: sorted(ds.by_filename[n]) for n in dev+evaluation},
+    plan=dict(version=2,settings=settings,annotation_hash=ds.annotation_hash,development=dev,evaluation=evaluation,candidates=candidates,records={n: sorted(ds.by_filename[n]) for n in dev+evaluation},
               evaluation_status='Exploratory: earlier project experiments inspected this dataset; not a pristine independent test set.')
     plan['id']=digest(plan);write_json(out/'plan.json',plan)
+    for phase, names in [('development', dev), ('evaluation', evaluation)]:
+        (out/f'{phase}_images.txt').write_text('\n'.join(names)+'\n')
     tasks=[dict(candidate=c['id'],seed=s) for c in candidates for s in settings['seeds']]
     write_json(out/'tasks.json',tasks)
     print(f'{len(dev)} development images, {len(evaluation)} evaluation images; {len(candidates)} candidates, {len(tasks)} tasks')
@@ -96,10 +93,15 @@ def run(root,plan_path,output,task_id,phase='development',frozen_path=None):
                   source_hash=digest({p.name:p.read_text() for p in Path(__file__).parent.glob('*.py')}),frozen_hash=digest(frozen) if frozen else None,
                   versions={p:md.version(p) for p in ['numpy','scipy','scikit-learn','opencv-python-headless','pycocotools']})
     write_json(out/'manifest.json',manifest)
-    rows=[];started=time.perf_counter()
+    rows=[];started=time.perf_counter();tracker=None;image_metrics=[]
     try:
+        tracker = Tracker(out, f'{phase}-task-{task_id}', stored_id,
+                          dict(phase=phase, seed=seed, **config, image_count=len(plan[phase])))
+        manifest['tracking'] = tracker.details
+        write_json(out/'manifest.json', manifest)
         for number,name in enumerate(plan[phase]):
             print(f'{number+1}/{len(plan[phase])} {name}',flush=True)
+            image_started=time.perf_counter();record_start=len(rows)
             image=load_image(ds.files[name]);stages=pipeline(image,config['preprocessing'])
             x=features(stages['response'],stages['domain'],config['spatial_weight'])
             sample_seed=(seed+int(hashlib.sha256(name.encode()).hexdigest()[:8],16))%(2**32-1)
@@ -116,8 +118,18 @@ def run(root,plan_path,output,task_id,phase='development',frozen_path=None):
             fields=sorted({k for r in rows for k in r})
             with (out/'metrics.csv').open('w',newline='') as stream:
                 w=csv.DictWriter(stream,fieldnames=fields);w.writeheader();w.writerows(rows)
+            current=rows[record_start:]
+            means={k:float(np.mean([r[k] for r in current])) for k in ['iou','dice','precision','recall']}
+            image_metrics.append(means)
+            tracker.log_image(number+1, name, means, time.perf_counter()-image_started, info,
+                              out/f'example_{number+1:02d}.png')
+        summary={k:float(np.mean([r[k] for r in image_metrics])) for k in ['iou','dice','precision','recall']}
+        write_json(out/'summary.json',summary)
         manifest.update(status='complete',seconds=time.perf_counter()-started,images=len(plan[phase]))
+        write_json(out/'manifest.json',manifest)
+        tracker.finish(summary, [out/'metrics.csv',out/'summary.json',out/'manifest.json',Path(plan_path)], manifest['seconds'])
     except Exception as exc:
+        if tracker: tracker.abort()
         manifest.update(status='failed',error=str(exc));write_json(out/'manifest.json',manifest);raise
     write_json(out/'manifest.json',manifest)
 
@@ -164,4 +176,8 @@ def collect(plan_path,runs,output,phase='development',frozen_path=None):
     if phase=='development':
         winners=[max([r for r in results if r['candidate']['method']==m],key=lambda r:(r['iou'],-r['iou_seed_std'],r['candidate']['id']))['candidate'] for m in ['kmeans','hierarchical','dbscan']]
         write_json(out/'frozen.json',dict(plan_id=plan['id'],winners=winners,selection='Highest mean development IoU across physical images and seeds; no evaluation scores used'))
+    tracker=Tracker(out, f'{phase}-comparison', plan['id'], dict(phase=phase, aggregation='records -> physical images -> seeds'))
+    tracker.comparison(results)
+    tracker.finish({}, [out/'summary.json'] + ([out/'frozen.json'] if phase=='development' else []), 0)
+    write_json(out/'collection_manifest.json',dict(plan_id=plan['id'],phase=phase,status='complete',tracking=tracker.details))
     print(f'Saved {phase} summary to {out}')

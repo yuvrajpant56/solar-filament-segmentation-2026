@@ -1,167 +1,194 @@
-# Solar filament clustering — native-resolution rebuild
+# Solar filament course project
 
-This replaces the earlier exploratory experiments. Original data and the paper
-are preserved; old experiment scripts and result directories have been removed.
-Their removal does not erase Git history or make previously inspected data an
-independent test set. No new scientific result is claimed yet.
+Native 2048 × 2048 solar images → boundary-aware extension → Gaussian smoothing
+→ CLAHE → black-hat → processed intensity + x/y → clustering → evaluation.
+There is no image downsampling. Original data is never changed.
 
-## The pipeline
+## Fixed image sets and practical experiment size
 
-Every image stays **2048 × 2048** throughout:
+The supplied `splits/course_v1/` contains:
 
-1. Estimate the solar disk with Otsu thresholding and a filled outer contour.
-2. Extend nearest in-disk intensities into the exterior to avoid a black-background
-   discontinuity in local filters. This does not correct natural limb darkening.
-3. Gaussian smoothing → CLAHE → black-hat filtering, in that order. Re-extend
-   outside intensities after CLAHE before applying black-hat.
-4. Extract exactly three features at every eligible native pixel:
-   `[black_hat / 255, spatial_weight * x / (width-1), spatial_weight * y / (height-1)]`.
-5. Cluster with K-means, Ward hierarchical clustering, or DBSCAN. The cluster with
-   the highest mean processed intensity is the filament candidate. No annotations
-   are used for clustering, disk estimation, or cluster-label selection.
-6. Score native masks separately against every COCO record. Scores include excluded
-   filament pixels as false negatives. Average records within each physical image,
-   then images, then random seeds. Report IoU, Dice, precision, recall and seed SD.
+- `development_images.txt`: **50 physical training images** for parameter tuning.
+- `evaluation_images.txt`: **200 different training images** for evaluation.
+- `plan.json`: those exact lists, annotation hash, settings and seeds. This is what
+  the code reads on every run; the text files are human-readable copies.
+- `tasks.json`: every candidate/seed combination.
+- `selection_summary.json`: temporal coverage of the selection.
 
-A boundary margin of 0 or 8 native pixels is tested, not assumed beneficial.
-Annotations removed by that margin are counted and penalized. A disk mask is still
-an estimate: inspect the saved figures for failures and residual edge artifacts.
+Images from the same observation month stay on the same side of the split.
+Sampling covers multiple months and years without using annotation labels.
+“Representative” means temporal coverage; it is not a guarantee of morphology or
+category balance. All records for a physical image stay together. The other 457
+training images are unused. Nothing is copied out of the raw dataset.
 
-## Install
+Do not edit or regenerate the plan between tasks. Copy the whole `splits/course_v1`
+folder to Linux with the project. All seeds and algorithms read the same 50 or 200
+filenames. Deleting earlier experiments did not make this dataset unseen: these
+results remain exploratory, because prior versions inspected parts of it.
 
-Use Python 3.11+ on your local computer or HPC:
+The reduced grid has **24 configurations × 3 seeds = 72 tuning tasks**. Each task
+processes 50 images. Selection freezes one setting per algorithm. Evaluation has
+**3 selected algorithms × 3 seeds = 9 tasks**, each processing the same 200 images.
+No evaluation scores are used to choose hyperparameters.
+
+## Setup on Linux (no Slurm)
+
+Use Python 3.11+. Copy the current project code and `splits/` to your Linux server.
+Stop an old experiment before replacing code it might still be using. Keep old
+outputs separate; the new runner must not mix old 570-image plans with this plan.
+
+From the project root:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e '.[dev]'
+python -m pip install -e '.[dev,tracking]'
 python -m pytest -q
-```
 
-## Resource choices — explicit, not hidden
-
-Preprocessing, feature extraction, prediction and evaluation are always native
-resolution. **Fitting** defaults in `configs/research.json` are different:
-
-| Algorithm | Fit | Assignment of remaining pixels |
-|---|---|---|
-| K-means | Every eligible pixel, standard Lloyd K-means | Nearest center |
-| Ward hierarchical | 3,000 sampled native pixels | Nearest sampled-cluster mean |
-| DBSCAN | 10,000 sampled native pixels | Nearest core point within epsilon; otherwise noise |
-
-The latter two are explicitly sampled extensions, not exact all-pixel algorithms.
-A pairwise distance array alone for three million pixels takes about 36 TB in
-condensed float64 form. Standard Ward fitting at that scale is not a practical
-HPC default. DBSCAN also has potentially quadratic memory use.
-
-`fit_pixels: 0` requests a full fit; resource caps reject excessive Ward/DBSCAN
-fits instead of silently subsampling. Change caps only after assessing available
-memory. For a matched-fitting comparison, set all three fitting budgets to 3,000
-in a separate config and prepare a separate plan. Fitting-budget differences limit
-claims about which algorithm itself is better. No MiniBatch K-means or downsampling
-is used. Runtime and peak memory for full dataset jobs must be measured in a pilot.
-
-## Parameter-selection experiment
-
-The preregistered grid is in `configs/research.json`:
-
-- K-means / Ward: clusters **2, 3, 5**.
-- K-means: k-means++ initialization, **10 starts**, **300 iterations**, tolerance **1e-4**.
-- Ward: Euclidean distance and Ward linkage.
-- DBSCAN: epsilon **0.02, 0.05, 0.1**, minimum samples **10, 25**, Euclidean distance.
-- Spatial weight: **0, 0.15**; inner boundary margin: **0, 8** pixels.
-- Seeds: **2026, 2027, 2028**. Each filename has a stable derived seed.
-- Fixed preprocessing: Gaussian sigma **1**, CLAHE clip **2**, tile grid **8×8**,
-  elliptical black-hat kernel **31×31 native pixels**.
-
-This is 48 configurations and 144 development tasks. Each task processes its
-images sequentially, one at a time. Each fits a separate clustering per image.
-Epsilon is a distance in the weighted three-dimensional feature space, not pixels.
-
-Images from the same observation month stay in the same partition. Approximately
-20% of months are held out. The highest development mean IoU selects **one
-configuration per algorithm**. Seed SD is a stability measure, not a confidence
-interval. Do not change parameters after looking at evaluation results. Since this
-project has already inspected this dataset, the new split is exploratory;
-independent new observations would be needed for a genuinely untouched final test.
-
-## Run on HPC
-
-Run from the project root in an allocated CPU job. Replace `DATASET` below with
-its extracted root, which contains `train/train_images/` and the training JSON.
-Use a new run directory outside raw data. Scheduler account/partition settings
-must come from your HPC site.
-
-```bash
+# REPLACE THIS with your extracted dataset root, not train_images or the ZIP.
 export DATASET=/YOUR/PATH/MAGFiLO_1.0_Kaggle_2026
-python scripts/experiment.py prepare --dataset-root "$DATASET" --output runs/plan
+export PLAN=splits/course_v1/plan.json
+export STUDY=runs/course50_200
 ```
 
-The plan records exact filenames, annotation hash, parameter grid and seeds. Keep
-it unchanged. By default, all development images are used. For a timing pilot,
-prepare a separate plan using `--dev-count 2` and a different output directory;
-do not mistake its results for the full study.
+The dataset root must contain `train/train_images/` and
+`train/MAGFiLO_1.0_Annotations_kaggle2026_train.json`.
+Use an existing virtual environment if it is already installed.
 
-Run development task IDs **0 through 143**, each exactly once:
+## W&B login: paste the key at the hidden prompt
+
+Use a fresh W&B API key. A key visible in a shared screenshot should be revoked.
+Never put a key in a Python file, JSON configuration, command-line argument or Git.
+The SDK reads `WANDB_API_KEY` directly from the process environment.
 
 ```bash
-bash scripts/hpc_task.sh "$DATASET" runs/plan/plan.json runs/development 0
+export WANDB_PROJECT=solar-filament-course
+# REPLACE with your W&B username or team/workspace entity (not the project name).
+export WANDB_ENTITY=YOUR_WANDB_TEAM_OR_USERNAME
+export WANDB_MODE=online
+
+# Paste your new API key when this prompts. Typing/pasting will not be displayed.
+read -r -s -p "Paste your NEW W&B API key, then press Enter: " WANDB_API_KEY
+printf '\n'
+export WANDB_API_KEY
 ```
 
-For Slurm, a template submission is below. Add your site's account/partition and
-set memory/time after a timing pilot; the values below are starting requests, not
-measured requirements. `%4` limits simultaneous jobs. Activate your environment
-before submission and keep the working directory at the project root.
+Do not paste your key into this README or chat. Do not run `echo $WANDB_API_KEY`.
+W&B SDK 0.31 supports the current CoreWeave Forge service. No server URL override
+is needed for the standard hosted service. See the official
+[SDK release notes](https://github.com/wandb/wandb/releases/tag/v0.31.0).
+
+W&B logs one run per candidate and seed: configuration, per-image IoU/Dice/
+precision/recall, final averages, runtime, cluster counts, fitting counts, an
+example image, and result files. Collection logs the configuration comparison
+as a table, including seed variability. Group runs by the plan ID and compare
+`mean/iou`, filtering `job_type` to development or evaluation. The per-image
+curves show different images, not training epochs. The local CSVs remain the
+source for parameter selection; the dashboard does not choose the winner.
+
+If the server has no internet, use `export WANDB_MODE=offline`. No API key is
+required until syncing. After a run, the SDK prints the exact `wandb sync PATH`
+command. Upload its offline run directory from a machine with internet and valid
+login. `export WANDB_MODE=disabled` turns tracking off completely. Keep the mode
+consistent within a study. Online login has to be verified with your own account.
+
+## Run tuning, select parameters, then evaluate
+
+Run these in order from the project root. No scheduler is required:
 
 ```bash
-sbatch --array=0-143%4 --cpus-per-task=1 --mem=16G --time=12:00:00 \
-  --wrap='bash scripts/hpc_task.sh "$DATASET" runs/plan/plan.json runs/development "$SLURM_ARRAY_TASK_ID"'
+# 1. Run all 72 tuning tasks sequentially.
+python scripts/run_linux.py --dataset-root "$DATASET" --plan "$PLAN" \
+  --output "$STUDY/development"
+
+# 2. After every tuning task succeeds, select and freeze one setting per method.
+python scripts/experiment.py collect --plan "$PLAN" \
+  --runs "$STUDY/development" --output "$STUDY/selection"
+
+# 3. Run the 9 evaluation tasks using the frozen settings.
+python scripts/run_linux.py --dataset-root "$DATASET" --plan "$PLAN" \
+  --output "$STUDY/evaluation" --phase evaluation \
+  --frozen "$STUDY/selection/frozen.json"
+
+# 4. Summarize evaluation; do not tune against these scores.
+python scripts/experiment.py collect --plan "$PLAN" \
+  --runs "$STUDY/evaluation" --output "$STUDY/final" --phase evaluation \
+  --frozen "$STUDY/selection/frozen.json"
 ```
 
-Only after **all tasks succeed**, aggregate and freeze:
+The runner runs one task at a time, uses one numerical-library CPU thread per
+process, and needs no GPU. Use `tmux new -s filament` **before setup and login**
+to keep the session alive when SSH disconnects. Detach with Ctrl+B then D;
+reconnect with `tmux attach -t filament`.
+
+Progress is saved in `task_000.log`, `task_001.log`, etc. For example:
 
 ```bash
-python scripts/experiment.py collect --plan runs/plan/plan.json \
-  --runs runs/development --output runs/selection
+tail -f "$STUDY/development/task_000.log"
 ```
 
-Then run evaluation task IDs **0 through 8** (three frozen algorithms × three seeds):
+Rerunning the same runner command skips verified completed tasks. It stops on an
+incomplete/failed task rather than overwriting it. Read that log, move only its
+`task_NNN` folder outside the run folder, then rerun; it repeats that task from
+image 1. Keep the same code, plan and tracking mode. A lock prevents simultaneous
+runners in the same directory. Collection refuses incomplete or inconsistent
+results. Collection outputs must be new directories; do not rerun a completed
+collection stage unnecessarily.
 
-```bash
-bash scripts/hpc_task.sh "$DATASET" runs/plan/plan.json runs/evaluation 0 runs/selection/frozen.json
-```
+## Parameters and limitations
 
-Use an analogous Slurm array `0-8` with the frozen-file argument, then summarize:
+| Parameter | Values |
+|---|---|
+| K-means / Ward clusters | 2, 3, 5 |
+| DBSCAN epsilon | 0.02, 0.05, 0.1 |
+| DBSCAN min_samples | 10, 25 |
+| Spatial weight | 0, 0.15 |
+| Seeds | 2026, 2027, 2028 |
 
-```bash
-python scripts/experiment.py collect --plan runs/plan/plan.json \
-  --runs runs/evaluation --output runs/final --phase evaluation \
-  --frozen runs/selection/frozen.json
-```
+Boundary margin is fixed at **0** for this smaller search: no inner ring is
+arbitrarily removed. Preprocessing is fixed: Gaussian sigma 1, CLAHE clip 2,
+8×8 tile grid, 31×31 elliptical black-hat kernel. Outside intensities are extended
+before Gaussian and re-extended after CLAHE. Natural limb darkening may still
+produce errors; review the figures. Features are exactly `[response/255, w*x/(W-1),
+w*y/(H-1)]`. Epsilon is in weighted feature space, not image pixels.
 
-Failed tasks leave an explicit failed manifest. Keep the failed log, move that
-failed task directory aside, and rerun the same task ID with the same plan. Do not
-include the archived failure in the collection directory. Collection rejects
-missing tasks, duplicate records, incomplete image coverage and changed settings.
+K-means uses all eligible pixels, k-means++ initialization, 10 starts, maximum
+300 iterations and tolerance 1e-4. Ward fits **3,000 sampled native pixels** and
+assigns remaining pixels to the nearest cluster mean. DBSCAN fits **10,000 sampled
+native pixels**, extending labels from the nearest core within epsilon and marking
+other pixels as noise. These are explicit sampled extensions; exact all-pixel
+Ward can require tens of terabytes. All predictions and annotations stay at native
+resolution. Resource caps reject excessive fits rather than silently sampling.
+Different fitting budgets limit algorithm-only comparisons.
 
-## Files
+The foreground cluster has the highest mean processed intensity, without using
+annotations. Scores are computed per annotation record, averaged within physical
+images, then over images and seeds. Excluded foreground remains false negatives.
+The selected setting maximizes mean development IoU. Seed standard deviation is
+not a confidence interval. Fewer than two clusters is flagged as degenerate.
+
+## Main files
 
 ```text
-configs/research.json       Preprocessing settings and parameter grid
-src/filament_mining/
-    data.py                Read-only images and separate annotation records
-    preprocessing.py       Boundary handling, sequential filters, three features
-    clustering.py          Explicit fitting policies and segmentation metrics
-    experiment.py          Plans, task execution, aggregation and frozen selection
-scripts/experiment.py      Command-line entry point
-scripts/hpc_task.sh         CPU task wrapper
-tests/                    Synthetic correctness and workflow tests
-data/raw/                 Original dataset (ignored by Git)
-Paper/                    Existing paper and preserved illustrative figures
-runs/                     New HPC outputs (ignored by Git)
+configs/research.json       Settings used to generate the supplied fixed plan
+splits/course_v1/           Fixed image lists and immutable experiment plan
+src/filament_mining/        Loading, processing, clustering, sampling, tracking
+scripts/run_linux.py       Sequential resumable Linux runner
+scripts/experiment.py      Prepare / run one task / collect results
+scripts/hpc_task.sh         Optional single-task diagnostic wrapper; no scheduler
+tests/                    Synthetic pipeline and workflow tests
+data/raw/                 Original dataset, excluded from Git
+Paper/                    Preserved paper draft
+runs/                     Local/HPC output and W&B caches, excluded from Git
 ```
 
-Each task saves configuration, software versions, image hashes, fitting counts,
-per-record metrics, runtime and one example figure. Raw data is never modified.
-The paper is preserved as a historical draft; it has not been rewritten to claim
-results from this new pipeline.
+The supplied plan can be reproduced once in a **new** directory with:
+
+```bash
+python scripts/experiment.py prepare --dataset-root "$DATASET" \
+  --config configs/research.json --output runs/reproduced_plan
+```
+
+This should reproduce the same lists for the same dataset and settings. Use one
+plan for a whole study. No local tuning or final performance claims are provided
+for this new 50/200 study; run it on Linux and inspect its results.

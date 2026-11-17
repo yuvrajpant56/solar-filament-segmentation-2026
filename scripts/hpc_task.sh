@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run inside an allocated CPU job, from the repository root, with venv active.
+# Optional single-task command on Linux, from the project root with venv active.
 set -euo pipefail
 if [ "$#" -lt 4 ] || [ "$#" -gt 5 ]; then
  echo 'Usage: bash scripts/hpc_task.sh DATASET PLAN RUNS_ROOT TASK_ID [FROZEN_JSON]' >&2
