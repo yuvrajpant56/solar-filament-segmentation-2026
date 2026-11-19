@@ -1,0 +1,41 @@
+{
+  "config": {
+    "eps": 0.05,
+    "fit_pixels": 10000,
+    "id": "f143119ff6ac",
+    "max_fit_pixels": 20000,
+    "method": "dbscan",
+    "min_samples": 10,
+    "preprocessing": {
+      "blackhat_kernel": 31,
+      "clahe_clip": 2.0,
+      "clahe_tiles": 8,
+      "margin": 0,
+      "sigma": 1.0
+    },
+    "spatial_weight": 0.0
+  },
+  "frozen_hash": null,
+  "images": 50,
+  "phase": "development",
+  "plan_id": "dd0efb22ab9cb097ec4be890f4c21e3a9cb1d9f9737d50747918992dbd18df03",
+  "seconds": 65.64936184510589,
+  "seed": 2027,
+  "source_hash": "4185fbee0bc576d24227bfaf97557b5272e04c12abc456ca21e58467ba5dd680",
+  "status": "complete",
+  "task_id": 25,
+  "tracking": {
+    "entity": "yuvrajpant56",
+    "mode": "online",
+    "project": "solar-filament-course",
+    "run_id": "pnoepnc1",
+    "url": "https://forge.coreweave.com/wandb/yuvrajpant56/solar-filament-course/runs/pnoepnc1"
+  },
+  "versions": {
+    "numpy": "2.5.5",
+    "opencv-python-headless": "5.0.0.93",
+    "pycocotools": "2.0.11",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

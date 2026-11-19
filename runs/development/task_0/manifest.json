@@ -1,0 +1,31 @@
+{
+  "config": {
+    "clusters": 2,
+    "fit_pixels": 0,
+    "id": "39f249f57eb1",
+    "max_fit_pixels": 5000000,
+    "method": "kmeans",
+    "preprocessing": {
+      "blackhat_kernel": 31,
+      "clahe_clip": 2.0,
+      "clahe_tiles": 8,
+      "margin": 0,
+      "sigma": 1.0
+    },
+    "spatial_weight": 0.0
+  },
+  "frozen_hash": null,
+  "phase": "development",
+  "plan_id": "46cc9a265c1fc1d8c83a4d4a5ec4c07495098452ab00bf7ca716d01db4dbb469",
+  "seed": 2026,
+  "source_hash": "7516c361482640b5d7c0d273d303e3462c71cb6a5043122b0aa9c86198232ccd",
+  "status": "running",
+  "task_id": 0,
+  "versions": {
+    "numpy": "2.5.5",
+    "opencv-python-headless": "5.0.0.93",
+    "pycocotools": "2.0.11",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

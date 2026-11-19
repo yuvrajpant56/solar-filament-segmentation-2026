@@ -29,7 +29,7 @@ dist/
 .kaggle/
 
 # Rebuilt HPC experiment outputs
-/runs/
+#/runs/
 
 # Experiment tracking caches and local login files
 wandb/
