@@ -1,0 +1,69 @@
+[
+  {
+    "candidate": {
+      "clusters": 5,
+      "fit_pixels": 0,
+      "id": "ee211c19657a",
+      "max_fit_pixels": 5000000,
+      "method": "kmeans",
+      "preprocessing": {
+        "blackhat_kernel": 31,
+        "clahe_clip": 2.0,
+        "clahe_tiles": 8,
+        "margin": 0,
+        "sigma": 1.0
+      },
+      "spatial_weight": 0.0
+    },
+    "dice": 0.08472933874253147,
+    "iou": 0.04534785978658975,
+    "iou_seed_std": 0.00018829713021610112,
+    "precision": 0.051397146266298786,
+    "recall": 0.46410854080701264
+  },
+  {
+    "candidate": {
+      "clusters": 5,
+      "fit_pixels": 3000,
+      "id": "f1a44c780f6e",
+      "max_fit_pixels": 10000,
+      "method": "hierarchical",
+      "preprocessing": {
+        "blackhat_kernel": 31,
+        "clahe_clip": 2.0,
+        "clahe_tiles": 8,
+        "margin": 0,
+        "sigma": 1.0
+      },
+      "spatial_weight": 0.0
+    },
+    "dice": 0.08341915945975076,
+    "iou": 0.044738742634456596,
+    "iou_seed_std": 0.0009061031635497636,
+    "precision": 0.05265591762753136,
+    "recall": 0.4603947179921268
+  },
+  {
+    "candidate": {
+      "eps": 0.02,
+      "fit_pixels": 10000,
+      "id": "a254b2535f02",
+      "max_fit_pixels": 20000,
+      "method": "dbscan",
+      "min_samples": 10,
+      "preprocessing": {
+        "blackhat_kernel": 31,
+        "clahe_clip": 2.0,
+        "clahe_tiles": 8,
+        "margin": 0,
+        "sigma": 1.0
+      },
+      "spatial_weight": 0.15
+    },
+    "dice": 0.007782053145701022,
+    "iou": 0.004082851543003672,
+    "iou_seed_std": 0.0004699985796830937,
+    "precision": 0.03499528738332233,
+    "recall": 0.004981729878296158
+  }
+]
