@@ -47,9 +47,9 @@ class Tracker:
     def comparison(self, results):
         if self.run is None:
             return
-        columns=['candidate','method','iou','dice','precision','recall','iou_seed_std']
-        rows=[[r['candidate']['id'], r['candidate']['method']] +
-              [r[k] for k in columns[2:]] for r in results]
+        columns=['candidate','method','variant','iou','dice','precision','recall','iou_seed_std']
+        rows=[[r['candidate']['id'], r['candidate']['method'], r['candidate'].get('preprocessing',{}).get('variant','combined')] +
+              [r[k] for k in columns[3:]] for r in results]
         self.run.log({'comparison': self.sdk.Table(columns=columns, data=rows)})
 
     def finish(self, summary, paths, seconds):

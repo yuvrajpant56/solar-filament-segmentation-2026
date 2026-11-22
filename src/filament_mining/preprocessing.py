@@ -43,15 +43,30 @@ def pipeline(image, config):
     if not isinstance(margin,int) or margin<0:raise ValueError('Invalid boundary margin')
     disk,threshold=disk_mask(image)
     extended=extend_boundary(image,disk)
-    gaussian=cv2.GaussianBlur(extended,(0,0),sigmaX=sigma)
-    clahe=cv2.createCLAHE(clipLimit=clip,tileGridSize=(tiles,tiles)).apply(gaussian)
-    # Re-extend after CLAHE so morphology does not use an artificial exterior.
-    clahe=extend_boundary(clahe,disk)
-    element=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(kernel,kernel))
-    response=cv2.morphologyEx(clahe,cv2.MORPH_BLACKHAT,element)
+    variant=config.get('variant','combined')
+    if variant not in ('original','gaussian','clahe','blackhat','combined'):
+        raise ValueError('Unknown preprocessing variant')
+    gaussian=clahe=None
+    if variant=='original':
+        response=image.copy()
+    elif variant=='gaussian':
+        gaussian=cv2.GaussianBlur(extended,(0,0),sigmaX=sigma)
+        response=gaussian
+    elif variant=='clahe':
+        clahe=cv2.createCLAHE(clipLimit=clip,tileGridSize=(tiles,tiles)).apply(extended)
+        response=clahe
+    else:
+        source=extended
+        if variant=='combined':
+            gaussian=cv2.GaussianBlur(extended,(0,0),sigmaX=sigma)
+            clahe=cv2.createCLAHE(clipLimit=clip,tileGridSize=(tiles,tiles)).apply(gaussian)
+            clahe=extend_boundary(clahe,disk)
+            source=clahe
+        element=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(kernel,kernel))
+        response=cv2.morphologyEx(source,cv2.MORPH_BLACKHAT,element)
     domain=disk & (distance_transform_edt(disk)>margin) if margin else disk.copy()
     if not domain.any():raise ValueError('Boundary margin removes entire disk')
-    return dict(extended=extended,gaussian=gaussian,clahe=clahe,response=response,disk=disk,domain=domain,threshold=threshold)
+    return dict(variant=variant,extended=extended,gaussian=gaussian,clahe=clahe,response=response,disk=disk,domain=domain,threshold=threshold)
 
 
 def features(response, domain, spatial_weight):

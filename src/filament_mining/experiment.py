@@ -13,6 +13,7 @@ from .preprocessing import pipeline, features
 from .clustering import cluster, scores
 from .sampling import fixed_subsets
 from .tracking import Tracker
+from .exports import export_bundle
 
 
 def write_json(path,value):
@@ -65,9 +66,13 @@ def plot_example(image,stages,pred,truth,path,title):
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     fig,axes=plt.subplots(2,4,figsize=(16,8),constrained_layout=True)
-    panels=[('Original',image),('Boundary extended',stages['extended']),('Gaussian',stages['gaussian']),('CLAHE',stages['clahe']),('Black-hat',stages['response']),('Clustering domain',stages['domain']),('Prediction',pred)]
+    panels=[('Original',image),('Boundary extended',stages['extended']),('Gaussian',stages['gaussian']),('CLAHE',stages['clahe']),('Clustering input: '+stages.get('variant','combined'),stages['response']),('Clustering domain',stages['domain']),('Prediction',pred)]
     for ax,(label,array) in zip(axes.flat,panels):
-        ax.imshow(array,cmap='gray',vmin=0,vmax=1 if array.dtype==bool else 255);ax.set_title(label)
+        if array is None:
+            ax.text(.5,.5,'Not applied',ha='center',va='center',transform=ax.transAxes)
+        else:
+            ax.imshow(array,cmap='gray',vmin=0,vmax=1 if array.dtype==bool else 255)
+        ax.set_title(label)
     rgb=np.zeros((*truth.shape,3),np.uint8);rgb[pred&truth]=[30,200,60];rgb[pred&~truth]=[230,40,40];rgb[~pred&truth]=[30,90,255]
     axes.flat[-1].imshow(rgb);axes.flat[-1].set_title('Green TP / red FP / blue FN')
     for ax in axes.flat:ax.axis('off')
@@ -105,7 +110,12 @@ def run(root,plan_path,output,task_id,phase='development',frozen_path=None):
             image=load_image(ds.files[name]);stages=pipeline(image,config['preprocessing'])
             x=features(stages['response'],stages['domain'],config['spatial_weight'])
             sample_seed=(seed+int(hashlib.sha256(name.encode()).hexdigest()[:8],16))%(2**32-1)
-            labels,info=cluster(x,config,sample_seed)
+            export_this=number<plan['settings']['figures_per_task']
+            result=cluster(x,config,sample_seed,return_labels=export_this)
+            labels,info=result[:2]
+            if export_this:
+                label_map=np.full(image.shape,-2,dtype=np.int32)
+                label_map[stages['domain']]=result[2]
             pred=np.zeros(image.shape,bool);pred[stages['domain']]=labels
             file_hash=hashlib.sha256(ds.files[name].read_bytes()).hexdigest()
             for j,record_id in enumerate(sorted(ds.by_filename[name])):
@@ -113,7 +123,11 @@ def run(root,plan_path,output,task_id,phase='development',frozen_path=None):
                 row=dict(file_name=name,image_id=record_id,image_sha256=file_hash,candidate=config['id'],seed=seed,
                          excluded_foreground=int((truth&~stages['domain']).sum()),disk_fraction=float(stages['disk'].mean()),**info,**scores(pred,truth))
                 rows.append(row)
-                if number<plan['settings']['figures_per_task'] and j==0:
+                if export_this and j==0:
+                    export_bundle(out/'images'/f'image_{number+1:02d}',image,stages,pred,truth,label_map,
+                                  dict(file_name=name,image_id=record_id,annotation_ids=[a['id'] for a in ds.annotations[record_id]] if hasattr(ds,'annotations') else [],
+                                       available_image_ids=sorted(ds.by_filename[name]),config=config,seed=seed,pixel_sampling_seed=sample_seed,
+                                       plan_id=stored_id,image_sha256=file_hash,phase=phase,clustering=info))
                     plot_example(image,stages,pred,truth,out/f'example_{number+1:02d}.png',f'{name} / record {record_id} / {config["id"]}')
             fields=sorted({k for r in rows for k in r})
             with (out/'metrics.csv').open('w',newline='') as stream:
@@ -174,7 +188,12 @@ def collect(plan_path,runs,output,phase='development',frozen_path=None):
         results.append(dict(candidate=candidate,**{k:float(np.mean([r[k] for r in per_seed])) for k in per_seed[0]},iou_seed_std=float(np.std([r['iou'] for r in per_seed]))))
     write_json(out/'summary.json',results)
     if phase=='development':
-        winners=[max([r for r in results if r['candidate']['method']==m],key=lambda r:(r['iou'],-r['iou_seed_std'],r['candidate']['id']))['candidate'] for m in ['kmeans','hierarchical','dbscan']]
+        variants=sorted({r['candidate']['preprocessing'].get('variant','combined') for r in results})
+        winners=[]
+        for variant in variants:
+            for method in ['kmeans','hierarchical','dbscan']:
+                eligible=[r for r in results if r['candidate']['method']==method and r['candidate']['preprocessing'].get('variant','combined')==variant]
+                winners.append(max(eligible,key=lambda r:(r['iou'],-r['iou_seed_std'],r['candidate']['id']))['candidate'])
         write_json(out/'frozen.json',dict(plan_id=plan['id'],winners=winners,selection='Highest mean development IoU across physical images and seeds; no evaluation scores used'))
     tracker=Tracker(out, f'{phase}-comparison', plan['id'], dict(phase=phase, aggregation='records -> physical images -> seeds'))
     tracker.comparison(results)

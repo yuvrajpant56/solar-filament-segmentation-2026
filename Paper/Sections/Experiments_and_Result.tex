@@ -3,22 +3,25 @@
 \subsection{Experimental Results}
 \label{subsec:experimental_results}
 
-To evaluate the effect of image preprocessing on solar
-filament segmentation, five preprocessing configurations
-are considered: the original image, Gaussian smoothing,
-CLAHE, black-hat filtering, and the proposed sequential
-pipeline combining all three techniques. Each configuration
-is evaluated using K-means, agglomerative hierarchical
-clustering, and DBSCAN.
+The completed experiment evaluates the sequential Gaussian smoothing,
+CLAHE, and black-hat pipeline after boundary-aware preprocessing.
+Table~\ref{tab:clustering_comparison} reports mean scores over 200
+evaluation images and three random seeds. Scores are first averaged
+across annotation records for each physical image. Parameters were
+selected using 50 separate development images. The other preprocessing
+configurations have not yet been evaluated under this protocol.
+K-means fits all eligible pixels; hierarchical clustering and DBSCAN
+fit 3,000 and 10,000 sampled pixels, respectively, with predictions
+assigned at native resolution.
 
 \begin{table}[ht]
 \centering
 \caption{Comparison of preprocessing techniques and clustering
-algorithms for solar filament segmentation. Each cell reports IoU / Dice.}
+algorithms for solar filament segmentation. Each cell reports mean IoU / Dice. A dash indicates a configuration not evaluated under the final protocol.}
 \label{tab:clustering_comparison}
-\small
+\scriptsize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{p{3cm}ccc}
+\begin{tabular}{p{2.4cm}ccc}
 \hline
 \textbf{Preprocessing} & \textbf{K-means} & \textbf{Agglo.} & \textbf{DBSCAN} \\
 \hline
@@ -29,7 +32,7 @@ Black-hat Filtering   & -- / -- & -- / -- & -- / -- \\
 Gauss.\,$\rightarrow$\,
 CLAHE\,
 $\rightarrow$\,Black-hat
-                            & -- / -- & -- / -- & -- / -- \\
+                            & 0.0453 / 0.0847 & 0.0447 / 0.0834 & 0.0041 / 0.0078 \\
 \hline
 \end{tabular}
 \end{table}

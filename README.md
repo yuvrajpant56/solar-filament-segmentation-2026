@@ -192,3 +192,88 @@ python scripts/experiment.py prepare --dataset-root "$DATASET" \
 This should reproduce the same lists for the same dataset and settings. Use one
 plan for a whole study. No local tuning or final performance claims are provided
 for this new 50/200 study; run it on Linux and inspect its results.
+
+## Fill the four remaining preprocessing-comparison rows
+
+The supplied `splits/ablations_v1/plan.json` reuses exactly the 50 development
+images, 200 evaluation images, seeds and clustering grid of `course_v1`.
+It adds original, Gaussian-only, CLAHE-only and black-hat-only as independent
+inputs. The original row uses untouched pixel values within the common disk;
+filtered rows use boundary extension. The combined-pipeline row is already done.
+None of these four rows secretly includes the combined sequence. Darkest-cluster
+selection is used for original/Gaussian/CLAHE; brightest-cluster selection is
+used for black-hat. No annotations choose a foreground cluster.
+
+Each variant has 24 candidate configurations × 3 seeds: **288 tuning tasks**
+total. Selection freezes one candidate per variant AND algorithm (12 winners).
+Evaluation then runs **36 tasks**. Clustering fitting budgets, preprocessing
+settings and native resolution are unchanged. These are additional exploratory
+comparisons after earlier evaluation inspection, not a new untouched test.
+
+After transferring the updated code and splits to Linux, use your existing
+DATASET and W&B environment variables. Keep previous study directories unchanged:
+
+```bash
+export ABLATION_PLAN=splits/ablations_v1/plan.json
+export ABLATION_STUDY=runs/preprocessing_ablation
+
+python scripts/run_linux.py --dataset-root "$DATASET" --plan "$ABLATION_PLAN" \
+  --output "$ABLATION_STUDY/development"
+
+python scripts/experiment.py collect --plan "$ABLATION_PLAN" \
+  --runs "$ABLATION_STUDY/development" --output "$ABLATION_STUDY/selection"
+
+python scripts/run_linux.py --dataset-root "$DATASET" --plan "$ABLATION_PLAN" \
+  --output "$ABLATION_STUDY/evaluation" --phase evaluation \
+  --frozen "$ABLATION_STUDY/selection/frozen.json"
+
+python scripts/experiment.py collect --plan "$ABLATION_PLAN" \
+  --runs "$ABLATION_STUDY/evaluation" --output "$ABLATION_STUDY/final" \
+  --phase evaluation --frozen "$ABLATION_STUDY/selection/frozen.json"
+```
+
+Run one command at a time and proceed only after success. The Linux runner
+supports task-level resume as before. Do not rerun the original combined study
+with these source changes; its completed results remain the combined row.
+
+## Separate images for the paper and presentation
+
+New runs automatically export the first image of each task to
+`<task folder>/images/image_01/`. Only stages actually used by that variant are
+saved. The existing comparison panel is also retained.
+
+Each folder contains separate PNGs for the original, boundary extension,
+applicable Gaussian/CLAHE stages, final clustering input, solar disk, clustering
+domain, binary prediction, ground truth, annotation and prediction overlays,
+colored cluster labels, and TP/FP/FN error map. For the combined variant, the
+final input is Gaussian → CLAHE → black-hat; standalone variants have their own
+final input files. Cluster colors are arbitrary IDs, not chirality classes.
+
+Stage PNGs preserve the original resolution and pixel values. Binary masks use
+0/255. `14_response_display_only.png` is separately contrast-stretched for
+viewing; it is never used for clustering or scoring. Histograms use solar-disk
+pixels and are saved as both PNG and CSV. `properties.json` records dimensions,
+dtype, intensity statistics, disk fraction, parameters, seeds, image hash,
+annotation record, cluster colors and per-record scores. `cluster_labels.npz`
+preserves numerical labels (-2 outside the domain, -1 noise/unassigned).
+
+For an already completed task, export one image without rerunning the study:
+
+```bash
+python scripts/export_task_images.py --dataset-root "$DATASET" \
+  --task runs/course50_200/evaluation/task_000 \
+  --output runs/presentation/combined_kmeans
+```
+
+Replace `--task` with the actual completed task folder on your HPC. In the
+original combined study, task_000 is K-means, task_003 is hierarchical and
+task_006 is DBSCAN (first seed). Use a different output folder for each.
+Optionally pass `--filename NAME.jpeg` and `--image-id RECORD_ID` to choose an
+evaluated image/record; otherwise the first image and its first sorted record
+are used. An output folder must be empty. The command checks the image hash and
+recreated TP/FP/FN against the saved results before exporting. If they differ,
+it fails rather than presenting the images as the original result.
+
+Use the same filename and annotation record across methods for a fair visual
+comparison. These exports illustrate the results; the four remaining table
+rows still require the HPC tuning and evaluation commands above.
