@@ -1,0 +1,203 @@
+{
+  "file_name": "20110301082654Uh.jpeg",
+  "image_id": "010401-20110301082654Uh",
+  "annotation_ids": [
+    "08790745-9f48-4d24-b262-1d36fcd369ce"
+  ],
+  "available_image_ids": [
+    "010401-20110301082654Uh",
+    "010402-20110301082654Uh",
+    "010403-20110301082654Uh"
+  ],
+  "config": {
+    "clusters": 2,
+    "fit_pixels": 0,
+    "id": "5c0f25c53ec7",
+    "max_fit_pixels": 5000000,
+    "method": "kmeans",
+    "preprocessing": {
+      "blackhat_kernel": 31,
+      "clahe_clip": 2.0,
+      "clahe_tiles": 8,
+      "margin": 0,
+      "sigma": 1.0,
+      "variant": "original"
+    },
+    "spatial_weight": 0.0
+  },
+  "seed": 2026,
+  "pixel_sampling_seed": 120473037,
+  "plan_id": "2a075513d7b8e539375a0d6eb170d479e9252a753dd6d124223d9adcaa46ec05",
+  "image_sha256": "e0c2878b8ebd610b0a427982719ac512b42af76af22a8c497ec6a94e13335a2d",
+  "phase": "evaluation",
+  "clustering": {
+    "fit_pixels": 2577962,
+    "total_pixels": 2577962,
+    "fit_mode": "full",
+    "clusters_found": 2,
+    "degenerate": false,
+    "noise_fraction": 0.0,
+    "target_cluster": 0
+  },
+  "variant": "original",
+  "dimensions": {
+    "height": 2048,
+    "width": 2048
+  },
+  "image_properties": {
+    "01_original": {
+      "shape": [
+        2048,
+        2048
+      ],
+      "dtype": "uint8",
+      "full_frame": {
+        "min": 0,
+        "max": 255,
+        "mean": 82.5113091468811,
+        "std": 58.481203062126774,
+        "percentiles": {
+          "1": 0.0,
+          "5": 0.0,
+          "50": 112.0,
+          "95": 146.0,
+          "99": 156.0
+        }
+      },
+      "solar_disk": {
+        "min": 28,
+        "max": 255,
+        "mean": 126.44287968558109,
+        "std": 19.164677657527648,
+        "percentiles": {
+          "1": 71.0,
+          "5": 90.0,
+          "50": 130.0,
+          "95": 148.0,
+          "99": 167.0
+        }
+      }
+    },
+    "02_boundary_extended": {
+      "shape": [
+        2048,
+        2048
+      ],
+      "dtype": "uint8",
+      "full_frame": {
+        "min": 28,
+        "max": 255,
+        "mean": 106.82907557487488,
+        "std": 29.102229642418003,
+        "percentiles": {
+          "1": 71.0,
+          "5": 71.0,
+          "50": 112.0,
+          "95": 146.0,
+          "99": 156.0
+        }
+      },
+      "solar_disk": {
+        "min": 28,
+        "max": 255,
+        "mean": 126.44287968558109,
+        "std": 19.164677657527648,
+        "percentiles": {
+          "1": 71.0,
+          "5": 90.0,
+          "50": 130.0,
+          "95": 148.0,
+          "99": 167.0
+        }
+      }
+    },
+    "05_clustering_input_original": {
+      "shape": [
+        2048,
+        2048
+      ],
+      "dtype": "uint8",
+      "full_frame": {
+        "min": 0,
+        "max": 255,
+        "mean": 82.5113091468811,
+        "std": 58.481203062126774,
+        "percentiles": {
+          "1": 0.0,
+          "5": 0.0,
+          "50": 112.0,
+          "95": 146.0,
+          "99": 156.0
+        }
+      },
+      "solar_disk": {
+        "min": 28,
+        "max": 255,
+        "mean": 126.44287968558109,
+        "std": 19.164677657527648,
+        "percentiles": {
+          "1": 71.0,
+          "5": 90.0,
+          "50": 130.0,
+          "95": 148.0,
+          "99": 167.0
+        }
+      }
+    }
+  },
+  "disk_threshold": 70.0,
+  "disk_fraction": 0.6146340370178223,
+  "clustering_domain_fraction": 0.6146340370178223,
+  "metrics_for_this_record": {
+    "tp": 104,
+    "fp": 725660,
+    "fn": 598,
+    "iou": 0.00014317929627375881,
+    "dice": 0.0002863175977953545,
+    "precision": 0.00014329727018700295,
+    "recall": 0.14814814814814814
+  },
+  "excluded_annotated_pixels": 0,
+  "error_colors": {
+    "true_positive": [
+      30,
+      200,
+      60
+    ],
+    "false_positive": [
+      230,
+      40,
+      40
+    ],
+    "false_negative": [
+      30,
+      90,
+      255
+    ]
+  },
+  "cluster_colors": {
+    "0": [
+      40,
+      187,
+      235
+    ],
+    "1": [
+      250,
+      125,
+      32
+    ]
+  },
+  "cluster_label_conventions": {
+    "outside_domain": -2,
+    "noise_or_unassigned": -1
+  },
+  "display_only_stretch": {
+    "input_low": 71.0,
+    "input_high": 167.0,
+    "percentiles": [
+      1,
+      99
+    ]
+  },
+  "png_convention": "Native-resolution lossless PNG; masks stored 0/255. Stage pixels are unchanged. Only file 14 is display-stretched."
+}

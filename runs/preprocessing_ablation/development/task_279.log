@@ -1,0 +1,91 @@
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from WANDB_API_KEY.
+wandb: Currently logged in as: yuvrajpant5 (yuvrajpant56) to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.31.0
+wandb: Run data is saved locally in /home/ypant/solar-filament-segmentation-2026/runs/preprocessing_ablation/development/task_279/wandb/run-20261122_091019-eqtusz2o
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run development-task-279
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/yuvrajpant56/solar-filament-course
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/yuvrajpant56/solar-filament-course/runs/eqtusz2o
+1/50 20110429135554Bh.jpeg
+2/50 20110823120334Ch.jpeg
+3/50 20111214063134Lh.jpeg
+4/50 20120116063254Uh.jpeg
+5/50 20120427063154Uh.jpeg
+6/50 20120523163014Mh.jpeg
+7/50 20120725122934Ch.jpeg
+8/50 20130212153254Bh.jpeg
+9/50 20130411115134Ch.jpeg
+10/50 20130828141354Bh.jpeg
+11/50 20131206084114Th.jpeg
+12/50 20140112180134Ch.jpeg
+13/50 20140225163314Th.jpeg
+14/50 20140312081114Th.jpeg
+15/50 20140406195854Bh.jpeg
+16/50 20140817195834Ch.jpeg
+17/50 20140921195854Bh.jpeg
+18/50 20141016195834Ch.jpeg
+19/50 20141116222234Lh.jpeg
+20/50 20141225024354Uh.jpeg
+21/50 20150130084914Th.jpeg
+22/50 20150325015554Uh.jpeg
+23/50 20150421140454Bh.jpeg
+24/50 20150820152254Bh.jpeg
+25/50 20150927111834Ch.jpeg
+26/50 20151105133734Ch.jpeg
+27/50 20151228024254Uh.jpeg
+28/50 20160526011254Uh.jpeg
+29/50 20160726135354Bh.jpeg
+30/50 20160809164914Mh.jpeg
+31/50 20160925225634Lh.jpeg
+32/50 20161223133734Ch.jpeg
+33/50 20170218173710Mh.jpeg
+34/50 20170418013450Uh.jpeg
+35/50 20170502233130Lh.jpeg
+36/50 20171114133730Ch.jpeg
+37/50 20180202130330Ch.jpeg
+38/50 20180714000010Mh.jpeg
+39/50 20180804234530Lh.jpeg
+40/50 20181101230010Mh.jpeg
+41/50 20190412025430Lh.jpeg
+42/50 20190704123830Ch.jpeg
+43/50 20200114073230Lh.jpeg
+44/50 20200806053830Lh.jpeg
+45/50 20201022223330Lh.jpeg
+46/50 20210621133650Bh.jpeg
+47/50 20210721123430Ch.jpeg
+48/50 20211119103130Ch.jpeg
+49/50 20220328143550Bh.jpeg
+50/50 20220418020950Uh.jpeg
+wandb: updating run metadata; uploading artifact outputs-eqtusz2o
+wandb: uploading artifact outputs-eqtusz2o
+wandb: uploading output.log; uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb:  clusters_found ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:      degenerate ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:      fit_pixels ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:      image/dice ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:       image/iou ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb: image/precision ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:    image/recall ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:    image_number ▁▁▁▂▂▂▂▂▂▃▃▃▃▃▄▄▄▄▄▄▅▅▅▅▅▆▆▆▆▆▆▇▇▇▇▇▇███
+wandb:   image_seconds █▁▁▁▁▁▁▁▁▂▂▂▁▁▂▁▁▂▂▁▁▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:    total_pixels ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▃▁▁▁▁▂▁▁▂▁▂▁▁▁▁▁▁▁▁▁▅█▄
+wandb: 
+wandb: Run summary:
+wandb:  clusters_found 1
+wandb:      degenerate 1
+wandb:        filename 20220418020950Uh.jpe...
+wandb:      fit_pixels 10000
+wandb:      image/dice 0
+wandb:       image/iou 0
+wandb: image/precision 0
+wandb:    image/recall 0
+wandb:    image_number 50
+wandb:   image_seconds 1.01629
+wandb:              +6 ...
+wandb: 
+wandb: 🚀 View run development-task-279 at: https://forge.coreweave.com/wandb/yuvrajpant56/solar-filament-course/runs/eqtusz2o
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/yuvrajpant56/solar-filament-course
+wandb: Synced 5 W&B file(s), 1 media file(s), 5 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./runs/preprocessing_ablation/development/task_279/wandb/run-20261122_091019-eqtusz2o/logs
