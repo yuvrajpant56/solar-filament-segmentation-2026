@@ -65,3 +65,32 @@ def test_selection_keeps_one_winner_per_variant_and_method(tmp_path):
     winners=json.loads((tmp_path/'selection/frozen.json').read_text())['winners']
     assert len(winners)==12 and all(c['setting']==2 for c in winners)
     assert len({(c['method'],c['preprocessing']['variant']) for c in winners})==12
+
+
+def test_gaussian_clahe_sequence_and_fixed_plan():
+    y,x=np.indices((96,120));a=np.zeros((96,120),np.uint8)
+    a[(x-60)**2+(y-48)**2<35**2]=150;a[43:48,45:70]=30
+    before=a.copy()
+    c=dict(sigma=1.,clahe_clip=2.,clahe_tiles=4,blackhat_kernel=7,margin=0,variant='gaussian_clahe')
+    s=pipeline(a,c)
+    expected=cv2.createCLAHE(clipLimit=2.,tileGridSize=(4,4)).apply(cv2.GaussianBlur(s['extended'],(0,0),sigmaX=1.))
+    assert np.array_equal(s['response'],expected)
+    assert np.array_equal(s['clahe'],expected)
+    assert np.array_equal(a,before)
+    assert s['response'].shape==a.shape and s['response'].dtype==np.uint8
+    root=Path(__file__).parents[1]
+    base=json.loads((root/'splits/course_v1/plan.json').read_text())
+    p=json.loads((root/'splits/gaussian_clahe_v1/plan.json').read_text())
+    from filament_mining.data import digest
+    assert p['id']==digest({k:v for k,v in p.items() if k!='id'})
+    for key in ['development','evaluation','records','annotation_hash','settings']:assert p[key]==base[key]
+    assert len(p['candidates'])==24
+    assert all(c['preprocessing']['variant']=='gaussian_clahe' for c in p['candidates'])
+
+
+@pytest.mark.parametrize('method',['kmeans','hierarchical','dbscan'])
+def test_gaussian_clahe_selects_dark_foreground(method):
+    x=np.zeros((200,3),np.float32);x[100:,0]=1
+    c=dict(method=method,fit_pixels=100,max_fit_pixels=300,clusters=2,eps=.1,min_samples=3,preprocessing={'variant':'gaussian_clahe'})
+    pred,_=cluster(x,c,2026)
+    assert pred[:100].all() and not pred[100:].any()

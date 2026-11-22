@@ -277,3 +277,37 @@ it fails rather than presenting the images as the original result.
 Use the same filename and annotation record across methods for a fair visual
 comparison. These exports illustrate the results; the four remaining table
 rows still require the HPC tuning and evaluation commands above.
+
+## Gaussian → CLAHE comparison
+
+This additional exploratory experiment uses boundary extension → Gaussian →
+CLAHE, without black-hat. Features remain processed intensity and weighted x/y
+position. The lowest mean-intensity cluster is foreground. It reuses the same
+50 development images, 200 evaluation images, three seeds and clustering grid:
+24 candidates, 72 tuning tasks and 9 evaluation tasks. Previous runs stay intact.
+Separate stage images and properties are exported automatically as above.
+
+On Linux, with the dataset and W&B environment already configured, run each
+command after the preceding one succeeds:
+
+```bash
+export PLAN="splits/gaussian_clahe_v1/plan.json"
+export STUDY="runs/gaussian_clahe"
+
+python scripts/run_linux.py --dataset-root "$DATASET" --plan "$PLAN" \
+  --output "$STUDY/development"
+
+python scripts/experiment.py collect --plan "$PLAN" \
+  --runs "$STUDY/development" --output "$STUDY/selection"
+
+python scripts/run_linux.py --dataset-root "$DATASET" --plan "$PLAN" \
+  --output "$STUDY/evaluation" --phase evaluation \
+  --frozen "$STUDY/selection/frozen.json"
+
+python scripts/experiment.py collect --plan "$PLAN" \
+  --runs "$STUDY/evaluation" --output "$STUDY/final" --phase evaluation \
+  --frozen "$STUDY/selection/frozen.json"
+```
+
+The final summary supplies the new Gaussian → CLAHE table row. Do not select
+parameters from evaluation scores. These results do not yet exist; run on HPC.

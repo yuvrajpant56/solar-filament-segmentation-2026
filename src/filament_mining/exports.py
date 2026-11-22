@@ -51,7 +51,8 @@ def export_bundle(output,image,stages,pred,truth,labels,metadata):
     if stages['gaussian'] is not None:
         stages_to_save['03_gaussian_after_boundary_extension']=stages['gaussian']
     if stages['clahe'] is not None:
-        name='04_clahe_after_gaussian_and_reextension' if variant=='combined' else '04_clahe_only_after_boundary_extension'
+        name=('04_clahe_after_gaussian_and_reextension' if variant=='combined' else
+              '04_clahe_after_gaussian' if variant=='gaussian_clahe' else '04_clahe_only_after_boundary_extension')
         stages_to_save[name]=stages['clahe']
     stages_to_save[f'05_clustering_input_{variant}']=stages['response']
     stats={}

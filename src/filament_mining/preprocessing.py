@@ -44,7 +44,7 @@ def pipeline(image, config):
     disk,threshold=disk_mask(image)
     extended=extend_boundary(image,disk)
     variant=config.get('variant','combined')
-    if variant not in ('original','gaussian','clahe','blackhat','combined'):
+    if variant not in ('original','gaussian','clahe','blackhat','gaussian_clahe','combined'):
         raise ValueError('Unknown preprocessing variant')
     gaussian=clahe=None
     if variant=='original':
@@ -52,6 +52,10 @@ def pipeline(image, config):
     elif variant=='gaussian':
         gaussian=cv2.GaussianBlur(extended,(0,0),sigmaX=sigma)
         response=gaussian
+    elif variant=='gaussian_clahe':
+        gaussian=cv2.GaussianBlur(extended,(0,0),sigmaX=sigma)
+        clahe=cv2.createCLAHE(clipLimit=clip,tileGridSize=(tiles,tiles)).apply(gaussian)
+        response=clahe
     elif variant=='clahe':
         clahe=cv2.createCLAHE(clipLimit=clip,tileGridSize=(tiles,tiles)).apply(extended)
         response=clahe
