@@ -1,0 +1,72 @@
+[
+  {
+    "candidate": {
+      "clusters": 3,
+      "fit_pixels": 0,
+      "id": "4d678b33c2de",
+      "max_fit_pixels": 5000000,
+      "method": "kmeans",
+      "preprocessing": {
+        "blackhat_kernel": 31,
+        "clahe_clip": 2.0,
+        "clahe_tiles": 8,
+        "margin": 0,
+        "sigma": 1.0,
+        "variant": "gaussian_clahe"
+      },
+      "spatial_weight": 0.15
+    },
+    "dice": 0.03270220982182936,
+    "iou": 0.016858270747032073,
+    "iou_seed_std": 8.812664766983732e-06,
+    "precision": 0.01747749104615399,
+    "recall": 0.4243474391172648
+  },
+  {
+    "candidate": {
+      "clusters": 3,
+      "fit_pixels": 3000,
+      "id": "81c6500bf678",
+      "max_fit_pixels": 10000,
+      "method": "hierarchical",
+      "preprocessing": {
+        "blackhat_kernel": 31,
+        "clahe_clip": 2.0,
+        "clahe_tiles": 8,
+        "margin": 0,
+        "sigma": 1.0,
+        "variant": "gaussian_clahe"
+      },
+      "spatial_weight": 0.15
+    },
+    "dice": 0.0314338198171279,
+    "iou": 0.01618727075209561,
+    "iou_seed_std": 0.00020274860591110375,
+    "precision": 0.016849519238764175,
+    "recall": 0.4208101334717011
+  },
+  {
+    "candidate": {
+      "eps": 0.02,
+      "fit_pixels": 10000,
+      "id": "c7baa8b8b434",
+      "max_fit_pixels": 20000,
+      "method": "dbscan",
+      "min_samples": 25,
+      "preprocessing": {
+        "blackhat_kernel": 31,
+        "clahe_clip": 2.0,
+        "clahe_tiles": 8,
+        "margin": 0,
+        "sigma": 1.0,
+        "variant": "gaussian_clahe"
+      },
+      "spatial_weight": 0.15
+    },
+    "dice": 0.004883525124096817,
+    "iou": 0.002501326492510767,
+    "iou_seed_std": 0.00032305638369888343,
+    "precision": 0.007776394591121169,
+    "recall": 0.010714787040243723
+  }
+]

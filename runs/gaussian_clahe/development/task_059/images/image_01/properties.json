@@ -1,0 +1,279 @@
+{
+  "file_name": "20110429135554Bh.jpeg",
+  "image_id": "050101-20110429135554Bh",
+  "annotation_ids": [
+    "859c1896-9802-434e-a4ee-3511ab7614ce",
+    "0feaa801-2367-42de-b580-5158d07a990e",
+    "838f7108-385a-4429-8a51-70825a90da32",
+    "f9c73283-e1d4-4c54-a0b7-843db5e43d9b",
+    "40e94dd7-ea08-4448-8ffb-f62ec89369f1"
+  ],
+  "available_image_ids": [
+    "050101-20110429135554Bh",
+    "050102-20110429135554Bh",
+    "050103-20110429135554Bh"
+  ],
+  "config": {
+    "eps": 0.02,
+    "fit_pixels": 10000,
+    "id": "c7baa8b8b434",
+    "max_fit_pixels": 20000,
+    "method": "dbscan",
+    "min_samples": 25,
+    "preprocessing": {
+      "blackhat_kernel": 31,
+      "clahe_clip": 2.0,
+      "clahe_tiles": 8,
+      "margin": 0,
+      "sigma": 1.0,
+      "variant": "gaussian_clahe"
+    },
+    "spatial_weight": 0.15
+  },
+  "seed": 2028,
+  "pixel_sampling_seed": 3876670492,
+  "plan_id": "56c8204673b39778b92ba512748581bfb086e7dcf03e3456e505fd1148486195",
+  "image_sha256": "4e84c1e9b5de7b2def08908ec7322d8fed83f919bb1cc11d672cea02631fe9e8",
+  "phase": "development",
+  "clustering": {
+    "fit_pixels": 10000,
+    "total_pixels": 2588675,
+    "fit_mode": "sampled",
+    "clusters_found": 3,
+    "degenerate": false,
+    "noise_fraction": 0.08369030488570407,
+    "target_cluster": 2
+  },
+  "variant": "gaussian_clahe",
+  "dimensions": {
+    "height": 2048,
+    "width": 2048
+  },
+  "image_properties": {
+    "01_original": {
+      "shape": [
+        2048,
+        2048
+      ],
+      "dtype": "uint8",
+      "full_frame": {
+        "min": 0,
+        "max": 231,
+        "mean": 79.95427012443542,
+        "std": 59.75397946617012,
+        "percentiles": {
+          "1": 0.0,
+          "5": 0.0,
+          "50": 111.0,
+          "95": 142.0,
+          "99": 150.0
+        }
+      },
+      "solar_disk": {
+        "min": 25,
+        "max": 231,
+        "mean": 125.0529417559176,
+        "std": 18.943057872527238,
+        "percentiles": {
+          "1": 64.0,
+          "5": 89.0,
+          "50": 130.0,
+          "95": 144.0,
+          "99": 161.0
+        }
+      }
+    },
+    "02_boundary_extended": {
+      "shape": [
+        2048,
+        2048
+      ],
+      "dtype": "uint8",
+      "full_frame": {
+        "min": 25,
+        "max": 231,
+        "mean": 103.84014081954956,
+        "std": 30.800006410127544,
+        "percentiles": {
+          "1": 68.0,
+          "5": 68.0,
+          "50": 111.0,
+          "95": 142.0,
+          "99": 150.0
+        }
+      },
+      "solar_disk": {
+        "min": 25,
+        "max": 231,
+        "mean": 125.0529417559176,
+        "std": 18.943057872527238,
+        "percentiles": {
+          "1": 64.0,
+          "5": 89.0,
+          "50": 130.0,
+          "95": 144.0,
+          "99": 161.0
+        }
+      }
+    },
+    "03_gaussian_after_boundary_extension": {
+      "shape": [
+        2048,
+        2048
+      ],
+      "dtype": "uint8",
+      "full_frame": {
+        "min": 41,
+        "max": 212,
+        "mean": 103.8395345211029,
+        "std": 30.36851029927998,
+        "percentiles": {
+          "1": 68.0,
+          "5": 68.0,
+          "50": 112.0,
+          "95": 142.0,
+          "99": 149.0
+        }
+      },
+      "solar_disk": {
+        "min": 41,
+        "max": 212,
+        "mean": 125.04948554762572,
+        "std": 17.796124551189536,
+        "percentiles": {
+          "1": 68.0,
+          "5": 89.0,
+          "50": 130.0,
+          "95": 143.0,
+          "99": 157.0
+        }
+      }
+    },
+    "04_clahe_after_gaussian": {
+      "shape": [
+        2048,
+        2048
+      ],
+      "dtype": "uint8",
+      "full_frame": {
+        "min": 28,
+        "max": 225,
+        "mean": 105.9659628868103,
+        "std": 37.8994168015051,
+        "percentiles": {
+          "1": 47.0,
+          "5": 53.0,
+          "50": 122.0,
+          "95": 153.0,
+          "99": 174.0
+        }
+      },
+      "solar_disk": {
+        "min": 28,
+        "max": 225,
+        "mean": 132.19390846668662,
+        "std": 22.10832905885165,
+        "percentiles": {
+          "1": 50.0,
+          "5": 86.0,
+          "50": 136.0,
+          "95": 157.0,
+          "99": 187.0
+        }
+      }
+    },
+    "05_clustering_input_gaussian_clahe": {
+      "shape": [
+        2048,
+        2048
+      ],
+      "dtype": "uint8",
+      "full_frame": {
+        "min": 28,
+        "max": 225,
+        "mean": 105.9659628868103,
+        "std": 37.8994168015051,
+        "percentiles": {
+          "1": 47.0,
+          "5": 53.0,
+          "50": 122.0,
+          "95": 153.0,
+          "99": 174.0
+        }
+      },
+      "solar_disk": {
+        "min": 28,
+        "max": 225,
+        "mean": 132.19390846668662,
+        "std": 22.10832905885165,
+        "percentiles": {
+          "1": 50.0,
+          "5": 86.0,
+          "50": 136.0,
+          "95": 157.0,
+          "99": 187.0
+        }
+      }
+    }
+  },
+  "disk_threshold": 67.0,
+  "disk_fraction": 0.6171882152557373,
+  "clustering_domain_fraction": 0.6171882152557373,
+  "metrics_for_this_record": {
+    "tp": 0,
+    "fp": 10847,
+    "fn": 14987,
+    "iou": 0.0,
+    "dice": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+  },
+  "excluded_annotated_pixels": 0,
+  "error_colors": {
+    "true_positive": [
+      30,
+      200,
+      60
+    ],
+    "false_positive": [
+      230,
+      40,
+      40
+    ],
+    "false_negative": [
+      30,
+      90,
+      255
+    ]
+  },
+  "cluster_colors": {
+    "0": [
+      69,
+      132,
+      249
+    ],
+    "1": [
+      164,
+      252,
+      59
+    ],
+    "2": [
+      227,
+      68,
+      10
+    ]
+  },
+  "cluster_label_conventions": {
+    "outside_domain": -2,
+    "noise_or_unassigned": -1
+  },
+  "display_only_stretch": {
+    "input_low": 50.0,
+    "input_high": 187.0,
+    "percentiles": [
+      1,
+      99
+    ]
+  },
+  "png_convention": "Native-resolution lossless PNG; masks stored 0/255. Stage pixels are unchanged. Only file 14 is display-stretched."
+}

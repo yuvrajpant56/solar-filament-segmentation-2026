@@ -1,0 +1,55 @@
+{
+  "plan_id": "56c8204673b39778b92ba512748581bfb086e7dcf03e3456e505fd1148486195",
+  "selection": "Highest mean development IoU across physical images and seeds; no evaluation scores used",
+  "winners": [
+    {
+      "clusters": 3,
+      "fit_pixels": 0,
+      "id": "4d678b33c2de",
+      "max_fit_pixels": 5000000,
+      "method": "kmeans",
+      "preprocessing": {
+        "blackhat_kernel": 31,
+        "clahe_clip": 2.0,
+        "clahe_tiles": 8,
+        "margin": 0,
+        "sigma": 1.0,
+        "variant": "gaussian_clahe"
+      },
+      "spatial_weight": 0.15
+    },
+    {
+      "clusters": 3,
+      "fit_pixels": 3000,
+      "id": "81c6500bf678",
+      "max_fit_pixels": 10000,
+      "method": "hierarchical",
+      "preprocessing": {
+        "blackhat_kernel": 31,
+        "clahe_clip": 2.0,
+        "clahe_tiles": 8,
+        "margin": 0,
+        "sigma": 1.0,
+        "variant": "gaussian_clahe"
+      },
+      "spatial_weight": 0.15
+    },
+    {
+      "eps": 0.02,
+      "fit_pixels": 10000,
+      "id": "c7baa8b8b434",
+      "max_fit_pixels": 20000,
+      "method": "dbscan",
+      "min_samples": 25,
+      "preprocessing": {
+        "blackhat_kernel": 31,
+        "clahe_clip": 2.0,
+        "clahe_tiles": 8,
+        "margin": 0,
+        "sigma": 1.0,
+        "variant": "gaussian_clahe"
+      },
+      "spatial_weight": 0.15
+    }
+  ]
+}
