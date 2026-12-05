@@ -1,0 +1,1 @@
+hierarchical: parameter selection for Gaussian → CLAHE → black-hat. Mean development IoU over 50 physical images and three seeds; annotation records are averaged within each physical image first. Error bars show ±1 population standard deviation across seeds, not confidence intervals. The star marks the selected setting; lines connect tested configurations only.

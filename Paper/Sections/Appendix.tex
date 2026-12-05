@@ -18,8 +18,94 @@ Its peak near zero includes the dark background outside the Sun.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.5\textwidth]{Fig/dataset_sample.png}
-    \caption{Training image \texttt{20120427063154Uh.jpeg}, with
+    \caption{Training image \text{20120427063154Uh.jpeg}, with
     outlines and instance masks from COCO record
-    \texttt{010101-20120427063154Uh}, and its pixel-intensity histogram.}
+    \text{010101-20120427063154Uh}, and its pixel-intensity histogram.}
     \label{fig:appendix-sample}
+\end{figure}
+
+\clearpage
+\section{Supplementary Evaluation Results}
+Table~\ref{tab:allmetrics} reports all four metrics for each selected configuration. These are the same record-aware means used in the main report. Parameters were selected separately for each preprocessing variant and algorithm; higher recall alone does not imply better segmentation when precision is low.
+\begin{table}[ht]
+\centering
+\caption{Complete evaluation metrics for the six preprocessing variants.}
+\label{tab:allmetrics}
+\begin{tabular}{llrrrr}
+\toprule
+Preprocessing & Algorithm & IoU & Dice & Precision & Recall\\
+\midrule
+Original & K-means & 0.0081 & 0.0159 & 0.0082 & 0.4404 \\
+Original & Ward & 0.0079 & 0.0156 & 0.0081 & 0.4596 \\
+Original & DBSCAN & 0.0035 & 0.0070 & 0.0035 & 0.7399 \\
+Gaussian & K-means & 0.0081 & 0.0159 & 0.0082 & 0.4272 \\
+Gaussian & Ward & 0.0078 & 0.0153 & 0.0079 & 0.4195 \\
+Gaussian & DBSCAN & 0.0013 & 0.0026 & 0.0013 & 0.3267 \\
+CLAHE & K-means & 0.0158 & 0.0307 & 0.0175 & 0.2056 \\
+CLAHE & Ward & 0.0153 & 0.0298 & 0.0160 & 0.4386 \\
+CLAHE & DBSCAN & 0.0020 & 0.0039 & 0.0067 & 0.0097 \\
+Black-hat & K-means & 0.0287 & 0.0545 & 0.0352 & 0.3501 \\
+Black-hat & Ward & 0.0207 & 0.0396 & 0.0257 & 0.3159 \\
+Black-hat & DBSCAN & 0.0012 & 0.0023 & 0.0120 & 0.0013 \\
+Gaussian + CLAHE & K-means & 0.0169 & 0.0327 & 0.0175 & 0.4243 \\
+Gaussian + CLAHE & Ward & 0.0162 & 0.0314 & 0.0168 & 0.4208 \\
+Gaussian + CLAHE & DBSCAN & 0.0025 & 0.0049 & 0.0078 & 0.0107 \\
+Complete pipeline & K-means & 0.0453 & 0.0847 & 0.0514 & 0.4641 \\
+Complete pipeline & Ward & 0.0447 & 0.0834 & 0.0527 & 0.4604 \\
+Complete pipeline & DBSCAN & 0.0041 & 0.0078 & 0.0350 & 0.0050 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{Parameter Selection}
+\label{app:parameter-selection}
+The following graphs use the complete pipeline and the 50 development images over three seeds. Stars mark the selected settings. Error bars in the line plots show one standard deviation across seeds, not confidence intervals.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.78\textwidth]{Fig/kmeans_parameter_selection.png}
+\caption{K-means parameter selection using mean development IoU.}
+\label{fig:parameter-kmeans}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.78\textwidth]{Fig/hierarchical_parameter_selection.png}
+\caption{Ward hierarchical clustering parameter selection using mean development IoU.}
+\label{fig:parameter-hierarchical}
+\end{figure}
+\clearpage
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.78\textwidth]{Fig/dbscan_parameter_selection.png}
+\caption{DBSCAN parameter selection using mean development IoU.}
+\label{fig:parameter-dbscan}
+\end{figure}
+\clearpage
+\section{Evaluation Bar Charts}
+\label{app:evaluation-plots}
+The charts compare six preprocessing variants and three algorithms on the same 200 evaluation images and three seeds. Scores are averaged over annotation records within each image, then images and seeds. Vertical scales differ by metric; no uncertainty bars are shown.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.78\textwidth]{Fig/evaluation_iou.png}
+\caption{Mean evaluation IoU across all preprocessing variants.}
+\label{fig:evaluation-iou}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.78\textwidth]{Fig/evaluation_dice.png}
+\caption{Mean evaluation Dice across all preprocessing variants.}
+\label{fig:evaluation-dice}
+\end{figure}
+\clearpage
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.78\textwidth]{Fig/evaluation_precision.png}
+\caption{Mean evaluation precision across all preprocessing variants.}
+\label{fig:evaluation-precision}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.78\textwidth]{Fig/evaluation_recall.png}
+\caption{Mean evaluation recall across all preprocessing variants.}
+\label{fig:evaluation-recall}
 \end{figure}

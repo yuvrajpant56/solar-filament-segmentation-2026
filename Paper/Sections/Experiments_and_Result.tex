@@ -1,38 +1,66 @@
+\section{Experiments, Results, and Evaluation}
+\label{sec:experiments}
+\subsection{Fixed Image Splits and Parameter Selection}
+From the 707 annotated training images, we select 50 development images and 200 evaluation images. Filenames encode observation dates. A deterministic split first assigns disjoint observation-month pools, then samples images across months within each pool. No month is shared between development and evaluation. The remaining 457 training images are not used in these experiments.
 
+All six variants reuse exactly the same physical-image lists. Repeated annotation records stay with their physical image and cannot cross the split. We use seeds 2026, 2027, and 2028. Image-specific sampling seeds are derived deterministically from the run seed and filename. The evaluation set contains 325 reference records for its 200 physical images.
 
-\subsection{Experimental Results}
-\label{subsec:experimental_results}
+For K-means and Ward clustering, we test $k\in\{2,3,5\}$ and $w\in\{0,0.15\}$. DBSCAN tests $\epsilon\in\{0.02,0.05,0.10\}$, \texttt{min\_samples}$\in\{10,25\}$, and the same spatial weights. Thus, each preprocessing variant has six K-means, six Ward, and twelve DBSCAN candidates. Every candidate is run with three seeds on the 50 development images. For each variant and algorithm, the highest mean development IoU determines the frozen setting; ties favor lower seed variability, then a deterministic configuration identifier.
 
-The completed experiment evaluates the sequential Gaussian smoothing,
-CLAHE, and black-hat pipeline after boundary-aware preprocessing.
-Table~\ref{tab:clustering_comparison} reports mean scores over 200
-evaluation images and three random seeds. Scores are first averaged
-across annotation records for each physical image. Parameters were
-selected using 50 separate development images. The other preprocessing
-configurations have not yet been evaluated under this protocol.
-K-means fits all eligible pixels; hierarchical clustering and DBSCAN
-fit 3,000 and 10,000 sampled pixels, respectively, with predictions
-assigned at native resolution.
+Preprocessing settings are fixed rather than jointly optimized. Across all six variants, there are 432 development tasks and 54 evaluation tasks. Each development task processes 50 images, and each evaluation task processes 200 images. For the full pipeline, the selected K-means and Ward settings are $k=5,w=0$. DBSCAN selects $\epsilon=0.02$, \texttt{min\_samples}$=10$, and $w=0.15$. These are the best tested settings, not global optima. In particular, the two selected centroid-based predictions do not use spatial information in their distances.
 
-\begin{table}[ht]
+Parameter-selection graphs for the complete pipeline are provided in Appendix~\ref{app:parameter-selection}, Figs.~\ref{fig:parameter-kmeans}--\ref{fig:parameter-dbscan}.
+
+\subsection{Metrics and Aggregation}
+Predictions are compared with every reference record for an image on the full $2048\times2048$ grid. Let $TP$ be correctly predicted filament pixels, $FP$ predicted pixels absent from the reference, and $FN$ reference pixels not predicted. We compute
+\begin{align}
+\mathrm{IoU}&=\frac{TP}{TP+FP+FN},\\
+\mathrm{Dice}&=\frac{2TP}{2TP+FP+FN},\\
+\mathrm{Precision}&=\frac{TP}{TP+FP},\\
+\mathrm{Recall}&=\frac{TP}{TP+FN}.
+\end{align}
+Reference pixels outside the estimated disk remain false negatives. An empty prediction has zero precision; recall is zero when its denominator is zero. If both masks are empty, IoU and Dice are defined as one. Dice measures region agreement \cite{dice1945measures}, while precision and recall distinguish extra detections from missed filament area.
+
+Scores are averaged across records within each physical image, across images, and finally across the three seeds. This prevents images with more records from receiving greater weight. These are macro-averaged scores, not ratios of pooled pixel counts. Consequently, mean Dice need not equal $2\,\overline{\mathrm{IoU}}/(1+\overline{\mathrm{IoU}})$. Seed standard deviation measures repeat variability, not a confidence interval over independent datasets.
+
+\subsection{Execution and Reproducibility}
+The experiments run sequentially on a Linux HPC using CPU-based NumPy, OpenCV, SciPy, and scikit-learn operations. The runner limits OpenMP, OpenBLAS, and MKL to one thread, and OpenCV is also configured for one thread. Images are loaded individually, and label assignment is chunked to limit working memory. No GPU is required. The stored manifests record software versions, configuration identifiers, image hashes, task completion, and run duration; W\&B records experiment tracking. Exact processor specifications and peak memory were not retained, so we do not claim a hardware-normalized speed comparison.
+
+The summed recorded durations are 2.82 hours for full-pipeline development and 1.60 hours for its evaluation. The four standalone variants require 11.09 and 5.17 hours, and Gaussian--CLAHE requires 2.67 and 1.67 hours, respectively. These sums exclude gaps between tasks and should not be read as measured CPU-hours. Code, fixed splits, and configurations are available at \url{https://github.com/yuvrajpant56/solar-filament-segmentation-2026}.
+
+\subsection{Quantitative Results}
+The evaluation bar charts for all six variants are shown in Appendix~\ref{app:evaluation-plots}, Figs.~\ref{fig:evaluation-iou}--\ref{fig:evaluation-recall}.
+Table~\ref{tab:clustering_comparison} reports the complete evaluation. The full pipeline gives the highest mean IoU and Dice for each algorithm. K-means increases from baseline IoU 0.0081 to 0.0453 and Dice 0.0159 to 0.0847. Ward clustering is close to K-means under the full pipeline, with IoU 0.0447 and Dice 0.0834. DBSCAN remains substantially lower at IoU 0.0041 and Dice 0.0078.
+
+Gaussian smoothing alone gives little change from the original-image baseline. CLAHE improves overlap for K-means and Ward, while Gaussian--CLAHE provides only a small further increase. Black-hat alone outperforms those inputs for K-means and Ward. Adding black-hat to Gaussian--CLAHE yields the strongest overlap in this tested grid. This is evidence for the complete configuration under our protocol, not a claim that each operation independently improves every metric.
+
+\begin{table*}[t]
 \centering
-\caption{Comparison of preprocessing techniques and clustering
-algorithms for solar filament segmentation. Each cell reports mean IoU / Dice. A dash indicates a configuration not evaluated under the final protocol.}
+\caption{Mean evaluation IoU / Dice over 200 images and three seeds. Each physical image receives equal weight.}
 \label{tab:clustering_comparison}
-\scriptsize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{p{2.4cm}ccc}
-\hline
-\textbf{Preprocessing} & \textbf{K-means} & \textbf{Agglo.} & \textbf{DBSCAN} \\
-\hline
-Original (Baseline)   & -- / -- & -- / -- & -- / -- \\
-Gaussian Smoothing    & -- / -- & -- / -- & -- / -- \\
-CLAHE                 & -- / -- & -- / -- & -- / -- \\
-Black-hat Filtering   & -- / -- & -- / -- & -- / -- \\ 
-Gauss.\,$\rightarrow$\,
-CLAHE\,
-$\rightarrow$\,Black-hat
-                            & 0.0453 / 0.0847 & 0.0447 / 0.0834 & 0.0041 / 0.0078 \\
-\hline
+\begin{tabular}{lccc}
+\toprule
+Preprocessing & K-means & Ward hierarchical & DBSCAN\\
+\midrule
+Original & 0.0081 / 0.0159 & 0.0079 / 0.0156 & 0.0035 / 0.0070 \\
+Gaussian & 0.0081 / 0.0159 & 0.0078 / 0.0153 & 0.0013 / 0.0026 \\
+CLAHE & 0.0158 / 0.0307 & 0.0153 / 0.0298 & 0.0020 / 0.0039 \\
+Black-hat & 0.0287 / 0.0545 & 0.0207 / 0.0396 & 0.0012 / 0.0023 \\
+Gaussian + CLAHE & 0.0169 / 0.0327 & 0.0162 / 0.0314 & 0.0025 / 0.0049 \\
+Gaussian + CLAHE + black-hat & 0.0453 / 0.0847 & 0.0447 / 0.0834 & 0.0041 / 0.0078 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Mean precision and recall for the complete pipeline.}
+\label{tab:precision_recall}
+\begin{tabular}{lrr}\toprule
+Algorithm & Precision & Recall\\\midrule
+K-means & 0.0514 & 0.4641\\
+Ward hierarchical & 0.0527 & 0.4604\\
+DBSCAN & 0.0350 & 0.0050\\\bottomrule
 \end{tabular}
 \end{table}
+Precision and recall clarify the low overlap (Table~\ref{tab:precision_recall}). K-means and Ward recover roughly 46\% of the annotated area on average, but their mean precision is only about 5\%. Their predictions therefore include substantial non-reference area. DBSCAN's full-pipeline recall is only 0.0050. 

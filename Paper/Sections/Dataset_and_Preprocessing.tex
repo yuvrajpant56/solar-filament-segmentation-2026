@@ -1,0 +1,51 @@
+\section{Dataset and Preprocessing}
+\label{sec:dataset_preprocessing}
+\subsection{Dataset and Annotation Records}
+We use the competition version of MAGFiLO, a dataset of manually annotated GONG (Global Oscillation Network Group) H$\alpha$ observations \cite{filament-segmentation-2026}. The downloaded competition files contain 887 unique grayscale JPEG images: 707 training images and 180 competition test images. Every image has $2048\times2048$ pixels and an 8-bit intensity range of 0--255. The experiments use the annotated training portion only. Competition test images are not used for parameter selection or evaluation.
+
+The training JSON contains 1,154 COCO image records and 8,199 filament annotations. These are not 1,154 distinct photographs: 296 physical filenames have multiple records. Each record and its annotations was preserved separately. Polygons belonging to one record are decoded and combined into a binary filament mask; annotations from different records are not merged. Thus, one physical image can have several reference masks. This distinction prevents repeated records from being counted as additional independent images.
+
+The category counts are Left (2,535), Right (2,590), Unidentifiable (3,074), and Ambiguous (0). These describe chirality, not intensity groups. All annotated filaments contribute to the binary reference mask regardless of category. Bounding boxes and spines are not used as clustering features. Appendix~\ref{app:sample-image} shows an annotated example.
+
+Figure~\ref{fig:dataset_histograms} summarizes brightness across the 707 training images, counting each file once. The near-zero peak includes the black background outside the Sun. The distribution of image means also shows variation in overall brightness. These full-frame distributions describe the input data, not the brightness of filament pixels alone. They motivate testing preprocessing but do not establish that contrast enhancement improves segmentation.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{Fig/dataset_histograms.png}
+\caption{Training-set brightness: pixel intensities (left, logarithmic vertical axis) and one mean intensity per image (right). Both panels include the outside-disk background.}
+\label{fig:dataset_histograms}
+\end{figure}
+
+\subsection{Solar Disk and Boundary Extension}
+Let $I(p)$ denote the original intensity at pixel $p$. Otsu thresholding separates two intensity groups \cite{opencvThreshold}. The largest external contour of the thresholded image was filled to estimate the solar disk $D$. This mask controls the clustering domain and is obtained without annotations. The experiments use no inward disk erosion: the boundary margin is zero.
+
+Local filters near the outer edge would otherwise encounter the sharp transition to the black background. Therefore outside intensities was replacedwith those of the nearest inside-disk pixel:
+\begin{equation}
+E_D(I)(p)=\begin{cases}I(p),&p\in D,\\I(q^*(p)),&p\notin D,\end{cases}
+\end{equation}\begin{equation}q^*(p)=\arg\min_{q\in D}\|p-q\|_2.
+\end{equation}
+The implementation uses nearest-pixel indices from the Euclidean distance transform \cite{scipyEDT}. Inside-disk values are unchanged by this operation. Outside pixels supply filter context but are excluded from clustering. This extension does not correct natural limb darkening and does not guarantee removal of all edge artifacts.
+
+\subsection{Filtering and Comparison Variants}
+Gaussian smoothing computes a weighted local average:
+\begin{equation}
+I_G=G_\sigma*E_D(I),\qquad
+G_\sigma(u)\propto\exp\left(-\frac{\|u\|^2}{2\sigma^2}\right),
+\end{equation}
+where the discrete kernel weights sum to one. We use $\sigma=1.0$ pixel and OpenCV's automatic kernel size. Smoothing reduces small-scale variation but can also blur thin structures \cite{lindeberg1994scale}.
+
+CLAHE enhances local contrast by clipping tile histograms, redistributing excess counts, and interpolating local mappings \cite{opencvCLAHE}. Our implementation uses a clip limit of 2.0 and an $8\times8$ grid of tiles. In the complete pipeline, CLAHE is applied to $I_G$, and boundary extension is applied again to its output before black-hat filtering. Denote this extended result by $J$.
+
+Black-hat filtering subtracts the input from its morphological closing \cite{opencvMorph}:
+\begin{equation}
+I_{\mathrm{BH}}=(J\bullet B)-J,
+\qquad J\bullet B=(J\oplus B)\ominus B.
+\end{equation}
+Here, $\oplus$ and $\ominus$ denote grayscale dilation and erosion. The structuring element $B$ is a $31\times31$ ellipse. Dark features filled by closing produce positive responses. This can emphasize filaments but also unrelated dark texture.
+
+Comparison of original intensities, Gaussian only, CLAHE only, black-hat only, Gaussian followed by CLAHE, and the complete Gaussian-CLAHE-black-hat sequence was done. Each standalone filter operates on the boundary-extended original; it does not include the preceding filters of the complete sequence. The original baseline uses unchanged intensities inside the same estimated disk. All variants preserve spatial dimensions and annotation alignment. The implemented sequence is illustrated in Fig.~\ref{fig:preprocessing}.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{Fig/preprocessing_pipeline.png}
+\caption{One image through disk estimation, boundary extension, Gaussian smoothing, CLAHE, and black-hat filtering. The black-hat panel is contrast-stretched for display only; clustering uses the unscaled filter response.}
+\label{fig:preprocessing}
+\end{figure}

@@ -1,0 +1,13 @@
+{
+  "file_name": "20110301082654Uh.jpeg",
+  "config": {
+    "blackhat_kernel": 31,
+    "clahe_clip": 2.0,
+    "clahe_tiles": 8,
+    "margin": 0,
+    "sigma": 1.0
+  },
+  "blackhat_display_max": 66.0,
+  "source": "runs/gaussian_clahe/evaluation/task_000/images/image_01",
+  "note": "CLAHE panel includes the boundary re-extension used before black-hat in the implemented pipeline."
+}

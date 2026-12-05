@@ -1,238 +1,37 @@
 \section{Methodology}
 \label{sec:methodology}
 
-This study proposes an unsupervised framework for solar filament
-segmentation from full-disk H$\alpha$ solar observations. The
-overall workflow is shown in Fig.~\ref{fig:method_pipeline}. The
-input solar image is first preprocessed to improve filament
-visibility. Features are then extracted from the processed image
-and passed to three clustering methods: K-means, hierarchical
-clustering, and DBSCAN. The clustering outputs are converted into
-binary segmentation masks and evaluated against the human
-annotations provided in the MAGFiLO dataset using IoU, Dice,
-Precision, and Recall.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{Fig/workflow.png}
+\caption{Overall workflow for solar filament segmentation.}
+\label{fig:workflow}
+\end{figure}
+This study proposes an unsupervised method for segmenting solar filaments in H$\alpha$ images.The overall workflow is shown in Fig.~\ref{fig:workflow}. The proposed method consists of two main steps: (1) preprocessing and (2) clustering. 
+\subsection{Baseline and Pixel Features}
+The baseline and proposed methods share the same clustering and evaluation procedure. The baseline clusters original intensities, whereas the proposed complete pipeline clusters black-hat responses after the sequence in Section~\ref{sec:dataset_preprocessing}. Separate comparison variants isolate the effect of each preprocessing choice.
 
-\begin{figure*}[t]
-    \centering
-    \includegraphics[width=\textwidth]{Fig/Group 16.png}
-    \caption{Proposed methodology for unsupervised solar filament
-    segmentation.}
-    \label{fig:method_pipeline}
-\end{figure*}
-
-\subsection{Dataset}
-\label{subsec:dataset}
-
-We use the competition version of the Manually Annotated GONG
-Filaments in H-alpha Observations (MAGFiLO) dataset
-\cite{ahmadzadeh2024dataset}, provided through the Kaggle Solar
-Filament Segmentation Challenge 2026. The images are H$\alpha$
-observations of the Sun, where filaments appear as dark structures
-against the solar disk.
-The downloaded dataset contains 887 unique JPEG images: 707
-training images and 180 test images. Each image has a resolution
-of $2048\times2048$ pixels and is stored as 8-bit grayscale, with
-intensity values from 0 to 255. We use the original images without
-changing their size or intensity values. The training set includes
-manual filament annotations, while test annotations are not
-provided in the downloaded files.
-
-The training annotations are stored in one COCO-style JSON file.
-It contains 1,154 image records and 8,199 filament annotations.
-The number of records is larger than the number of training
-images because 296 images have more than one annotation record.
-These records represent separate annotations of the same image,
-so we keep them separate rather than treating them as additional
-images. Each filament annotation includes a polygon describing
-its boundary, a bounding box, a spine, and a chirality label.
-The labels are Left, Right, and Unidentifiable, with
-2,535, 2,590, and 3,074 annotations, respectively. These
-labels describe filament chirality rather than image brightness.
-% We also display the annotated boundaries on the original images
-% to examine where the filaments are located.
-
-To summarize image brightness, we computed histograms from all
-707 training images, counting each physical image once.
-Fig.~\ref{fig:dataset_histograms}(a) shows the distribution of
-pixel intensities for the training datasets. The large peak
-at zero includes the black background outside the solar disk;
-about 20.9\% of pixels have a value of zero in each set.
-Consequently, dark pixels cannot all be interpreted as filaments.
-Fig.~\ref{fig:dataset_histograms}(b) shows the distribution of the
-mean intensity of each image. The overall mean intensity is
-83.4 for the training set on the
-0--255 scale. These are
-full-image statistics, including the background, rather than
-measurements of filament pixels alone.
-A sample training image with its annotations and intensity histogram
-is shown in Appendix~\ref{app:sample-image}.
-
-\begin{figure*}[t]
-    \centering
-    \includegraphics[width=\textwidth]{Fig/dataset_histograms.pdf}
-    \caption{Brightness distributions of the original MAGFiLO
-    competition images: (a) pixel-intensity histograms, normalized
-    for the 707 training images,
-    with a logarithmic vertical axis; and (b) histograms of mean
-    image intensity, with one value per image. All pixels are
-    included, including the background outside the solar disk.}
-    \label{fig:dataset_histograms}
-\end{figure*}
-
-% All 887 images were readable and had the expected dimensions.
-% We also decoded all 8,199 training polygons into masks and
-% confirmed that their pixel areas matched the areas stored in
-% the annotation file. These checks establish that the downloaded
-% images and annotations can be read consistently for later work.
-
-\subsection{Image Preprocessing}
-\label{subsec:preprocessing}
-
-As shown in Fig.~\ref{fig:method_pipeline}, three preprocessing
-methods are considered to improve the visibility of filament
-structures before clustering.
-
-\subsubsection{Gaussian Smoothing}
-
-Gaussian smoothing is used to reduce high-frequency noise in
-the solar image by convolving the image with a Gaussian kernel
-\cite{lindeberg1994scale}. The smoothed image is given by
-
+For each pixel $(x,y)$ inside $D$, we construct
 \begin{equation}
-    I_{\text{blur}}(x,y) = I_{\text{raw}}(x,y) * G(x,y;\sigma),
+\mathbf{f}(x,y)=\left[\frac{R(x,y)}{255},\;w\frac{x}{W-1},\;w\frac{y}{H-1}\right]^T,
+\label{eq:features}
 \end{equation}
+where $R$ is the selected variant's intensity or filter response and $W=H=2048$. The weight $w$ controls the contribution of location. At $w=0$, only intensity affects distances. Intensity is divided by 255, rather than rescaled separately using each image's minimum and maximum. No additional texture or shape descriptor is extracted.
 
-where $*$ denotes convolution and $G(x,y;\sigma)$ is the
-Gaussian kernel.
-
-\subsubsection{Contrast Limited Adaptive Histogram Equalization (CLAHE)}
-
-CLAHE is a local contrast enhancement technique that improves
-the visibility of structures in different image regions while
-limiting noise amplification \cite{math13203282}. In
-this work, it is used to enhance filament contrast against the
-solar background.
-
-\subsubsection{Black-Hat Morphological Filtering}
-
-Black-hat filtering is a morphological operation used to
-highlight dark structures on a brighter background
-\cite{Kimori2013}. 
-
-
-\subsection{Feature Extraction and Normalization}
-\label{subsec:features}
-
-After preprocessing, each pixel is represented in a 3D feature
-space using its spatial coordinates and intensity value. For a
-pixel $i$, the feature vector is defined as
-
+\subsection{K-means}
+K-means partitions feature vectors into $k$ groups by minimizing within-cluster squared distances \cite{macqueen1967methods}:
 \begin{equation}
-    \mathbf{f}_i =
-    \begin{bmatrix}
-        x_i & y_i & I_p(x_i,y_i)
-    \end{bmatrix}^{T},
+\min_{C_1,\ldots,C_k}\sum_{j=1}^{k}\sum_{\mathbf{f}\in C_j}\|\mathbf{f}-\boldsymbol\mu_j\|_2^2.
 \end{equation}
+All eligible pixels are used for fitting. We use k-means++ initialization, 10 initializations, a maximum of 300 iterations, and Lloyd's algorithm. The random seed is fixed for each run. Pixels are assigned to the nearest fitted center.
 
-where $(x_i,y_i)$ are the pixel coordinates and $I_p(x_i,y_i)$
-is the intensity value from the preprocessed image. In this
-work, the preprocessing stage also helps emphasize local texture
-information, which supports filament discrimination during
-clustering.
+\subsection{Agglomerative Hierarchical Clustering}
+Agglomerative clustering was used with Ward linkage and Euclidean distance \cite{ward1963hierarchical}. Beginning with individual sampled pixels, the method repeatedly merges groups while minimizing the increase in within-cluster squared variation, stopping at $k$ clusters. To limit the cost of fitting millions of pixels, 3,000 pixels are sampled without replacement from the disk of each image. The mean feature vector was computed for each fitted group and every eligible pixel was assigned to the nearest group mean. This is a sampled Ward procedure with nearest-mean extension, not full-image Ward clustering. The sample changes with the seed, while the image and annotation grid remain unchanged.
 
-Since the spatial coordinates and intensity values have
-different numerical ranges, Min-Max normalization is applied.
-A spatial weight $w_s$ is further introduced to control the
-influence of location information:
+\subsection{DBSCAN}
+DBSCAN forms density-connected groups using an $\epsilon$ neighborhood and a minimum neighborhood count, \texttt{min\_samples} \cite{ester1996dbscan}. Distances are Euclidean in the feature space of (\ref{eq:features}); $\epsilon$ is therefore not a distance in raw image pixels. The count includes the point itself. The algorithm determines the number of clusters and marks unsupported points as noise.
 
-\begin{equation}
-    \mathbf{f}'_i =
-    \begin{bmatrix}
-        w_s \cdot \frac{x_i}{W-1} \\[4pt]
-        w_s \cdot \frac{y_i}{H-1} \\[4pt]
-        \frac{I_p(x_i,y_i)-I_{\min}}
-        {I_{\max}-I_{\min}}
-    \end{bmatrix},
-\end{equation}
+We apply DBSCAN on 10,000 randomly sampled disk pixels without replacement. For native-resolution assignment, each eligible pixel receives the cluster of its nearest sampled core point if its distance is at most $\epsilon$; otherwise it remains noise. This extension is an approximation to fitting DBSCAN on all pixels. It depends on both the sample and the feature scaling. Neither sampling budget is tuned using evaluation results.
 
-where $W$ and $H$ are the image width and height, and
-$I_{\min}$ and $I_{\max}$ are the minimum and maximum intensity
-values of the preprocessed image.
-
-\subsection{Clustering Methods}
-\label{subsec:clustering}
-
-The normalized feature vectors are grouped using three
-unsupervised clustering methods.
-
-\subsubsection{K-means}
-
-K-means is a partitional clustering method that divides the
-data into $K$ clusters by minimizing the distance between data
-points and cluster centroids \cite{macqueen1967methods}.
-
-\subsubsection{Hierarchical Clustering}
-
-Hierarchical clustering groups data in a bottom-up manner by
-repeatedly merging similar clusters. In this study, Ward’s
-linkage is used to minimize within-cluster variance during the
-merging process \cite{ward1963hierarchical}.
-
-\subsubsection{DBSCAN}
-
-DBSCAN is a density-based clustering method that groups points
-in dense regions and labels isolated points as noise
-\cite{ester1996dbscan}. It is controlled by the neighborhood
-radius $\epsilon$ and the minimum number of points required to
-form a cluster.
-
-\subsection{Binary Mask Generation}
-\label{subsec:mask_generation}
-
-The output of each clustering method is a set of cluster labels
-assigned to pixels. These labels are converted into binary
-segmentation masks, where filament pixels are assigned value 1
-and background pixels are assigned value 0. The filament cluster
-is selected based on the cluster intensity characteristics in
-the preprocessed image.
-
-\subsection{Evaluation Metrics}
-\label{subsec:evaluation}
-
-The predicted binary masks are compared with the manual
-segmentation masks from MAGFiLO. Segmentation performance is
-measured using Intersection over Union (IoU), Dice Similarity
-Coefficient, Precision, and Recall.
-
-IoU is defined as
-
-\begin{equation}
-    \text{IoU} = \frac{TP}{TP+FP+FN},
-\end{equation}
-
-where $TP$, $FP$, and $FN$ denote true positives, false
-positives, and false negatives, respectively.
-
-Dice is defined as
-
-\begin{equation}
-    \text{Dice} = \frac{2TP}{2TP+FP+FN},
-\end{equation}
-
-which measures the overlap between predicted and ground-truth
-segmentation masks \cite{dice1945measures}.
-
-Precision and Recall are defined as
-
-\begin{equation}
-    \text{Precision} = \frac{TP}{TP+FP},
-\end{equation}
-
-\begin{equation}
-    \text{Recall} = \frac{TP}{TP+FN}.
-\end{equation}
-
-In addition, image entropy is measured before and after
-preprocessing using Shannon entropy \cite{shannon1948mathematical}
-to analyze how preprocessing affects the information content of
-the image.
+\subsection{Foreground and Binary Masks}
+Clusters have numerical labels, not filament identities. We identify one foreground cluster using its mean processed intensity among the fitting pixels. For original, Gaussian, CLAHE, and Gaussian--CLAHE inputs, lowest-mean cluster was chosen. For black-hat inputs, the highest-mean cluster was chosen because dark structures yield bright responses. Selected pixels become one in the prediction; other clusters become zero.

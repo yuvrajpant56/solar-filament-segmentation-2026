@@ -22,7 +22,7 @@
 \usepackage{xcolor}
 
 \usepackage{microtype}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 \usepackage{url}
 \usepackage{booktabs}
 \usepackage{threeparttable}
@@ -91,20 +91,14 @@ yuv.raj.pant@tcu.edu}
 
 \maketitle
 
-% \begin{abstract}
-% This document is a model and instructions for \LaTeX.
-% This and the IEEEtran.cls file define the components of your paper [title, text, heads, etc.]. *CRITICAL: Do Not Use Symbols, Special Characters, Footnotes, 
-% or Math in Paper Title or Abstract.
-% \end{abstract}
-
+\input{Sections/Abstract}
 \begin{IEEEkeywords}
-component, formatting, style, styling, insert
+solar filaments, image preprocessing, clustering, segmentation, MAGFiLO
 \end{IEEEkeywords}
 
-
-
 \input{Sections/Introduction}
-\input{Sections/Related_Work}
+%\input{Sections/Related_Work}
+\input{Sections/Dataset_and_Preprocessing}
 \input{Sections/Method}
 \input{Sections/Experiments_and_Result}
 %\input{Sections/related}
@@ -113,6 +107,7 @@ component, formatting, style, styling, insert
 %\input{Sections/acknowledgment}
 
 
+\clearpage
 \bibliographystyle{IEEEtran}
 \bibliography{References}
 

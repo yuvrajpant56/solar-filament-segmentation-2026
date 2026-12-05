@@ -3,72 +3,104 @@
 \providecommand\HyField@AuxAddToFields[1]{}
 \providecommand\HyField@AuxAddToCoFields[2]{}
 \citation{gibson2018solar,ahmadzadeh2024dataset}
-\citation{ahmadzadeh2024dataset,diercke2024universal}
-\citation{qu2005automatic,ahmadzadeh2024dataset}
-\citation{qu2005automatic,diercke2024universal}
+\citation{Yuan2011}
+\citation{qu2005automatic}
+\citation{diercke2024universal}
 \citation{ahmadzadeh2024dataset}
-\citation{shannon1948mathematical}
-\citation{ahmadzadeh2024dataset}
+\citation{filament-segmentation-2026}
 \providecommand \oddpage@label [2]{}
 \@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{section.1}\protected@file@percent }
 \newlabel{sec:introduction}{{I}{1}{Introduction}{section.1}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {II}Methodology}{1}{section.2}\protected@file@percent }
-\newlabel{sec:methodology}{{II}{1}{Methodology}{section.2}{}}
+\citation{filament-segmentation-2026}
+\citation{opencvThreshold}
+\citation{scipyEDT}
 \citation{lindeberg1994scale}
-\citation{math13203282}
-\citation{Kimori2013}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Proposed methodology for unsupervised solar filament segmentation.}}{2}{figure.1}\protected@file@percent }
-\newlabel{fig:method_pipeline}{{1}{2}{Proposed methodology for unsupervised solar filament segmentation}{figure.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}Dataset}{2}{subsection.2.1}\protected@file@percent }
-\newlabel{subsec:dataset}{{\mbox  {II-A}}{2}{Dataset}{subsection.2.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}Image Preprocessing}{2}{subsection.2.2}\protected@file@percent }
-\newlabel{subsec:preprocessing}{{\mbox  {II-B}}{2}{Image Preprocessing}{subsection.2.2}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {II-B}1}Gaussian Smoothing}{2}{subsubsection.2.2.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {II-B}2}Contrast Limited Adaptive Histogram Equalization (CLAHE)}{2}{subsubsection.2.2.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {II-B}3}Black-Hat Morphological Filtering}{2}{subsubsection.2.2.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-C}}Feature Extraction and Normalization}{2}{subsection.2.3}\protected@file@percent }
-\newlabel{subsec:features}{{\mbox  {II-C}}{2}{Feature Extraction and Normalization}{subsection.2.3}{}}
+\citation{opencvCLAHE}
+\citation{opencvMorph}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Training-set brightness: pixel intensities (left, logarithmic vertical axis) and one mean intensity per image (right). Both panels include the outside-disk background.}}{2}{figure.1}\protected@file@percent }
+\newlabel{fig:dataset_histograms}{{1}{2}{Training-set brightness: pixel intensities (left, logarithmic vertical axis) and one mean intensity per image (right). Both panels include the outside-disk background}{figure.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {II}Dataset and Preprocessing}{2}{section.2}\protected@file@percent }
+\newlabel{sec:dataset_preprocessing}{{II}{2}{Dataset and Preprocessing}{section.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}Dataset and Annotation Records}{2}{subsection.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}Solar Disk and Boundary Extension}{2}{subsection.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-C}}Filtering and Comparison Variants}{2}{subsection.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {III}Methodology}{2}{section.3}\protected@file@percent }
+\newlabel{sec:methodology}{{III}{2}{Methodology}{section.3}{}}
 \citation{macqueen1967methods}
 \citation{ward1963hierarchical}
 \citation{ester1996dbscan}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces One image through disk estimation, boundary extension, Gaussian smoothing, CLAHE, and black-hat filtering. The black-hat panel is contrast-stretched for display only; clustering uses the unscaled filter response.}}{3}{figure.2}\protected@file@percent }
+\newlabel{fig:preprocessing}{{2}{3}{One image through disk estimation, boundary extension, Gaussian smoothing, CLAHE, and black-hat filtering. The black-hat panel is contrast-stretched for display only; clustering uses the unscaled filter response}{figure.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Overall workflow for solar filament segmentation.}}{3}{figure.3}\protected@file@percent }
+\newlabel{fig:workflow}{{3}{3}{Overall workflow for solar filament segmentation}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Baseline and Pixel Features}{3}{subsection.3.1}\protected@file@percent }
+\newlabel{eq:features}{{5}{3}{Baseline and Pixel Features}{equation.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}K-means}{3}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Agglomerative Hierarchical Clustering}{3}{subsection.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}DBSCAN}{3}{subsection.3.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-E}}Foreground and Binary Masks}{3}{subsection.3.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Experiments, Results, and Evaluation}{3}{section.4}\protected@file@percent }
+\newlabel{sec:experiments}{{IV}{3}{Experiments, Results, and Evaluation}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Fixed Image Splits and Parameter Selection}{3}{subsection.4.1}\protected@file@percent }
 \citation{dice1945measures}
-\citation{shannon1948mathematical}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Brightness distributions of the original MAGFiLO competition images: (a) pixel-intensity histograms, normalized for the 707 training images, with a logarithmic vertical axis; and (b) histograms of mean image intensity, with one value per image. All pixels are included, including the background outside the solar disk.}}{3}{figure.2}\protected@file@percent }
-\newlabel{fig:dataset_histograms}{{2}{3}{Brightness distributions of the original MAGFiLO competition images: (a) pixel-intensity histograms, normalized for the 707 training images, with a logarithmic vertical axis; and (b) histograms of mean image intensity, with one value per image. All pixels are included, including the background outside the solar disk}{figure.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-D}}Clustering Methods}{3}{subsection.2.4}\protected@file@percent }
-\newlabel{subsec:clustering}{{\mbox  {II-D}}{3}{Clustering Methods}{subsection.2.4}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {II-D}1}K-means}{3}{subsubsection.2.4.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {II-D}2}Hierarchical Clustering}{3}{subsubsection.2.4.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {II-D}3}DBSCAN}{3}{subsubsection.2.4.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-E}}Binary Mask Generation}{3}{subsection.2.5}\protected@file@percent }
-\newlabel{subsec:mask_generation}{{\mbox  {II-E}}{3}{Binary Mask Generation}{subsection.2.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-F}}Evaluation Metrics}{3}{subsection.2.6}\protected@file@percent }
-\newlabel{subsec:evaluation}{{\mbox  {II-F}}{3}{Evaluation Metrics}{subsection.2.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Metrics and Aggregation}{4}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Execution and Reproducibility}{4}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-D}}Quantitative Results}{4}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {V}Discussion, Limitations, and Conclusion}{4}{section.5}\protected@file@percent }
+\newlabel{sec:discussion_conclusion}{{V}{4}{Discussion, Limitations, and Conclusion}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}Observed Failure Modes}{4}{subsection.5.1}\protected@file@percent }
+\citation{diercke2024universal}
+\citation{diercke2024universal}
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Mean evaluation IoU / Dice over 200 images and three seeds. Each physical image receives equal weight.}}{5}{table.1}\protected@file@percent }
+\newlabel{tab:clustering_comparison}{{I}{5}{Mean evaluation IoU / Dice over 200 images and three seeds. Each physical image receives equal weight}{table.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Mean precision and recall for the complete pipeline.}}{5}{table.2}\protected@file@percent }
+\newlabel{tab:precision_recall}{{II}{5}{Mean precision and recall for the complete pipeline}{table.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Full-pipeline K-means example for image \text  {20110301082654Uh.jpeg}, record \text  {010401-20110301082654Uh}. Left: original image; middle: prediction; right: errors. The error map shows true positives in green, false positives in red, and false negatives in blue. The edge ring and scattered detections remain after preprocessing.}}{5}{figure.4}\protected@file@percent }
+\newlabel{fig:failure}{{4}{5}{Full-pipeline K-means example for image \text {20110301082654Uh.jpeg}, record \text {010401-20110301082654Uh}. Left: original image; middle: prediction; right: errors. The error map shows true positives in green, false positives in red, and false negatives in blue. The edge ring and scattered detections remain after preprocessing}{figure.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}Scope and Limitations}{5}{subsection.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}Conclusion and Future Work}{5}{subsection.5.3}\protected@file@percent }
 \bibstyle{IEEEtran}
 \bibdata{References}
 \bibcite{gibson2018solar}{{1}{}{{}}{{}}}
 \bibcite{ahmadzadeh2024dataset}{{2}{}{{}}{{}}}
-\bibcite{diercke2024universal}{{3}{}{{}}{{}}}
+\bibcite{Yuan2011}{{3}{}{{}}{{}}}
 \bibcite{qu2005automatic}{{4}{}{{}}{{}}}
-\bibcite{shannon1948mathematical}{{5}{}{{}}{{}}}
-\bibcite{lindeberg1994scale}{{6}{}{{}}{{}}}
-\bibcite{math13203282}{{7}{}{{}}{{}}}
-\bibcite{Kimori2013}{{8}{}{{}}{{}}}
-\bibcite{macqueen1967methods}{{9}{}{{}}{{}}}
-\bibcite{ward1963hierarchical}{{10}{}{{}}{{}}}
-\bibcite{ester1996dbscan}{{11}{}{{}}{{}}}
-\bibcite{dice1945measures}{{12}{}{{}}{{}}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-G}}Experimental Results}{4}{subsection.2.7}\protected@file@percent }
-\newlabel{subsec:experimental_results}{{\mbox  {II-G}}{4}{Experimental Results}{subsection.2.7}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Comparison of preprocessing techniques and clustering algorithms for solar filament segmentation. Each cell reports IoU / Dice.}}{4}{table.1}\protected@file@percent }
-\newlabel{tab:clustering_comparison}{{I}{4}{Comparison of preprocessing techniques and clustering algorithms for solar filament segmentation. Each cell reports IoU / Dice}{table.1}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {III}Discussion and Conclusion}{4}{section.3}\protected@file@percent }
-\newlabel{sec:discussion_conclusion}{{III}{4}{Discussion and Conclusion}{section.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Future Work}{4}{subsection.3.1}\protected@file@percent }
+\bibcite{diercke2024universal}{{5}{}{{}}{{}}}
+\bibcite{filament-segmentation-2026}{{6}{}{{}}{{}}}
+\bibcite{opencvThreshold}{{7}{}{{}}{{}}}
+\bibcite{scipyEDT}{{8}{}{{}}{{}}}
+\bibcite{lindeberg1994scale}{{9}{}{{}}{{}}}
+\bibcite{opencvCLAHE}{{10}{}{{}}{{}}}
+\bibcite{opencvMorph}{{11}{}{{}}{{}}}
+\bibcite{macqueen1967methods}{{12}{}{{}}{{}}}
+\bibcite{ward1963hierarchical}{{13}{}{{}}{{}}}
+\bibcite{ester1996dbscan}{{14}{}{{}}{{}}}
+\bibcite{dice1945measures}{{15}{}{{}}{{}}}
+\@writefile{toc}{\contentsline {section}{Appendix\nobreakspace  A: Dataset Examples}{7}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.1}A sample training image}{7}{subsection.Appendix.A.1}\protected@file@percent }
+\newlabel{app:sample-image}{{A.1}{7}{A sample training image}{subsection.Appendix.A.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Training image \text  {20120427063154Uh.jpeg}, with outlines and instance masks from COCO record \text  {010101-20120427063154Uh}, and its pixel-intensity histogram.}}{7}{figure.5}\protected@file@percent }
+\newlabel{fig:appendix-sample}{{5}{7}{Training image \text {20120427063154Uh.jpeg}, with outlines and instance masks from COCO record \text {010101-20120427063154Uh}, and its pixel-intensity histogram}{figure.5}{}}
+\@writefile{toc}{\contentsline {section}{Appendix\nobreakspace  B: Supplementary Evaluation Results}{8}{section*.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Complete evaluation metrics for the six preprocessing variants.}}{8}{table.3}\protected@file@percent }
+\newlabel{tab:allmetrics}{{III}{8}{Complete evaluation metrics for the six preprocessing variants}{table.3}{}}
+\@writefile{toc}{\contentsline {section}{Appendix\nobreakspace  C: Parameter Selection}{9}{section*.4}\protected@file@percent }
+\newlabel{app:parameter-selection}{{C}{9}{\appendixname \nobreakspace \thesectiondis \\* Parameter Selection}{section*.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces K-means parameter selection using mean development IoU.}}{9}{figure.6}\protected@file@percent }
+\newlabel{fig:parameter-kmeans}{{6}{9}{K-means parameter selection using mean development IoU}{figure.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Ward hierarchical clustering parameter selection using mean development IoU.}}{9}{figure.7}\protected@file@percent }
+\newlabel{fig:parameter-hierarchical}{{7}{9}{Ward hierarchical clustering parameter selection using mean development IoU}{figure.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces DBSCAN parameter selection using mean development IoU.}}{10}{figure.8}\protected@file@percent }
+\newlabel{fig:parameter-dbscan}{{8}{10}{DBSCAN parameter selection using mean development IoU}{figure.8}{}}
+\@writefile{toc}{\contentsline {section}{Appendix\nobreakspace  D: Evaluation Bar Charts}{11}{section*.5}\protected@file@percent }
+\newlabel{app:evaluation-plots}{{D}{11}{\appendixname \nobreakspace \thesectiondis \\* Evaluation Bar Charts}{section*.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Mean evaluation IoU across all preprocessing variants.}}{11}{figure.9}\protected@file@percent }
+\newlabel{fig:evaluation-iou}{{9}{11}{Mean evaluation IoU across all preprocessing variants}{figure.9}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Mean evaluation Dice across all preprocessing variants.}}{11}{figure.10}\protected@file@percent }
+\newlabel{fig:evaluation-dice}{{10}{11}{Mean evaluation Dice across all preprocessing variants}{figure.10}{}}
 \providecommand\NAT@force@numbers{}\NAT@force@numbers
-\@writefile{toc}{\contentsline {section}{Appendix\nobreakspace  A: Dataset Examples}{5}{section*.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.1}A sample training image}{5}{subsection.Appendix.A.1}\protected@file@percent }
-\newlabel{app:sample-image}{{A.1}{5}{A sample training image}{subsection.Appendix.A.1}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Training image \texttt  {20120427063154Uh.jpeg}, with outlines and instance masks from COCO record \texttt  {010101-20120427063154Uh}, and its pixel-intensity histogram.}}{5}{figure.3}\protected@file@percent }
-\newlabel{fig:appendix-sample}{{3}{5}{Training image \texttt {20120427063154Uh.jpeg}, with outlines and instance masks from COCO record \texttt {010101-20120427063154Uh}, and its pixel-intensity histogram}{figure.3}{}}
-\gdef \@abspage@last{5}
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Mean evaluation precision across all preprocessing variants.}}{12}{figure.11}\protected@file@percent }
+\newlabel{fig:evaluation-precision}{{11}{12}{Mean evaluation precision across all preprocessing variants}{figure.11}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Mean evaluation recall across all preprocessing variants.}}{12}{figure.12}\protected@file@percent }
+\newlabel{fig:evaluation-recall}{{12}{12}{Mean evaluation recall across all preprocessing variants}{figure.12}{}}
+\gdef \@abspage@last{12}

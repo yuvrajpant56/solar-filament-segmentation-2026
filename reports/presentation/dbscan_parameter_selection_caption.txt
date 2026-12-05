@@ -1,0 +1,1 @@
+dbscan: parameter selection for Gaussian → CLAHE → black-hat. Mean development IoU over 50 physical images and three seeds; annotation records are averaged within each physical image first. Asterisk indicates the selected setting; both panels share the same color scale.

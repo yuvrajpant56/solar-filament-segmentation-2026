@@ -1,9 +1,25 @@
-\section{Discussion and Conclusion}
+\section{Discussion, Limitations, and Conclusion}
 \label{sec:discussion_conclusion}
-\subsection{Future Work}
-\begin{itemize}
-    \item Dataset understanding is complete. We checked the images and annotations and explored their properties using statistics and visualizations.
-    \item Next, we will compare Gaussian smoothing, CLAHE, and black-hat filtering to understand how preprocessing changes the solar images.
-    \item We will apply K-means, hierarchical clustering, and DBSCAN to identify filament regions and compare their outputs.
-    \item Finally, we will evaluate the results against the available training annotations using IoU, Dice, Precision, and Recall, and discuss the strengths and limitations of each approach.
-\end{itemize}
+\subsection{Observed Failure Modes}
+The complete preprocessing sequence improves the tested clustering results, but the outputs are not reliable filament segmentations. Figure~\ref{fig:failure} shows a full-pipeline K-means example with a ring at the solar edge and scattered detections across the disk. Relative to the displayed annotation record, it contains 410 true-positive, 144,527 false-positive, and 292 false-negative pixels. This is an illustrative image, not the dataset-average result.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{Fig/failure_example.png}
+\caption{Full-pipeline K-means example for image \text{20110301082654Uh.jpeg}, record \text{010401-20110301082654Uh}. Left: original image; middle: prediction; right: errors. The error map shows true positives in green, false positives in red, and false negatives in blue. The edge ring and scattered detections remain after preprocessing.}
+\label{fig:failure}
+\end{figure}
+Boundary extension replaces the exterior background but does not model the Sun's radial brightness profile. An imperfect estimated contour and strong limb contrast can still influence local filters. The observed ring is consistent with this limitation, although we have not isolated the contribution of each boundary effect experimentally. Simply masking the outside region is insufficient because the unwanted ring lies within the clustering domain.
+
+False positives are a major limitation in our experiments because intensity-based grouping cannot reliably distinguish filaments from other dark structures. Diercke et al. also report false detections of non-filament dark features in automated solar filament segmentation \cite{diercke2024universal}.
+
+Contrast enhancement also lacks semantic specificity. CLAHE changes local contrast, and black-hat responds to dark structures relative to their surroundings. Neither operation distinguishes a filament from every other dark solar feature. Selecting the brightest-response group can therefore retain texture and boundary responses together with filament pixels. Intensity and position do not explicitly encode elongation, connectivity, or filament boundaries. With the selected spatial weight of zero for full-pipeline K-means and Ward, even location does not contribute to their feature distances.
+
+\subsection{Scope and Limitations}
+The parameter grid is small, and the largest tested cluster count is five. Better settings outside this grid are possible. The sampled Ward and DBSCAN procedures are computational approximations; the comparison does not establish the performance of full-image versions of those algorithms. Three seeds do not establish statistical superiority.
+
+The 250 selected images cover only part of the annotated training set. Month-disjoint splitting reduces overlap between nearby observations but does not guarantee independence of every solar structure or representativeness of all morphologies. Multiple reference records may describe the same image differently. We preserve them and report record-aware scores, but a pixel labeled false positive against one record may be treated differently by another. The error maps should be interpreted relative to their named records.
+
+\subsection{Conclusion and Future Work}
+We implemented a reproducible comparison of six preprocessing configurations and three clustering methods at native image resolution. Gaussian--CLAHE--black-hat with K-means gives the highest tested mean overlap, but IoU 0.0453 and Dice 0.0847 remain low. The results show that improved contrast alone does not ensure correct filament identification. Solar-edge artifacts, unrelated texture, and the simple foreground rule remain important limitations of the tested approach.
+
+Future work should examine limb-darkening correction, shape and texture descriptors, and component-level filtering that can suppress unrelated detections while retaining thin filaments. We will also compare different deep neural network architectures for filament segmentation, including a U-Net approach motivated by the semi-supervised work of Diercke et al. \cite{diercke2024universal}. These changes should be selected on development data and assessed on a new held-out image set.
