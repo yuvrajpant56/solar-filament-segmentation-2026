@@ -41,15 +41,6 @@ M.~Qu, F.~Y. Shih, J.~Jing, and H.~Wang, ``Automatic solar filament detection us
 A.~Diercke, R.~Jarolim, C.~Kuckein, S.~J. Gonz{\'a}lez~Manrique, M.~Ziener, A.~M. Veronig, C.~Denker, W.~P{\"o}tzi, T.~Podladchikova, and A.~A. Pevtsov, ``A universal method for solar filament detection from {H}$\alpha$ observations using semi-supervised deep learning,'' \emph{Astronomy \& Astrophysics}, vol. 686, p. A213, Jun. 2024. [Online]. Available: \url{https://doi.org/10.1051/0004-6361/202348314}
 \BIBentrySTDinterwordspacing
 
-\bibitem{filament-segmentation-2026}
-A.~Ahmadzadeh, D.~J. Kempton, Q.~Li, and A.~A. Pevtsov, ``Solar filament segmentation challenge 2026,'' \url{https://www.kaggle.com/competitions/filament-segmentation-2026}, 2026, kaggle.
-
-\bibitem{opencvThreshold}
-{OpenCV}, ``Image thresholding,'' \url{https://legacy-docs.opencv.org/4.x/d7/d4d/tutorial_py_thresholding.html}.
-
-\bibitem{scipyEDT}
-{SciPy}, ``distance\_transform\_edt,'' \url{https://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.distance_transform_edt.html}.
-
 \bibitem{lindeberg1994scale}
 T.~Lindeberg, ``{Scale-space theory: A basic tool for analysing structures at different scales},'' \emph{Journal of Applied Statistics}, vol.~21, no. 1-2, pp. 225--270, 1994.
 
@@ -58,6 +49,15 @@ T.~Lindeberg, ``{Scale-space theory: A basic tool for analysing structures at di
 
 \bibitem{opencvMorph}
 OpenCV, ``Morphological transformations,'' \url{https://docs.opencv.org/4.2.0/d9/d61/tutorial_py_morphological_ops.html}, openCV 4.2.0 documentation.
+
+\bibitem{filament-segmentation-2026}
+A.~Ahmadzadeh, D.~J. Kempton, Q.~Li, and A.~A. Pevtsov, ``Solar filament segmentation challenge 2026,'' \url{https://www.kaggle.com/competitions/filament-segmentation-2026}, 2026, kaggle.
+
+\bibitem{opencvThreshold}
+{OpenCV}, ``Image thresholding,'' \url{https://legacy-docs.opencv.org/4.x/d7/d4d/tutorial_py_thresholding.html}.
+
+\bibitem{scipyEDT}
+{SciPy}, ``distance\_transform\_edt,'' \url{https://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.distance_transform_edt.html}.
 
 \bibitem{macqueen1967methods}
 J.~MacQueen, ``Some methods for classification and analysis of multivariate observations,'' in \emph{Proceedings of the Fifth Berkeley Symposium on Mathematical Statistics and Probability}, vol.~1.\hskip 1em plus 0.5em minus 0.4em\relax University of California Press, 1967, pp. 281--297.

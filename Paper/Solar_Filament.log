@@ -1,10 +1,10 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.22)  5 DEC 2026 17:41
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.22)  6 DEC 2026 18:06
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**/Users/yuvrajpant/solar-filament-segmentation-2026/Paper/Solar_Filament.tex
-(/Users/yuvrajpant/solar-filament-segmentation-2026/Paper/Solar_Filament.tex
+**/Users/yuvrajpant/Desktop/solar-filament-segmentation-2026/Paper/Solar_Filament.tex
+(/Users/yuvrajpant/Desktop/solar-filament-segmentation-2026/Paper/Solar_Filament.tex
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
 (./IEEEtran.cls
@@ -563,36 +563,36 @@ Package hyperref Info: Link coloring OFF on input line 46.
 \@outlinefile=\write3
 \openout3 = `Solar_Filament.out'.
 
- (./Sections/Abstract.tex) (./Sections/Introduction.tex (/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/mt-cmr.cfg
+ (./Sections/Abstract.tex (/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/mt-cmr.cfg
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msa on input line 4.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 2.
  (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 ) (/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 4.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 2.
  (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) (/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
-)) (./Sections/Dataset_and_Preprocessing.tex [1{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/base/8r.enc}
+)) (./Sections/Introduction.tex) (./Sections/Dataset_and_Preprocessing.tex [1{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/base/8r.enc}
 
 
 ]
-<Fig/dataset_histograms.png, id=130, 513.117pt x 202.356pt>
+<Fig/dataset_histograms.png, id=138, 513.117pt x 202.356pt>
 File: Fig/dataset_histograms.png Graphic file (type png)
 <use Fig/dataset_histograms.png>
 Package pdftex.def Info: Fig/dataset_histograms.png  used on input line 13.
 (pdftex.def)             Requested size: 252.0pt x 99.3807pt.
-<Fig/preprocessing_pipeline.png, id=138, 433.62pt x 289.08pt>
+<Fig/preprocessing_pipeline.png, id=146, 433.62pt x 289.08pt>
 File: Fig/preprocessing_pipeline.png Graphic file (type png)
 <use Fig/preprocessing_pipeline.png>
 Package pdftex.def Info: Fig/preprocessing_pipeline.png  used on input line 48.
 (pdftex.def)             Requested size: 252.0pt x 168.00174pt.
 ) (./Sections/Method.tex
-<Fig/workflow.png, id=139, 10916.785pt x 3317.39375pt>
+<Fig/workflow.png, id=147, 10916.785pt x 3317.39375pt>
 File: Fig/workflow.png Graphic file (type png)
 <use Fig/workflow.png>
 Package pdftex.def Info: Fig/workflow.png  used on input line 6.
@@ -601,8 +601,8 @@ Package pdftex.def Info: Fig/workflow.png  used on input line 6.
 pdfTeX warning (ext4): destination with the same identifier (name{figure.1}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.13 
-      <./Fig/dataset_histograms.png>]
+l.11 \subsection
+                {Baseline and Pixel Features} <./Fig/dataset_histograms.png>]
 LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 32.
  (/usr/local/texlive/2026/texmf-dist/tex/latex/psnfss/ot1pcr.fd
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
@@ -610,14 +610,14 @@ File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.7 
+l.5 
     
 pdfTeX warning (ext4): destination with the same identifier (name{figure.3}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.7 
+l.5 
      <./Fig/preprocessing_pipeline.png> <./Fig/workflow.png>]) (./Sections/Discussion_and_Conclusion.tex
-<Fig/failure_example.png, id=198, 1104.125pt x 361.35pt>
+<Fig/failure_example.png, id=202, 1104.125pt x 361.35pt>
 File: Fig/failure_example.png Graphic file (type png)
 <use Fig/failure_example.png>
 Package pdftex.def Info: Fig/failure_example.png  used on input line 7.
@@ -626,6 +626,9 @@ Package pdftex.def Info: Fig/failure_example.png  used on input line 7.
 Underfull \hbox (badness 2005) in paragraph at lines 15--16
 []\OT1/ptm/m/n/10 (+20) Contrast en-hance-ment also lacks se-man-tic speci-ficity.
  []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
 ) [5
 pdfTeX warning (ext4): destination with the same identifier (name{table.1}) has been already used, duplicate ignored
@@ -643,49 +646,49 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.4}) has
                                                   \__shipout_drop_firstpage_...
 l.110 \clearpage
                  <./Fig/failure_example.png (PNG copy)>] (./Solar_Filament.bbl
-Overfull \hbox (0.86954pt too wide) in paragraph at lines 45--46
-\OT1/ptm/m/n/10 (-20) ``So-lar fil-a-ment seg-men-ta-tion chal-lenge 2026,'' []$https : / / www .
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 45--46
-\OT1/ptm/m/n/10 (+20) kaggle . com / competitions / ^^Llament-[]segmentation-[]2026$[],
- []
-
-
-Underfull \hbox (badness 4181) in paragraph at lines 48--49
-[]\OT1/ptm/m/n/10 (+20) OpenCV, ``Im-age thresh-old-ing,'' []$https : / / legacy-[]docs .
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 51--52
-\OT1/ptm/m/n/10 (+20) doc / scipy / reference / generated / scipy . ndimage . distance[]
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 57--58
+Underfull \hbox (badness 10000) in paragraph at lines 48--49
 []\OT1/ptm/m/n/10 (+20) OpenCV, ``His-tograms: His-togram equal-iza-tion,''
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 57--58
+Underfull \hbox (badness 10000) in paragraph at lines 48--49
 []$\OT1/ptm/m/n/10 (+20) https : / / legacy-[]docs . opencv . org / 4 . x / d5 / daf / tutorial[]py[]
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 60--61
+Underfull \hbox (badness 10000) in paragraph at lines 51--52
 []\OT1/ptm/m/n/10 (+20) OpenCV, ``Mor-pho-log-i-cal trans-for-ma-tions,''
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 60--61
+Underfull \hbox (badness 10000) in paragraph at lines 51--52
 []$\OT1/ptm/m/n/10 (+20) https : / / docs . opencv . org / 4 . 2 . 0 / d9 / d61 / tutorial[]py[]
+ []
+
+
+Overfull \hbox (0.86954pt too wide) in paragraph at lines 54--55
+\OT1/ptm/m/n/10 (-20) ``So-lar fil-a-ment seg-men-ta-tion chal-lenge 2026,'' []$https : / / www .
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 54--55
+\OT1/ptm/m/n/10 (+20) kaggle . com / competitions / ^^Llament-[]segmentation-[]2026$[],
+ []
+
+
+Underfull \hbox (badness 4181) in paragraph at lines 57--58
+[]\OT1/ptm/m/n/10 (+20) OpenCV, ``Im-age thresh-old-ing,'' []$https : / / legacy-[]docs .
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 60--61
+\OT1/ptm/m/n/10 (+20) doc / scipy / reference / generated / scipy . ndimage . distance[]
  []
 
 ) (./Sections/Appendix.tex [6
 
 ]
-<Fig/dataset_sample.png, id=245, 867.24pt x 794.97pt>
+<Fig/dataset_sample.png, id=248, 867.24pt x 794.97pt>
 File: Fig/dataset_sample.png Graphic file (type png)
 <use Fig/dataset_sample.png>
 Package pdftex.def Info: Fig/dataset_sample.png  used on input line 20.
@@ -706,12 +709,12 @@ pdfTeX warning (ext4): destination with the same identifier (name{table.3}) has 
                                                   \__shipout_drop_firstpage_...
 l.60 \clearpage
                ]
-<Fig/kmeans_parameter_selection.png, id=262, 542.025pt x 325.215pt>
+<Fig/kmeans_parameter_selection.png, id=265, 542.025pt x 325.215pt>
 File: Fig/kmeans_parameter_selection.png Graphic file (type png)
 <use Fig/kmeans_parameter_selection.png>
 Package pdftex.def Info: Fig/kmeans_parameter_selection.png  used on input line 66.
 (pdftex.def)             Requested size: 402.47937pt x 241.49397pt.
-<Fig/hierarchical_parameter_selection.png, id=263, 542.025pt x 325.215pt>
+<Fig/hierarchical_parameter_selection.png, id=266, 542.025pt x 325.215pt>
 File: Fig/hierarchical_parameter_selection.png Graphic file (type png)
 <use Fig/hierarchical_parameter_selection.png>
 Package pdftex.def Info: Fig/hierarchical_parameter_selection.png  used on input line 72.
@@ -729,7 +732,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.7}) has
                                                   \__shipout_drop_firstpage_...
 l.76 \clearpage
                 <./Fig/kmeans_parameter_selection.png> <./Fig/hierarchical_parameter_selection.png>]
-<Fig/dbscan_parameter_selection.png, id=272, 542.025pt x 245.718pt>
+<Fig/dbscan_parameter_selection.png, id=276, 542.025pt x 245.718pt>
 File: Fig/dbscan_parameter_selection.png Graphic file (type png)
 <use Fig/dbscan_parameter_selection.png>
 Package pdftex.def Info: Fig/dbscan_parameter_selection.png  used on input line 79.
@@ -742,12 +745,12 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.8}) has
                                                   \__shipout_drop_firstpage_...
 l.83 \clearpage
                 <./Fig/dbscan_parameter_selection.png>]
-<Fig/evaluation_iou.png, id=279, 542.025pt x 317.988pt>
+<Fig/evaluation_iou.png, id=282, 542.025pt x 317.988pt>
 File: Fig/evaluation_iou.png Graphic file (type png)
 <use Fig/evaluation_iou.png>
 Package pdftex.def Info: Fig/evaluation_iou.png  used on input line 89.
 (pdftex.def)             Requested size: 402.47937pt x 236.12743pt.
-<Fig/evaluation_dice.png, id=280, 542.025pt x 317.988pt>
+<Fig/evaluation_dice.png, id=283, 542.025pt x 317.988pt>
 File: Fig/evaluation_dice.png Graphic file (type png)
 <use Fig/evaluation_dice.png>
 Package pdftex.def Info: Fig/evaluation_dice.png  used on input line 95.
@@ -765,12 +768,12 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.10}) ha
                                                   \__shipout_drop_firstpage_...
 l.99 \clearpage
                 <./Fig/evaluation_iou.png> <./Fig/evaluation_dice.png>]
-<Fig/evaluation_precision.png, id=289, 542.025pt x 317.988pt>
+<Fig/evaluation_precision.png, id=292, 542.025pt x 317.988pt>
 File: Fig/evaluation_precision.png Graphic file (type png)
 <use Fig/evaluation_precision.png>
 Package pdftex.def Info: Fig/evaluation_precision.png  used on input line 102.
 (pdftex.def)             Requested size: 402.47937pt x 236.12743pt.
-<Fig/evaluation_recall.png, id=290, 542.025pt x 317.988pt>
+<Fig/evaluation_recall.png, id=293, 542.025pt x 317.988pt>
 File: Fig/evaluation_recall.png Graphic file (type png)
 <use Fig/evaluation_recall.png>
 Package pdftex.def Info: Fig/evaluation_recall.png  used on input line 108.
@@ -808,18 +811,18 @@ Package rerunfilecheck Info: File `Solar_Filament.out' has not changed.
 (rerunfilecheck)             Checksum: 4060B7912C89803D76806AECF2250C3F;4834.
  ) 
 Here is how much of TeX's memory you used:
- 16576 strings out of 467525
- 264715 string characters out of 5418982
- 729589 words of memory out of 5000000
- 44897 multiletter control sequences out of 15000+600000
- 677286 words of font info for 272 fonts, out of 8000000 for 9000
+ 16595 strings out of 467525
+ 264993 string characters out of 5418982
+ 729781 words of memory out of 5000000
+ 44909 multiletter control sequences out of 15000+600000
+ 678947 words of font info for 280 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,13n,79p,1267b,453s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,13n,79p,1501b,453s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on Solar_Filament.pdf (12 pages, 12239897 bytes).
+Output written on Solar_Filament.pdf (12 pages, 12240486 bytes).
 PDF statistics:
- 391 PDF objects out of 1000 (max. 8388607)
- 316 compressed objects within 4 object streams
+ 394 PDF objects out of 1000 (max. 8388607)
+ 319 compressed objects within 4 object streams
  84 named destinations out of 1000 (max. 500000)
- 46853 words of extra memory for PDF output out of 51595 (max. 10000000)
+ 47365 words of extra memory for PDF output out of 51595 (max. 10000000)
 

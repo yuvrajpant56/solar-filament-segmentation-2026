@@ -26,7 +26,7 @@ Scores are averaged across records within each physical image, across images, an
 \subsection{Execution and Reproducibility}
 The experiments run sequentially on a Linux HPC using CPU-based NumPy, OpenCV, SciPy, and scikit-learn operations. The runner limits OpenMP, OpenBLAS, and MKL to one thread, and OpenCV is also configured for one thread. Images are loaded individually, and label assignment is chunked to limit working memory. No GPU is required. The stored manifests record software versions, configuration identifiers, image hashes, task completion, and run duration; W\&B records experiment tracking. Exact processor specifications and peak memory were not retained, so we do not claim a hardware-normalized speed comparison.
 
-The summed recorded durations are 2.82 hours for full-pipeline development and 1.60 hours for its evaluation. The four standalone variants require 11.09 and 5.17 hours, and Gaussian--CLAHE requires 2.67 and 1.67 hours, respectively. These sums exclude gaps between tasks and should not be read as measured CPU-hours. Code, fixed splits, and configurations are available at \url{https://github.com/yuvrajpant56/solar-filament-segmentation-2026}.
+The summed recorded durations are 2.82 hours for full-pipeline development and 1.60 hours for its evaluation. The four standalone variants require 11.09 and 5.17 hours, and Gaussian--CLAHE requires 2.67 and 1.67 hours, respectively. These sums exclude gaps between tasks and should not be read as measured CPU-hours. 
 
 \subsection{Quantitative Results}
 The evaluation bar charts for all six variants are shown in Appendix~\ref{app:evaluation-plots}, Figs.~\ref{fig:evaluation-iou}--\ref{fig:evaluation-recall}.
