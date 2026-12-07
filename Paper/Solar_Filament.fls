@@ -1,8 +1,8 @@
-PWD /Users/yuvrajpant/Desktop/solar-filament-segmentation-2026/Paper
+PWD /Users/yuvrajpant/solar-filament-segmentation-2026/Paper
 INPUT /usr/local/texlive/2026/texmf.cnf
 INPUT /usr/local/texlive/2026/texmf-dist/web2c/texmf.cnf
 INPUT /usr/local/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt
-INPUT /Users/yuvrajpant/Desktop/solar-filament-segmentation-2026/Paper/Solar_Filament.tex
+INPUT /Users/yuvrajpant/solar-filament-segmentation-2026/Paper/Solar_Filament.tex
 OUTPUT Solar_Filament.log
 INPUT ./IEEEtran.cls
 INPUT IEEEtran.cls
@@ -398,6 +398,11 @@ INPUT ./Fig/evaluation_recall.png
 INPUT ./Fig/evaluation_recall.png
 INPUT ./Fig/evaluation_recall.png
 INPUT ./Fig/evaluation_recall.png
+INPUT ./Fig/experiment_tracking_wandb.png
+INPUT ./Fig/experiment_tracking_wandb.png
+INPUT ./Fig/experiment_tracking_wandb.png
+INPUT ./Fig/experiment_tracking_wandb.png
+INPUT ./Fig/experiment_tracking_wandb.png
 INPUT Solar_Filament.aux
 INPUT ./Solar_Filament.out
 INPUT ./Solar_Filament.out
